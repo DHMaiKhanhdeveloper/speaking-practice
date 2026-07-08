@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 31 — Benefits of learning English</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 31 · PART 3</span>
+  <h1>🌍 Benefits of learning English — Lợi ích học tiếng Anh</h1>
+  <p>Tuần 5 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the benefits of learning English."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>career opportunities</span>
+        <span><b>Nhánh 2</b>access to global knowledge &amp; entertainment</span>
+        <span><b>Nhánh 3</b>connecting with more people</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">career prospects</span></td><td><span class="say">(cơ-ri-ơ pró-spéc-x)</span><br><span class="ipa">/kəˈrɪə ˈprɒspekts/</span></td><td class="pos">n phr.</td><td class="vi">triển vọng nghề nghiệp</td><td>Learning English greatly improves your career prospects.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">a competitive edge</span></td><td><span class="say">(ơ cơm-pé-ti-tiv ét-x)</span><br><span class="ipa">/ə kəmˈpetətɪv edʒ/</span></td><td class="pos">n phr.</td><td class="vi">lợi thế cạnh tranh</td><td>Speaking English gives job seekers a competitive edge.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to access information</span></td><td><span class="say">(tu ác-xét in-phờ-mê-sừn)</span><br><span class="ipa">/tə ˈækses ˌɪnfəˈmeɪʃn/</span></td><td class="pos">v phr.</td><td class="vi">tiếp cận thông tin</td><td>English lets you access information from all over the world.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">a global language</span></td><td><span class="say">(ơ glô-bồ lăng-quịt)</span><br><span class="ipa">/ə ˈɡləʊbl ˈlæŋɡwɪdʒ/</span></td><td class="pos">n phr.</td><td class="vi">ngôn ngữ toàn cầu</td><td>English is widely regarded as a global language.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">cross-cultural communication</span></td><td><span class="say">(crós-cân-chờ-rồ cơ-miu-ni-kê-sừn)</span><br><span class="ipa">/krɒs ˈkʌltʃərəl kəˌmjuːnɪˈkeɪʃn/</span></td><td class="pos">n phr.</td><td class="vi">giao tiếp xuyên văn hóa</td><td>English enables cross-cultural communication with people worldwide.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to broaden one's horizons</span></td><td><span class="say">(tu bró-đơn oăn-x hờ-rai-dzăn-x)</span><br><span class="ipa">/tə ˈbrɔːdn wʌnz həˈraɪznz/</span></td><td class="pos">v phr.</td><td class="vi">mở mang tầm nhìn</td><td>Studying abroad in English broadens your horizons.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">job opportunities</span></td><td><span class="say">(chóp óp-pờ-tiu-ni-tiz)</span><br><span class="ipa">/dʒɒb ˌɒpəˈtjuːnətiz/</span></td><td class="pos">n phr.</td><td class="vi">cơ hội việc làm</td><td>Fluent English opens up far more job opportunities.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">fluency</span></td><td><span class="say">(phlu-ừn-si)</span><br><span class="ipa">/ˈfluːənsi/</span></td><td class="pos">n</td><td class="vi">sự trôi chảy (ngôn ngữ)</td><td>Fluency in English is highly valued in the job market.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to keep up with trends</span></td><td><span class="say">(tu kip âp uýt trend-x)</span><br><span class="ipa">/tə kiːp ʌp wɪð trendz/</span></td><td class="pos">v phr.</td><td class="vi">theo kịp xu hướng</td><td>English helps you keep up with global trends and news.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">an international community</span></td><td><span class="say">(ơn in-tờ-nát-xừ-nồ cơ-miu-ni-ti)</span><br><span class="ipa">/ən ˌɪntəˈnæʃnəl kəˈmjuːnəti/</span></td><td class="pos">n phr.</td><td class="vi">cộng đồng quốc tế</td><td>English connects you to an international community.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to gain a deeper understanding</span></td><td><span class="say">(tu gên ơ đi-pờ ân-đờ-x-ten-đing)</span><br><span class="ipa">/tə ɡeɪn ə ˈdiːpər ˌʌndəˈstændɪŋ/</span></td><td class="pos">v phr.</td><td class="vi">hiểu sâu hơn</td><td>Reading English books helps you gain a deeper understanding of other cultures.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">to stand out from the crowd</span></td><td><span class="say">(tu x-ten-đ ao-t phrâm đơ crao-đ)</span><br><span class="ipa">/tə stænd aʊt frəm ðə kraʊd/</span></td><td class="pos">idiom</td><td class="vi">nổi bật giữa đám đông</td><td>Good English skills help candidates stand out from the crowd.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the benefits of learning English.<i>Bài mẫu — Hãy nói về lợi ích của việc học tiếng Anh.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> learning English, I believe there are three major benefits worth mentioning. <span class="hl">One of the main reasons</span> English matters so much today is that it significantly improves <span class="hl">career prospects</span>. <span class="hl">This is because</span> most multinational companies require employees to communicate in English. <span class="hl">For instance,</span> a candidate with strong English skills often has <span class="hl">a competitive edge</span> over others during job interviews. <span class="hl">Moreover,</span> English allows people to <span class="hl">access information</span> that would otherwise be unavailable, since it's widely considered <span class="hl">a global language</span> for science, technology and entertainment. <span class="hl">As a result,</span> English speakers can read research, watch films or follow the news directly, without waiting for translations. <span class="hl">Another point worth mentioning is</span> that learning English helps people connect with a much wider circle of individuals. <span class="hl">This can be explained by the fact that</span> English enables <span class="hl">cross-cultural communication</span> with people from different countries, which in turn <span class="hl">broadens one's horizons</span>. <span class="hl">To sum up,</span> English brings professional, intellectual and social advantages, which is why I think everyone should try to learn it.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến việc học tiếng Anh, tôi tin có ba lợi ích lớn đáng nhắc đến. Một trong những lý do chính khiến tiếng Anh quan trọng ngày nay là nó cải thiện đáng kể triển vọng nghề nghiệp. Điều này là vì hầu hết các công ty đa quốc gia yêu cầu nhân viên giao tiếp bằng tiếng Anh. Chẳng hạn, một ứng viên có kỹ năng tiếng Anh tốt thường có lợi thế cạnh tranh hơn những người khác trong phỏng vấn xin việc. Hơn nữa, tiếng Anh cho phép mọi người tiếp cận thông tin mà nếu không thì sẽ không có được, vì nó được xem rộng rãi là ngôn ngữ toàn cầu cho khoa học, công nghệ và giải trí. Kết quả là, người nói tiếng Anh có thể đọc nghiên cứu, xem phim hoặc theo dõi tin tức trực tiếp, mà không cần chờ bản dịch. Một điểm khác đáng nhắc đến là học tiếng Anh giúp mọi người kết nối với một vòng tròn người rộng hơn nhiều. Điều này có thể giải thích bởi việc tiếng Anh cho phép giao tiếp xuyên văn hóa với người từ nhiều quốc gia khác nhau, từ đó mở mang tầm nhìn. Tóm lại, tiếng Anh mang lại lợi ích về nghề nghiệp, trí tuệ và xã hội, đó là lý do tôi nghĩ mọi người nên cố gắng học nó.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">multinational company</span></td><td><span class="say">(mân-ti-nát-xừ-nồ căm-pờ-ni)</span><br><span class="ipa">/ˌmʌltiˈnæʃnəl ˈkʌmpəni/</span></td><td class="pos">n phr.</td><td class="vi">công ty đa quốc gia</td></tr>
+            <tr><td><span class="en">candidate</span></td><td><span class="say">(ken-đi-đợt)</span><br><span class="ipa">/ˈkændɪdət/</span></td><td class="pos">n</td><td class="vi">ứng viên</td></tr>
+            <tr><td><span class="en">available</span></td><td><span class="say">(ơ-vê-lơ-bồ)</span><br><span class="ipa">/əˈveɪləbl/</span></td><td class="pos">adj</td><td class="vi">có sẵn, khả dụng</td></tr>
+            <tr><td><span class="en">a wider circle</span></td><td><span class="say">(ơ oai-đờ xơ-cồ)</span><br><span class="ipa">/ə ˈwaɪdə ˈsɜːkl/</span></td><td class="pos">n phr.</td><td class="vi">vòng tròn rộng hơn</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (career), câu 5-6 = Point 2 (access information), câu 7-8 = Point 3 (connections), câu 9 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do you think everyone should learn English?<i>Bạn có nghĩ mọi người đều nên học tiếng Anh không?</i></p>
+        <p class="ans"><span class="hl">To some extent, yes.</span> Given how globalised the world has become, English has turned into an essential skill for education, work and travel. That said, I understand that not everyone has equal access to good language learning resources, so it's more of an ideal than a strict requirement.</p>
+        <p class="trans"><b>Dịch:</b> Ở một mức độ nào đó thì đúng vậy. Với việc thế giới ngày càng toàn cầu hóa, tiếng Anh đã trở thành một kỹ năng thiết yếu cho giáo dục, công việc và du lịch. Dù vậy, tôi hiểu rằng không phải ai cũng có cơ hội tiếp cận nguồn học ngôn ngữ tốt như nhau, nên đó là điều lý tưởng hơn là một yêu cầu bắt buộc.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">globalised</span></td><td><span class="say">(glô-bồ-laizd)</span><br><span class="ipa">/ˈɡləʊbəlaɪzd/</span></td><td class="pos">adj</td><td class="vi">toàn cầu hóa</td></tr>
+            <tr><td><span class="en">essential</span></td><td><span class="say">(i-xen-sồ)</span><br><span class="ipa">/ɪˈsenʃl/</span></td><td class="pos">adj</td><td class="vi">thiết yếu</td></tr>
+            <tr><td><span class="en">equal access</span></td><td><span class="say">(i-quồ ác-xét)</span><br><span class="ipa">/ˈiːkwəl ˈækses/</span></td><td class="pos">n phr.</td><td class="vi">cơ hội tiếp cận bình đẳng</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: What's the best way to learn English fast?<i>Cách tốt nhất để học tiếng Anh nhanh là gì?</i></p>
+        <p class="ans">In my opinion, <span class="hl">the best way is to immerse yourself in the language</span> as much as possible — watching English shows, speaking with native speakers, and practising daily rather than just studying grammar rules. Consistency matters far more than intensity.</p>
+        <p class="trans"><b>Dịch:</b> Theo tôi, cách tốt nhất là đắm mình vào ngôn ngữ càng nhiều càng tốt — xem chương trình tiếng Anh, nói chuyện với người bản xứ, và luyện tập hằng ngày thay vì chỉ học quy tắc ngữ pháp. Sự đều đặn quan trọng hơn nhiều so với cường độ.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">immerse yourself in</span></td><td><span class="say">(i-mợ-x dio-x-xen-phờ in)</span><br><span class="ipa">/ɪˈmɜːs jɔːˈself ɪn/</span></td><td class="pos">v phr.</td><td class="vi">đắm mình vào</td></tr>
+            <tr><td><span class="en">native speaker</span></td><td><span class="say">(nê-tiv x-pi-cờ)</span><br><span class="ipa">/ˈneɪtɪv ˈspiːkə/</span></td><td class="pos">n phr.</td><td class="vi">người bản xứ</td></tr>
+            <tr><td><span class="en">consistency</span></td><td><span class="say">(cần-xít-tần-xi)</span><br><span class="ipa">/kənˈsɪstənsi/</span></td><td class="pos">n</td><td class="vi">sự đều đặn, nhất quán</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "How…?" (ví dụ: "How has English helped you personally?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 31 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Chủ đề tiếp theo: Importance of physical exercise. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

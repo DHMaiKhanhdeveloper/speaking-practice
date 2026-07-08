@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 29 — FORMAT Part 3: Template &amp; Mind Map</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 29 · PART 3</span>
+  <h1>🗺️ FORMAT Part 3: Template &amp; Mind Map</h1>
+  <p>Tuần 5 · Topic Development · Mục tiêu: hiểu cấu trúc Part 3 và luyện lập mind map keyword trong 1 phút</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Hiểu format Part 3 &amp; template (mục 1)</div>
+        <div><b>15'</b><br>Học cụm từ chức năng (mục 2)</div>
+        <div><b>20'</b><br>Đọc bài mẫu &amp; nói theo (mục 3)</div>
+        <div><b>10'</b><br>Tự lập mind map 1 phút cho đề mới &amp; <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. FORMAT + TEMPLATE -->
+  <div class="card">
+    <h2>1. Format Part 3 hoạt động thế nào?</h2>
+    <div class="body">
+      <p>Ở <b>Part 3</b> của VSTEP Speaking (Topic Development), giám khảo đưa cho bạn một <b>chủ đề</b>, đôi khi kèm một <b>sơ đồ gợi ý (mind map)</b> với 2–3 nhánh ý chính. Bạn có <b>1 phút chuẩn bị</b>, sau đó nói khoảng <b>2 phút</b> để phát triển chủ đề, rồi trả lời thêm <b>2–4 câu hỏi phụ (follow-up)</b> từ giám khảo.</p>
+      <p class="vi">👉 Khác với Part 2 (chọn 1 trong 3 phương án), Part 3 yêu cầu bạn <b>trình bày và phát triển sâu một chủ đề</b> — không cần "chọn", mà cần đưa ra nhiều luận điểm rõ ràng, có giải thích và ví dụ.</p>
+      <p><b>Đề mẫu (dạng thường gặp):</b></p>
+      <div class="q">
+        <p class="ques">Talk about the benefits of reading books for young people.<i>Hãy nói về lợi ích của việc đọc sách đối với giới trẻ.</i></p>
+      </div>
+      <p><b>Template — Mở bài → 3 ý (Point–Explain–Example) → Kết:</b></p>
+      <div class="struct">
+        <span><b>Intro</b>Nhắc lại chủ đề bằng lời của bạn, giới thiệu sẽ nói 2-3 điểm</span>
+        <span><b>Point 1</b>Nêu ý 1 → Explain (giải thích) → Example (ví dụ)</span>
+        <span><b>Point 2</b>Nêu ý 2 → Explain → Example</span>
+        <span><b>Point 3</b>Nêu ý 3 → Explain → Example (nếu còn thời gian)</span>
+        <span><b>Conclusion</b>Tóm tắt ngắn gọn lại ý chính</span>
+      </div>
+      <p class="vi">👉 <b>Mind map keyword trong 1 phút:</b> Trong lúc chuẩn bị, đừng viết câu hoàn chỉnh — chỉ ghi từ khóa cho 3 nhánh chính. Ví dụ với đề trên:</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>knowledge / broaden horizons</span>
+        <span><b>Nhánh 2</b>vocabulary / language skills</span>
+        <span><b>Nhánh 3</b>relaxation / reduce stress</span>
+      </div>
+      <p class="vi">Mỗi nhánh khi nói sẽ được triển khai thành Point–Explain–Example, giúp bạn nói đủ ~2 phút mà không bị lạc đề hay lặp ý.</p>
+    </div>
+  </div>
+
+  <!-- 2. CỤM TỪ CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm từ chức năng cho cấu trúc Part 3 (học &amp; nghe)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Cụm từ</th><th>Phiên âm</th><th>Bước</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">One of the main reasons is…</span></td><td><span class="say">(oăn óv đơ mên ri-dừns iz)</span><br><span class="ipa">/wʌn əv ðə meɪn ˈriːznz ɪz/</span></td><td class="pos">Point</td><td class="vi">Một trong những lý do chính là…</td><td>One of the main reasons is that reading builds knowledge.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">This is because…</span></td><td><span class="say">(đis iz bi-kóz)</span><br><span class="ipa">/ðɪs ɪz bɪˈkɒz/</span></td><td class="pos">Explain</td><td class="vi">Điều này là vì…</td><td>This is because books expose readers to new ideas.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">For instance,…</span></td><td><span class="say">(fo in-stừns)</span><br><span class="ipa">/fɔːr ˈɪnstəns/</span></td><td class="pos">Example</td><td class="vi">Chẳng hạn như,…</td><td>For instance, a novel can teach history in an engaging way.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">As a result,…</span></td><td><span class="say">(ez ơ ri-dzăn)</span><br><span class="ipa">/əz ə rɪˈzʌlt/</span></td><td class="pos">Explain</td><td class="vi">Kết quả là,…</td><td>As a result, students perform better at school.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">Moreover / In addition,…</span></td><td><span class="say">(mo-rô-vờ / in ơ-đi-sừn)</span><br><span class="ipa">/mɔːˈrəʊvər, ɪn əˈdɪʃn/</span></td><td class="pos">Point 2</td><td class="vi">Hơn nữa / Thêm vào đó,…</td><td>Moreover, reading helps improve vocabulary.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">Another point worth mentioning is…</span></td><td><span class="say">(ơ-na-đơ point uợt men-sừ-ning iz)</span><br><span class="ipa">/əˈnʌðə pɔɪnt wɜːθ ˈmenʃənɪŋ ɪz/</span></td><td class="pos">Point</td><td class="vi">Một điểm khác đáng nhắc đến là…</td><td>Another point worth mentioning is that reading reduces stress.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">This can be explained by the fact that…</span></td><td><span class="say">(đis kơn bi ik-splênd bai đơ phéct đát)</span><br><span class="ipa">/ðɪs kən biː ɪkˈspleɪnd baɪ ðə fækt ðæt/</span></td><td class="pos">Explain</td><td class="vi">Điều này có thể giải thích bởi việc…</td><td>This can be explained by the fact that reading calms the mind.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">To sum up,…</span></td><td><span class="say">(tu săm âp)</span><br><span class="ipa">/tə sʌm ʌp/</span></td><td class="pos">Kết</td><td class="vi">Tóm lại,…</td><td>To sum up, reading brings both intellectual and emotional benefits.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">Not only… but also…</span></td><td><span class="say">(nót ôn-li bát ol-sâu)</span><br><span class="ipa">/nɒt ˈəʊnli bʌt ˈɔːlsəʊ/</span></td><td class="pos">Point</td><td class="vi">Không chỉ… mà còn…</td><td>Reading not only informs but also entertains.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">When it comes to…,</span></td><td><span class="say">(uên ít câms tu)</span><br><span class="ipa">/wen ɪt kʌmz tuː/</span></td><td class="pos">Intro</td><td class="vi">Khi nói đến…,</td><td>When it comes to reading, there are many benefits worth discussing.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">Let me start by saying that…</span></td><td><span class="say">(lét mi sta bai sê-ing đát)</span><br><span class="ipa">/let mi stɑːt baɪ ˈseɪɪŋ ðæt/</span></td><td class="pos">Intro</td><td class="vi">Để tôi bắt đầu bằng việc nói rằng…</td><td>Let me start by saying that reading is essential for young people.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">Overall,…</span></td><td><span class="say">(âu-vờ-rol)</span><br><span class="ipa">/ˌəʊvərˈɔːl/</span></td><td class="pos">Kết</td><td class="vi">Nhìn chung,…</td><td>Overall, the advantages clearly outweigh any downsides.</td></tr>
+      </table>
+      <p class="vi">👉 Bấm 🔊 trên từng cụm để nghe, và 🔊 ở ô ví dụ để nghe cả câu. Học thuộc ít nhất 1 cụm cho mỗi bước Intro–Point–Explain–Example–Kết.</p>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu hoàn chỉnh (~2 phút, áp template 3 điểm)</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the benefits of reading books for young people."</i> Mind map: knowledge / vocabulary / relaxation. Dưới đây là bài mẫu đi đúng cấu trúc Point–Explain–Example.</p>
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the benefits of reading books for young people.<i>Bài mẫu — Hãy nói về lợi ích của việc đọc sách đối với giới trẻ.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> reading, there are several clear benefits for young people, and I'd like to talk about three of them. <span class="hl">One of the main reasons</span> reading matters is that it builds knowledge. <span class="hl">This is because</span> books expose readers to ideas, cultures and facts they'd never encounter in daily life. <span class="hl">For instance,</span> a historical novel can teach more about a period than a textbook, simply because it makes the information memorable. <span class="hl">Moreover,</span> reading significantly improves language skills, especially vocabulary and grammar. <span class="hl">As a result,</span> students who read regularly tend to write and speak more fluently. <span class="hl">Another point worth mentioning is</span> that reading helps young people relax and reduce stress. <span class="hl">This can be explained by the fact that</span> getting absorbed in a story allows the mind to switch off from daily pressures, much like a form of meditation. <span class="hl">To sum up,</span> reading offers intellectual, linguistic and emotional benefits, which is why I believe it should be encouraged among young people.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến việc đọc sách, có một số lợi ích rõ ràng cho giới trẻ, và tôi muốn nói về ba trong số đó. Một trong những lý do chính khiến việc đọc sách quan trọng là nó xây dựng kiến thức. Điều này là vì sách đưa người đọc tiếp cận với những ý tưởng, nền văn hóa và sự thật mà họ sẽ không bao giờ gặp trong cuộc sống hằng ngày. Chẳng hạn, một cuốn tiểu thuyết lịch sử có thể dạy nhiều hơn về một giai đoạn so với sách giáo khoa, đơn giản vì nó khiến thông tin dễ nhớ hơn. Hơn nữa, đọc sách cải thiện đáng kể kỹ năng ngôn ngữ, đặc biệt là từ vựng và ngữ pháp. Kết quả là, học sinh đọc sách thường xuyên có xu hướng viết và nói trôi chảy hơn. Một điểm khác đáng nhắc đến là đọc sách giúp giới trẻ thư giãn và giảm căng thẳng. Điều này có thể giải thích bởi việc đắm chìm vào một câu chuyện cho phép tâm trí thoát khỏi áp lực hằng ngày, giống như một hình thức thiền định. Tóm lại, đọc sách mang lại lợi ích về trí tuệ, ngôn ngữ và cảm xúc, đó là lý do tôi tin rằng nên khuyến khích giới trẻ đọc sách.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">be exposed to</span></td><td><span class="say">(bi iks-pâuzd tu)</span><br><span class="ipa">/biː ɪkˈspəʊzd tuː/</span></td><td class="pos">v phr.</td><td class="vi">được tiếp xúc với</td></tr>
+            <tr><td><span class="en">memorable</span></td><td><span class="say">(mem-rơ-bồ)</span><br><span class="ipa">/ˈmemərəbl/</span></td><td class="pos">adj</td><td class="vi">đáng nhớ</td></tr>
+            <tr><td><span class="en">fluently</span></td><td><span class="say">(phlu-ừnt-li)</span><br><span class="ipa">/ˈfluːəntli/</span></td><td class="pos">adv</td><td class="vi">trôi chảy</td></tr>
+            <tr><td><span class="en">get absorbed in</span></td><td><span class="say">(gét ép-dóbđ in)</span><br><span class="ipa">/ɡet əbˈzɔːbd ɪn/</span></td><td class="pos">v phr.</td><td class="vi">bị cuốn hút vào</td></tr>
+            <tr><td><span class="en">switch off</span></td><td><span class="say">(x-uých óp)</span><br><span class="ipa">/swɪtʃ ɒf/</span></td><td class="pos">phr.v</td><td class="vi">thoát khỏi, ngừng nghĩ về</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (knowledge), câu 5-6 = Point 2 (vocabulary), câu 7-8 = Point 3 (relaxation), câu 9 = Kết. Đúng khung là đủ 2 phút.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up: Do you think reading will disappear because of technology?<i>Câu hỏi thêm: Bạn có nghĩ việc đọc sách sẽ biến mất vì công nghệ không?</i></p>
+        <p class="ans">I don't think so. <span class="hl">While it's true that</span> screens have changed how we consume content, reading itself hasn't disappeared — it has simply shifted to e-books and audiobooks. The core benefits, like gaining knowledge and improving vocabulary, remain the same regardless of the format.</p>
+        <p class="trans"><b>Dịch:</b> Tôi không nghĩ vậy. Dù đúng là màn hình đã thay đổi cách chúng ta tiếp nhận nội dung, việc đọc sách bản thân nó không biến mất — nó chỉ đơn giản chuyển sang sách điện tử và sách nói. Những lợi ích cốt lõi, như tích lũy kiến thức và cải thiện từ vựng, vẫn giữ nguyên bất kể định dạng nào.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">consume content</span></td><td><span class="say">(cần-xium kón-ten)</span><br><span class="ipa">/kənˈsjuːm ˈkɒntent/</span></td><td class="pos">v phr.</td><td class="vi">tiếp nhận nội dung</td></tr>
+            <tr><td><span class="en">shift to</span></td><td><span class="say">(síp tu)</span><br><span class="ipa">/ʃɪft tuː/</span></td><td class="pos">v</td><td class="vi">chuyển sang</td></tr>
+            <tr><td><span class="en">regardless of</span></td><td><span class="say">(ri-gạd-lịs óv)</span><br><span class="ipa">/rɪˈɡɑːdləs əv/</span></td><td class="pos">prep phr.</td><td class="vi">bất kể</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (10 phút) — tự lập mind map &amp; ghi âm</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa Point–Explain–Example.</li>
+        <li>Thử đề mới: <i>"Talk about the impact of social media on teenagers."</i> — dành đúng <b>1 phút</b>, chỉ viết từ khóa cho 3 nhánh (không viết câu).</li>
+        <li>Dựa vào mind map vừa lập, tự nói 2 phút — ghi âm.</li>
+        <li>Ép mình dùng ít nhất 1 cụm cho mỗi bước ở mục 2.</li>
+        <li>Bấm 🔁 "Lặp đoạn + dịch" ở bài mẫu để nghe lặp Anh–Việt trong khi làm việc khác.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist ghi nhớ template Part 3</h3>
+    <ul>
+      <li>Trong 1 phút chuẩn bị, có <b>chỉ ghi từ khóa</b> (không viết câu hoàn chỉnh) không?</li>
+      <li>Mind map có đủ <b>2–3 nhánh ý</b> rõ ràng, không trùng lặp không?</li>
+      <li>Mỗi nhánh khi nói có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> (nhắc lại chủ đề) và câu <b>kết</b> (tóm tắt) không?</li>
+      <li>Nói được <b>khoảng 2 phút</b> mà không dừng lâu quá không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 29 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 30 — FORMAT Part 3: Cụm phát triển ý &amp; follow-up. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

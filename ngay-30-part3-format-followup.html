@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 30 — FORMAT Part 3: Cụm phát triển ý &amp; Follow-up</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 30 · PART 3</span>
+  <h1>🔗 FORMAT Part 3: Cụm phát triển ý &amp; Trả lời Follow-up</h1>
+  <p>Tuần 5 · Topic Development · Mục tiêu: dùng thành thạo cụm nối ý và xử lý tốt các câu hỏi phụ Why…?/Do you think…?/How…?</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học cụm phát triển ý: For instance / This is because / As a result / Moreover (mục 1)</div>
+        <div><b>15'</b><br>Học cách trả lời follow-up: Why…? / Do you think…? / How…? (mục 2)</div>
+        <div><b>20'</b><br>Đọc bài mẫu &amp; 2 follow-up (mục 3)</div>
+        <div><b>10'</b><br>Nói thử 1 đề + 2 câu follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. CỤM PHÁT TRIỂN Ý -->
+  <div class="card">
+    <h2>1. Cụm từ phát triển ý (idea-development connectors)</h2>
+    <div class="body">
+      <p class="vi">Để một bài Part 3 nghe mạch lạc, bạn cần liên kết các ý bằng những từ nối rõ ràng, không chỉ dùng "and" hay "also" lặp đi lặp lại. Dưới đây là 12 cụm quan trọng nhất để phát triển và liên kết ý.</p>
+      <table class="main">
+        <tr><th>#</th><th>Cụm từ</th><th>Phiên âm</th><th>Chức năng</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">For instance,…</span></td><td><span class="say">(fo in-stừns)</span><br><span class="ipa">/fɔːr ˈɪnstəns/</span></td><td class="pos">Ví dụ</td><td class="vi">Chẳng hạn như,…</td><td>For instance, video calls let families stay close despite distance.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">This is because…</span></td><td><span class="say">(đis iz bi-kóz)</span><br><span class="ipa">/ðɪs ɪz bɪˈkɒz/</span></td><td class="pos">Giải thích</td><td class="vi">Điều này là vì…</td><td>This is because messages can be sent instantly.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">As a result,…</span></td><td><span class="say">(ez ơ ri-dzăn)</span><br><span class="ipa">/əz ə rɪˈzʌlt/</span></td><td class="pos">Kết quả</td><td class="vi">Kết quả là,…</td><td>As a result, people feel more connected than ever.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">Moreover,…</span></td><td><span class="say">(mo-rô-vờ)</span><br><span class="ipa">/mɔːˈrəʊvər/</span></td><td class="pos">Thêm ý</td><td class="vi">Hơn nữa,…</td><td>Moreover, it allows businesses to reach global customers.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">Furthermore,…</span></td><td><span class="say">(phợ-thơ-mo)</span><br><span class="ipa">/ˈfɜːðəmɔː/</span></td><td class="pos">Thêm ý</td><td class="vi">Hơn thế nữa,…</td><td>Furthermore, remote work has become far easier.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">Consequently,…</span></td><td><span class="say">(kón-si-quần-li)</span><br><span class="ipa">/ˈkɒnsɪkwəntli/</span></td><td class="pos">Kết quả</td><td class="vi">Do đó,…</td><td>Consequently, face-to-face interaction has declined.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">In other words,…</span></td><td><span class="say">(in a-đơ uợt-x)</span><br><span class="ipa">/ɪn ˈʌðə wɜːdz/</span></td><td class="pos">Diễn giải</td><td class="vi">Nói cách khác,…</td><td>In other words, technology has both pros and cons.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">Not only… but also…</span></td><td><span class="say">(nót ôn-li bát ol-sâu)</span><br><span class="ipa">/nɒt ˈəʊnli bʌt ˈɔːlsəʊ/</span></td><td class="pos">Nhấn mạnh</td><td class="vi">Không chỉ… mà còn…</td><td>It's not only convenient but also cost-effective.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">On the other hand,…</span></td><td><span class="say">(on đi a-đơ hen)</span><br><span class="ipa">/ɒn ði ˈʌðə hænd/</span></td><td class="pos">Đối lập</td><td class="vi">Mặt khác,…</td><td>On the other hand, it can reduce real human contact.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">To put it another way,…</span></td><td><span class="say">(tu pút ít ơ-na-đơ uê)</span><br><span class="ipa">/tə pʊt ɪt əˈnʌðə weɪ/</span></td><td class="pos">Diễn giải</td><td class="vi">Nói theo cách khác,…</td><td>To put it another way, communication has become instant.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">That said,…</span></td><td><span class="say">(đát xet)</span><br><span class="ipa">/ðæt sed/</span></td><td class="pos">Đối lập</td><td class="vi">Dù vậy,…</td><td>That said, we should still value in-person meetings.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">Ultimately,…</span></td><td><span class="say">(ăn-ti-mịt-li)</span><br><span class="ipa">/ˈʌltɪmətli/</span></td><td class="pos">Kết</td><td class="vi">Cuối cùng,…</td><td>Ultimately, technology has reshaped how we connect.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. TRẢ LỜI FOLLOW-UP -->
+  <div class="card">
+    <h2>2. Chiến lược trả lời câu hỏi phụ (Follow-up questions)</h2>
+    <div class="body">
+      <p class="vi">Giám khảo thường hỏi thêm 2–4 câu ngắn sau phần nói chính. Ba dạng phổ biến nhất và cách xử lý:</p>
+      <div class="struct">
+        <span><b>Why…?</b>Nêu lý do ngắn gọn (1 câu) + giải thích/ví dụ (1 câu)</span>
+        <span><b>Do you think…?</b>Trả lời quan điểm rõ ràng (Yes/No/To some extent) + lý do</span>
+        <span><b>How…?</b>Mô tả cách thức/quá trình ngắn gọn, có thể liệt kê 1-2 bước</span>
+      </div>
+      <p class="vi">👉 Với follow-up, câu trả lời chỉ cần <b>20–30 giây</b>, không cần đủ 3 điểm như phần nói chính — quan trọng là trả lời <b>đúng trọng tâm câu hỏi</b> và có ít nhất 1 lý do/ví dụ.</p>
+      <div class="chips">
+        <span>Well, personally, I think…<i>À, cá nhân tôi nghĩ…</i></span>
+        <span>To some extent, yes.<i>Ở một mức độ nào đó thì đúng vậy.</i></span>
+        <span>Not necessarily.<i>Không hẳn vậy.</i></span>
+        <span>The way I see it,…<i>Theo cách tôi nhìn nhận thì…</i></span>
+        <span>It really depends on…<i>Điều đó thực sự phụ thuộc vào…</i></span>
+        <span>Simply put,…<i>Nói đơn giản thì,…</i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the impact of technology on communication.<i>Bài mẫu — Hãy nói về tác động của công nghệ đến việc giao tiếp.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> technology's impact on communication, I'd like to focus on three points. Firstly, technology has made communication far faster. <span class="hl">This is because</span> messages, calls and video chats can now happen instantly, no matter the distance. <span class="hl">For instance,</span> families living in different countries can still see each other's faces every day through video calls. <span class="hl">Moreover,</span> technology has widened the number of people we can stay in touch with. <span class="hl">As a result,</span> we can maintain friendships and professional networks that would have faded away in the past. <span class="hl">On the other hand,</span> this constant connectivity has a downside — face-to-face interaction has noticeably declined. <span class="hl">Not only</span> do people spend more time on screens, <span class="hl">but</span> conversations <span class="hl">also</span> feel shorter and less personal than before. <span class="hl">That said,</span> I still believe the benefits outweigh the drawbacks overall. <span class="hl">Ultimately,</span> technology has reshaped communication into something faster, wider, but perhaps a little less intimate.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến tác động của công nghệ đối với giao tiếp, tôi muốn tập trung vào ba điểm. Thứ nhất, công nghệ đã khiến việc giao tiếp nhanh hơn nhiều. Điều này là vì tin nhắn, cuộc gọi và trò chuyện video giờ có thể diễn ra ngay lập tức, bất kể khoảng cách. Chẳng hạn, các gia đình sống ở những quốc gia khác nhau vẫn có thể nhìn thấy mặt nhau mỗi ngày qua video call. Hơn nữa, công nghệ đã mở rộng số người chúng ta có thể giữ liên lạc. Kết quả là, chúng ta có thể duy trì tình bạn và các mối quan hệ công việc mà trước đây sẽ dần phai nhạt. Mặt khác, sự kết nối liên tục này có mặt trái — sự tương tác trực tiếp đã giảm rõ rệt. Không chỉ mọi người dành nhiều thời gian hơn cho màn hình, mà các cuộc trò chuyện cũng trở nên ngắn hơn và kém cá nhân hơn trước. Dù vậy, tôi vẫn tin rằng lợi ích vượt trội hơn hạn chế nói chung. Cuối cùng, công nghệ đã định hình lại giao tiếp thành thứ nhanh hơn, rộng hơn, nhưng có lẽ kém gần gũi hơn một chút.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">connectivity</span></td><td><span class="say">(cơ-nếc-tí-vờ-ti)</span><br><span class="ipa">/kəˌnekˈtɪvəti/</span></td><td class="pos">n</td><td class="vi">sự kết nối</td></tr>
+            <tr><td><span class="en">fade away</span></td><td><span class="say">(phêd ơ-uê)</span><br><span class="ipa">/feɪd əˈweɪ/</span></td><td class="pos">phr.v</td><td class="vi">phai nhạt dần</td></tr>
+            <tr><td><span class="en">outweigh</span></td><td><span class="say">(ao-oây)</span><br><span class="ipa">/aʊtˈweɪ/</span></td><td class="pos">v</td><td class="vi">vượt trội hơn, lớn hơn</td></tr>
+            <tr><td><span class="en">intimate</span></td><td><span class="say">(in-ti-mịt)</span><br><span class="ipa">/ˈɪntɪmət/</span></td><td class="pos">adj</td><td class="vi">gần gũi, thân mật</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-3 = Point 1 (speed), câu 4-5 = Point 2 (reach), câu 6-8 = Point 3 (downside), câu 9-10 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Why do you think some people prefer face-to-face communication?<i>Vì sao bạn nghĩ một số người vẫn thích giao tiếp trực tiếp?</i></p>
+        <p class="ans"><span class="hl">This is because</span> face-to-face communication allows people to read body language and tone of voice, which text messages simply can't convey. For example, a joke can easily be misunderstood in a text but is instantly clear in person.</p>
+        <p class="trans"><b>Dịch:</b> Điều này là vì giao tiếp trực tiếp cho phép mọi người đọc được ngôn ngữ cơ thể và giọng điệu, điều mà tin nhắn đơn giản là không thể truyền tải. Ví dụ, một câu đùa dễ bị hiểu lầm trong tin nhắn nhưng lại rõ ràng ngay lập tức khi nói trực tiếp.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">body language</span></td><td><span class="say">(bo-đi lăng-quịt)</span><br><span class="ipa">/ˈbɒdi ˈlæŋɡwɪdʒ/</span></td><td class="pos">n phr.</td><td class="vi">ngôn ngữ cơ thể</td></tr>
+            <tr><td><span class="en">convey</span></td><td><span class="say">(cần-vê)</span><br><span class="ipa">/kənˈveɪ/</span></td><td class="pos">v</td><td class="vi">truyền tải</td></tr>
+            <tr><td><span class="en">misunderstood</span></td><td><span class="say">(mis-ân-đờ-x-tút)</span><br><span class="ipa">/ˌmɪsʌndəˈstʊd/</span></td><td class="pos">adj</td><td class="vi">bị hiểu lầm</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: Do you think we will communicate mostly through technology in the future?<i>Bạn có nghĩ trong tương lai chúng ta sẽ giao tiếp chủ yếu qua công nghệ không?</i></p>
+        <p class="ans"><span class="hl">To some extent, yes.</span> Given how fast technology is developing, I think virtual communication will become even more common, especially with tools like virtual reality. However, I doubt it will fully replace face-to-face contact, since humans naturally crave real connection.</p>
+        <p class="trans"><b>Dịch:</b> Ở một mức độ nào đó thì đúng vậy. Với tốc độ phát triển của công nghệ hiện nay, tôi nghĩ giao tiếp ảo sẽ ngày càng phổ biến hơn, đặc biệt với các công cụ như thực tế ảo. Tuy nhiên, tôi ngờ rằng nó sẽ không hoàn toàn thay thế được tiếp xúc trực tiếp, vì con người vốn khao khát kết nối thật sự.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">virtual reality</span></td><td><span class="say">(vợ-chu-ồ ri-e-li-ti)</span><br><span class="ipa">/ˈvɜːtʃuəl riˈæləti/</span></td><td class="pos">n phr.</td><td class="vi">thực tế ảo</td></tr>
+            <tr><td><span class="en">replace</span></td><td><span class="say">(ri-plês)</span><br><span class="ipa">/rɪˈpleɪs/</span></td><td class="pos">v</td><td class="vi">thay thế</td></tr>
+            <tr><td><span class="en">crave</span></td><td><span class="say">(crêiv)</span><br><span class="ipa">/kreɪv/</span></td><td class="pos">v</td><td class="vi">khao khát</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (10 phút) — nói thử đề + 2 follow-up, ghi âm</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển đoạn bằng từ nối ở mục 1.</li>
+        <li>Thử đề mới: <i>"Talk about the advantages and disadvantages of working from home."</i> — lập mind map 1 phút, nói 2 phút — ghi âm.</li>
+        <li>Tự đặt 2 câu follow-up cho chính mình (1 câu Why…?, 1 câu Do you think…?) và trả lời trong 20–30 giây mỗi câu.</li>
+        <li>Ép mình dùng ít nhất 3 cụm nối ý khác nhau ở mục 1.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist Part 3: cụm nối &amp; follow-up</h3>
+    <ul>
+      <li>Có dùng ít nhất <b>3 cụm nối ý khác nhau</b> (không lặp lại "and", "also") không?</li>
+      <li>Câu trả lời follow-up có <b>đúng trọng tâm câu hỏi</b> không?</li>
+      <li>Follow-up có đủ <b>1 lý do/ví dụ</b>, không trả lời cụt lủn "Yes/No" không?</li>
+      <li>Với câu "Do you think…?" có nêu <b>quan điểm rõ ràng</b> ngay từ đầu không?</li>
+      <li>Tổng thời gian follow-up mỗi câu có nằm trong <b>20–30 giây</b> không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 30 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 31 — Benefits of learning English. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

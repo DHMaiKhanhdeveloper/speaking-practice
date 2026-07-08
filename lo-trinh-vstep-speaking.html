@@ -130,24 +130,24 @@
 <script>
 /* ---------- DỮ LIỆU LỘ TRÌNH ---------- */
 // Khung chuẩn cho 1 ngày học 1 chủ đề Part 1
-function p1day(topic, vocab){
-  return {t:"p1", title:"Chủ đề: "+topic, tasks:[
+function p1day(topic, vocab, link){
+  return {t:"p1", title:"Chủ đề: "+topic, link, tasks:[
     ["Học 12–15 từ vựng & cụm về "+vocab,"15"],
     ["Xem câu hỏi thường gặp + chuẩn bị ý mẫu (lý do + ví dụ)","15"],
     ["Trả lời 6 câu Part 1 về "+topic+" (ghi âm)","20"],
     ["Nghe lại, ghi lỗi & nói lại 2 câu yếu nhất","10"]]};
 }
 // Khung 1 ngày 1 chủ đề Part 2
-function p2day(topic){
-  return {t:"p2", title:"Part 2: "+topic, tasks:[
+function p2day(topic, link){
+  return {t:"p2", title:"Part 2: "+topic, link, tasks:[
     ["Đọc đề + lập dàn ý trong 1 phút (chọn phương án + 2 lý do)","10"],
     ["Học 8–10 từ vựng & cụm liên quan chủ đề","15"],
     ["Nói 2 phút theo template (ghi âm)","20"],
     ["Nghe lại, kiểm tra đủ 2 lý do + ví dụ, nói lại lần 2","15"]]};
 }
 // Khung 1 ngày 1 chủ đề Part 3
-function p3day(topic){
-  return {t:"p3", title:"Part 3: "+topic, tasks:[
+function p3day(topic, link){
+  return {t:"p3", title:"Part 3: "+topic, link, tasks:[
     ["Lập mind map keyword trong 1 phút","10"],
     ["Học 8–10 từ vựng & cụm liên quan chủ đề","15"],
     ["Nói 2 phút (3 ý: Point–Explain–Example) + 2 câu follow-up (ghi âm)","20"],
@@ -157,68 +157,68 @@ function p3day(topic){
 const PLAN = {
   g1: { title:"Giai đoạn 1", weeks:[
     { w:1, goal:"Part 1 — 7 chủ đề nền tảng", days:[
-      p1day("Family (Gia đình)","gia đình, họ hàng, mối quan hệ"),
-      p1day("Hobbies & Free time (Sở thích)","sở thích, giải trí, thời gian rảnh"),
-      p1day("Hometown (Quê hương)","quê hương, nơi sống, đặc điểm vùng miền"),
-      p1day("Daily routine (Sinh hoạt hằng ngày)","thói quen, giờ giấc, công việc thường ngày"),
-      p1day("Friends (Bạn bè)","bạn bè, tính cách, kỷ niệm"),
-      p1day("Food & Cooking (Ẩm thực)","món ăn, nấu nướng, khẩu vị"),
-      p1day("Work / Study (Công việc / Học tập)","nghề nghiệp, môn học, mục tiêu")
+      p1day("Family (Gia đình)","gia đình, họ hàng, mối quan hệ","ngay-01-family.html"),
+      p1day("Hobbies & Free time (Sở thích)","sở thích, giải trí, thời gian rảnh","ngay-02-hobbies.html"),
+      p1day("Hometown (Quê hương)","quê hương, nơi sống, đặc điểm vùng miền","ngay-03-hometown.html"),
+      p1day("Daily routine (Sinh hoạt hằng ngày)","thói quen, giờ giấc, công việc thường ngày","ngay-04-daily-routine.html"),
+      p1day("Friends (Bạn bè)","bạn bè, tính cách, kỷ niệm","ngay-05-friends.html"),
+      p1day("Food & Cooking (Ẩm thực)","món ăn, nấu nướng, khẩu vị","ngay-06-food.html"),
+      p1day("Work / Study (Công việc / Học tập)","nghề nghiệp, môn học, mục tiêu","ngay-07-work-study.html")
     ]},
     { w:2, goal:"Part 1 — 7 chủ đề mở rộng", days:[
-      p1day("Music (Âm nhạc)","thể loại nhạc, nhạc cụ, ca sĩ"),
-      p1day("Sports & Exercise (Thể thao)","môn thể thao, tập luyện, sức khỏe"),
-      p1day("Shopping (Mua sắm)","mua sắm, cửa hàng, online"),
-      p1day("Holidays & Festivals (Lễ hội)","ngày lễ, phong tục, ăn mừng"),
-      p1day("Technology & Phones (Công nghệ)","điện thoại, ứng dụng, mạng xã hội"),
-      p1day("Weather & Seasons (Thời tiết)","mùa, khí hậu, thời tiết yêu thích"),
-      p1day("Travel & Transport (Du lịch)","du lịch, phương tiện, địa điểm")
+      p1day("Music (Âm nhạc)","thể loại nhạc, nhạc cụ, ca sĩ","ngay-08-music.html"),
+      p1day("Sports & Exercise (Thể thao)","môn thể thao, tập luyện, sức khỏe","ngay-09-sports.html"),
+      p1day("Shopping (Mua sắm)","mua sắm, cửa hàng, online","ngay-10-shopping.html"),
+      p1day("Holidays & Festivals (Lễ hội)","ngày lễ, phong tục, ăn mừng","ngay-11-holidays.html"),
+      p1day("Technology & Phones (Công nghệ)","điện thoại, ứng dụng, mạng xã hội","ngay-12-technology.html"),
+      p1day("Weather & Seasons (Thời tiết)","mùa, khí hậu, thời tiết yêu thích","ngay-13-weather.html"),
+      p1day("Travel & Transport (Du lịch)","du lịch, phương tiện, địa điểm","ngay-14-travel-transport.html")
     ]}
   ]},
   g2: { title:"Giai đoạn 2", weeks:[
     { w:3, goal:"Format Part 2 (2 ngày) + 5 chủ đề", days:[
-      {t:"rev", title:"FORMAT Part 2 — Template", tasks:[
+      {t:"rev", title:"FORMAT Part 2 — Template", link:"ngay-15-part2-format-template.html", tasks:[
         ["Hiểu cấu trúc Part 2: đề cho 3 phương án, chọn 1","10"],
         ["Học template: Chọn → Lý do 1 (+ví dụ) → Lý do 2 (+ví dụ) → Loại bỏ phương án khác","25"],
         ["Xem 1 bài mẫu Part 2 điểm cao","15"],
         ["Tập đọc đề & gạch keyword","10"]]},
-      {t:"rev", title:"FORMAT Part 2 — Cụm từ & lập dàn ý", tasks:[
+      {t:"rev", title:"FORMAT Part 2 — Cụm từ & lập dàn ý", link:"ngay-16-part2-format-phrases.html", tasks:[
         ["Học cụm so sánh: Compared to… / rather than… / the main advantage…","15"],
         ["Học cụm bảo vệ quan điểm & phản biện phương án khác","15"],
         ["Luyện lập dàn ý trong 1 phút cho 2 đề","20"],
         ["Nói thử 1 đề ngắn (ghi âm)","10"]]},
-      p2day("Choosing a gift for a friend (Chọn quà tặng)"),
-      p2day("Choosing a holiday destination (Chọn nơi đi nghỉ)"),
-      p2day("Choosing a means of transport (Chọn phương tiện đi lại)"),
-      p2day("Choosing a way to learn English (Chọn cách học tiếng Anh)"),
-      p2day("Choosing a way to keep fit (Chọn cách giữ sức khỏe)")
+      p2day("Choosing a gift for a friend (Chọn quà tặng)","ngay-17-choosing-gift.html"),
+      p2day("Choosing a holiday destination (Chọn nơi đi nghỉ)","ngay-18-choosing-holiday.html"),
+      p2day("Choosing a means of transport (Chọn phương tiện đi lại)","ngay-19-choosing-transport.html"),
+      p2day("Choosing a way to learn English (Chọn cách học tiếng Anh)","ngay-20-choosing-learn-english.html"),
+      p2day("Choosing a way to keep fit (Chọn cách giữ sức khỏe)","ngay-21-choosing-keep-fit.html")
     ]},
     { w:4, goal:"Part 2 — 7 chủ đề", days:[
-      p2day("Choosing a place to live (Chọn nơi sống)"),
-      p2day("Choosing a way to reduce stress (Chọn cách giảm căng thẳng)"),
-      p2day("Choosing how to spend free time (Chọn cách dùng thời gian rảnh)"),
-      p2day("Choosing a part-time job (Chọn việc làm thêm)"),
-      p2day("Choosing a way to save money (Chọn cách tiết kiệm tiền)"),
-      p2day("Choosing how to celebrate an event (Chọn cách tổ chức dịp đặc biệt)"),
-      {t:"rev", title:"Ôn tập & mini test Part 2", tasks:[
+      p2day("Choosing a place to live (Chọn nơi sống)","ngay-22-choosing-place-live.html"),
+      p2day("Choosing a way to reduce stress (Chọn cách giảm căng thẳng)","ngay-23-choosing-reduce-stress.html"),
+      p2day("Choosing how to spend free time (Chọn cách dùng thời gian rảnh)","ngay-24-choosing-free-time.html"),
+      p2day("Choosing a part-time job (Chọn việc làm thêm)","ngay-25-choosing-parttime-job.html"),
+      p2day("Choosing a way to save money (Chọn cách tiết kiệm tiền)","ngay-26-choosing-save-money.html"),
+      p2day("Choosing how to celebrate an event (Chọn cách tổ chức dịp đặc biệt)","ngay-27-choosing-celebrate-event.html"),
+      {t:"rev", title:"Ôn tập & mini test Part 2", link:"ngay-28-part2-review-test.html", tasks:[
         ["Ôn template + toàn bộ cụm từ Part 2","15"],
         ["Làm 2 đề Part 2 liên tiếp, bấm giờ (ghi âm)","30"],
         ["Tự chấm 4 tiêu chí, ghi 3 điểm cần cải thiện","15"]]}
     ]}
   ]},
   g3: { title:"Giai đoạn 3", weeks:[
-    { w:5, goal:"Format Part 3 (2 ngày) + 5 chủ đề", days:[
-      {t:"rev", title:"FORMAT Part 3 — Template & mind map", tasks:[
+    { w:5, goal:"Format Part 3 (2 ngày) + 5 chủ đề (bài học đầy đủ: ngày 29–31)", days:[
+      {t:"rev", title:"FORMAT Part 3 — Template & mind map", link:"ngay-29-part3-format-template.html", tasks:[
         ["Hiểu cấu trúc Part 3 + cách đọc sơ đồ gợi ý","10"],
         ["Học template: Mở bài → 3 ý (Point–Explain–Example) → Kết","20"],
         ["Tập viết mind map keyword trong 1 phút (không viết câu)","15"],
         ["Xem 1 bài mẫu Part 3 điểm cao","15"]]},
-      {t:"rev", title:"FORMAT Part 3 — Cụm phát triển ý & follow-up", tasks:[
+      {t:"rev", title:"FORMAT Part 3 — Cụm phát triển ý & follow-up", link:"ngay-30-part3-format-followup.html", tasks:[
         ["Học cụm: For instance / This is because / As a result / Moreover","15"],
         ["Học cách trả lời follow-up: Why…? / Do you think…? / How…?","15"],
         ["Nói thử 1 đề + 2 câu follow-up (ghi âm)","20"],
         ["Nghe lại, ghi chú điểm cần sửa","10"]]},
-      p3day("Benefits of learning English (Lợi ích học tiếng Anh)"),
+      p3day("Benefits of learning English (Lợi ích học tiếng Anh)","ngay-31-benefits-learning-english.html"),
       p3day("Importance of physical exercise (Tầm quan trọng của tập thể dục)"),
       p3day("Impact of technology on life (Tác động của công nghệ)"),
       p3day("Benefits of reading books (Lợi ích của đọc sách)"),
@@ -322,7 +322,8 @@ function render(){
           const min = t[1]==="-" ? "" : `<span class="min">${t[1]}'</span>`;
           li+=`<li><label><input type="checkbox" id="${id}" data-week="${wk.w}"><span>${t[0]}</span></label>${min}</li>`;
         });
-        div.innerHTML=`<h4>${dayNames[i]}<span class="tag t-${d.t}">${tagLabel[d.t]}</span> — ${d.title}</h4><ul class="tasks">${li}</ul>`;
+        const titleHtml = d.link ? `<a href="${d.link}" target="_blank">${d.title} 📖</a>` : d.title;
+        div.innerHTML=`<h4>${dayNames[i]}<span class="tag t-${d.t}">${tagLabel[d.t]}</span> — ${titleHtml}</h4><ul class="tasks">${li}</ul>`;
         det.appendChild(div);
       });
       host.appendChild(det);

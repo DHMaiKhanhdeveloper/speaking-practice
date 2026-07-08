@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 15 — FORMAT Part 2: Template</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#155e7555,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 15 · PART 2</span>
+  <h1>🧩 FORMAT Part 2: Template — Cách xây bài nói 2 phút</h1>
+  <p>Tuần 3 · Solution Discussion · Mục tiêu: hiểu format Part 2 (đề cho 3 phương án → chọn 1 → nói ~2 phút) và nắm template 4 bước</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>10'</b><br>Hiểu format &amp; template (mục 1)</div>
+        <div><b>15'</b><br>Học cụm từ chức năng (mục 2)</div>
+        <div><b>20'</b><br>Đọc bài mẫu &amp; nói theo (mục 3)</div>
+        <div><b>15'</b><br>Tự lập dàn ý 2 đề &amp; <u>ghi âm</u> (mục 4)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. FORMAT + TEMPLATE -->
+  <div class="card">
+    <h2>1. Format Part 2 hoạt động thế nào?</h2>
+    <div class="body">
+      <p>Ở <b>Part 2</b> của VSTEP Speaking, giám khảo đưa cho bạn một tình huống kèm <b>3 phương án (A, B, C)</b>. Nhiệm vụ của bạn là <b>chọn 1 phương án</b> và <b>nói khoảng 2 phút</b> để bảo vệ lựa chọn đó, đồng thời giải thích vì sao <i>không</i> chọn 2 phương án còn lại.</p>
+      <p class="vi">👉 Bạn có <b>1 phút chuẩn bị</b> (được ghi chú) và <b>3 phút nói</b>. Đừng cố nói hết mọi ý — chọn 1 phương án rõ ràng và bảo vệ nó bằng 2 lý do có ví dụ.</p>
+      <p><b>Đề mẫu (dạng thường gặp):</b></p>
+      <div class="q">
+        <p class="ques">Your friend has just moved to a new city and wants to make new friends. Which of the following is the best way? (A) joining a sports club, (B) using social media, (C) attending evening classes.<i>Bạn của bạn vừa chuyển đến một thành phố mới và muốn kết bạn. Cách nào là tốt nhất? (A) tham gia câu lạc bộ thể thao, (B) dùng mạng xã hội, (C) đi học lớp buổi tối.</i></p>
+      </div>
+      <p><b>Template 4 bước — học thuộc để không bao giờ bí:</b></p>
+      <div class="struct">
+        <span><b>Choose</b>Nêu rõ phương án bạn chọn ngay câu đầu</span>
+        <span><b>Reason 1 + ví dụ</b>Lý do 1 + một ví dụ/tình huống cụ thể</span>
+        <span><b>Reason 2 + ví dụ</b>Lý do 2 + một ví dụ/tình huống cụ thể</span>
+        <span><b>Reject others</b>Nói ngắn vì sao 2 phương án kia kém hơn</span>
+      </div>
+      <p class="vi">Mỗi bước 2–3 câu là vừa đủ ~2 phút. Câu chốt: <i>"That's why I'd definitely go for…"</i></p>
+    </div>
+  </div>
+
+  <!-- 2. CỤM TỪ CHỨC NĂNG (BẢNG MAIN) -->
+  <div class="card">
+    <h2>2. Cụm từ chức năng cho từng bước (học &amp; nghe)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Cụm từ</th><th>Phiên âm</th><th>Bước</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">I'd definitely go for…</span></td><td><span class="say">(ai đờ đé-phi-nít-li gâu fo)</span><br><span class="ipa">/aɪd ˈdefɪnətli ɡəʊ fɔː/</span></td><td class="pos">Choose</td><td class="vi">Tôi chắc chắn sẽ chọn…</td><td>I'd definitely go for joining a sports club.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">Personally, I'd choose…</span></td><td><span class="say">(pớ-sơn-nơ-li ai chuz)</span><br><span class="ipa">/ˈpɜːsənəli aɪd tʃuːz/</span></td><td class="pos">Choose</td><td class="vi">Cá nhân tôi sẽ chọn…</td><td>Personally, I'd choose the first option.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">If I were him, I'd…</span></td><td><span class="say">(íp ai uơ him ai đờ)</span><br><span class="ipa">/ɪf aɪ wɜː hɪm aɪd/</span></td><td class="pos">Choose</td><td class="vi">Nếu tôi là anh ấy, tôi sẽ…</td><td>If I were him, I'd join a club.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">The main reason is that…</span></td><td><span class="say">(đơ mên ri-dừn iz đát)</span><br><span class="ipa">/ðə meɪn ˈriːzn ɪz ðæt/</span></td><td class="pos">Reason 1</td><td class="vi">Lý do chính là…</td><td>The main reason is that you meet people face to face.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">For example / For instance,…</span></td><td><span class="say">(fo íg-zăm-pồ / fo in-stừns)</span><br><span class="ipa">/fɔːr ɪɡˈzɑːmpl, fɔːr ˈɪnstəns/</span></td><td class="pos">Ví dụ</td><td class="vi">Ví dụ như,…</td><td>For example, you can chat while playing.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">On top of that,…</span></td><td><span class="say">(on tóp óv đát)</span><br><span class="ipa">/ɒn tɒp əv ðæt/</span></td><td class="pos">Reason 2</td><td class="vi">Hơn nữa,…</td><td>On top of that, it keeps you fit at the same time.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">Another benefit is that…</span></td><td><span class="say">(ơ-na-đơ ben-ơ-phít iz đát)</span><br><span class="ipa">/əˈnʌðə ˈbenɪfɪt ɪz ðæt/</span></td><td class="pos">Reason 2</td><td class="vi">Một lợi ích khác là…</td><td>Another benefit is that you share a real hobby.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">Unlike the other options,…</span></td><td><span class="say">(ăn-laik đi a-đơ óp-sừns)</span><br><span class="ipa">/ʌnˈlaɪk ði ˈʌðər ˈɒpʃnz/</span></td><td class="pos">Reject</td><td class="vi">Không giống các phương án kia,…</td><td>Unlike the other options, this feels more natural.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">rather than…</span></td><td><span class="say">(ra-đơ đen)</span><br><span class="ipa">/ˈrɑːðə ðæn/</span></td><td class="pos">Reject</td><td class="vi">thay vì…</td><td>You talk to real people rather than a screen.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">The downside of… is that…</span></td><td><span class="say">(đơ đao-said óv iz đát)</span><br><span class="ipa">/ðə ˈdaʊnsaɪd əv ɪz ðæt/</span></td><td class="pos">Reject</td><td class="vi">Nhược điểm của… là…</td><td>The downside of social media is that friendships stay shallow.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">That's why I'd choose…</span></td><td><span class="say">(đéts oai ai chuz)</span><br><span class="ipa">/ðæts waɪ aɪd tʃuːz/</span></td><td class="pos">Chốt</td><td class="vi">Đó là lý do tôi chọn…</td><td>That's why I'd choose a sports club overall.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">All in all,…</span></td><td><span class="say">(ol in ol)</span><br><span class="ipa">/ɔːl ɪn ɔːl/</span></td><td class="pos">Chốt</td><td class="vi">Nhìn chung,…</td><td>All in all, it's the most effective choice.</td></tr>
+      </table>
+      <p class="vi">👉 Bấm 🔊 trên từng cụm để nghe, và 🔊 ở ô ví dụ để nghe cả câu. Học thuộc ít nhất 1 cụm cho mỗi bước.</p>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU HOÀN CHỈNH -->
+  <div class="card">
+    <h2>3. Bài nói mẫu hoàn chỉnh (áp template)</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>chọn cách tốt nhất để giúp bạn mới chuyển đến kết bạn — (A) câu lạc bộ thể thao, (B) mạng xã hội, (C) lớp học buổi tối.</i> Dưới đây là bài mẫu ~2 phút đi đúng 4 bước.</p>
+
+      <div class="q">
+        <p class="ques">Model answer — Which is the best way to make new friends?<i>Bài mẫu — Cách nào là tốt nhất để kết bạn mới?</i></p>
+        <p class="ans"><span class="hl">Personally, I'd definitely go for joining a sports club.</span> <span class="hl">The main reason is that</span> you meet people face to face and share a real activity together. For example, when I moved to a new town, I joined a badminton group and got to know people within a week. <span class="hl">On top of that,</span> playing sport keeps you healthy while you socialise, so you get two benefits at once. For instance, after each match we usually have a drink and chat, which makes it easy to become close. <span class="hl">Unlike the other options,</span> a sports club builds friendships through real experiences <span class="hl">rather than</span> just online chatting. Using social media is convenient, but <span class="hl">the downside is that</span> those friendships often stay shallow, and evening classes are more about studying than making friends. <span class="hl">That's why I'd choose</span> a sports club overall.</p>
+        <p class="trans"><b>Dịch:</b> Cá nhân tôi chắc chắn sẽ chọn tham gia một câu lạc bộ thể thao. Lý do chính là bạn gặp mọi người trực tiếp và cùng chia sẻ một hoạt động thật sự. Ví dụ, khi tôi chuyển đến một thị trấn mới, tôi tham gia một nhóm cầu lông và làm quen được với mọi người chỉ trong một tuần. Hơn nữa, chơi thể thao giúp bạn khỏe mạnh trong khi giao lưu, nên bạn được hai lợi ích cùng lúc. Ví dụ, sau mỗi trận chúng tôi thường uống nước và trò chuyện, khiến việc trở nên thân thiết rất dễ dàng. Không giống các phương án kia, câu lạc bộ thể thao xây dựng tình bạn qua trải nghiệm thật thay vì chỉ trò chuyện trực tuyến. Dùng mạng xã hội thì tiện, nhưng nhược điểm là những tình bạn đó thường hời hợt, còn lớp học buổi tối thì thiên về học hơn là kết bạn. Đó là lý do tôi chọn câu lạc bộ thể thao.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">face to face</span></td><td><span class="say">(phêz tu phêz)</span><br><span class="ipa">/feɪs tə feɪs/</span></td><td class="pos">phr.</td><td class="vi">trực tiếp, mặt đối mặt</td></tr>
+            <tr><td><span class="en">get to know</span></td><td><span class="say">(gét tu nâu)</span><br><span class="ipa">/ɡet tə nəʊ/</span></td><td class="pos">v phr.</td><td class="vi">làm quen, hiểu dần</td></tr>
+            <tr><td><span class="en">socialise</span></td><td><span class="say">(sâu-sừ-laiz)</span><br><span class="ipa">/ˈsəʊʃəlaɪz/</span></td><td class="pos">v</td><td class="vi">giao lưu, kết giao</td></tr>
+            <tr><td><span class="en">shallow</span></td><td><span class="say">(sha-lâu)</span><br><span class="ipa">/ˈʃæləʊ/</span></td><td class="pos">adj</td><td class="vi">hời hợt, nông</td></tr>
+            <tr><td><span class="en">build friendships</span></td><td><span class="say">(bild frend-síps)</span><br><span class="ipa">/bɪld ˈfrendʃɪps/</span></td><td class="pos">v phr.</td><td class="vi">xây dựng tình bạn</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Choose, câu 2–3 = Reason 1 + ví dụ, câu 4–5 = Reason 2 + ví dụ, câu 6–7 = Reject, câu 8 = chốt. Đúng khung là đủ 2 phút.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up: Could social media still be useful here?<i>Câu hỏi thêm: Mạng xã hội có còn hữu ích trong trường hợp này không?</i></p>
+        <p class="ans">Yes, to some extent. <span class="hl">It can help you keep in touch</span> after you have already met people in person. However, I still think it works best as a support, not the main way to make close friends.</p>
+        <p class="trans"><b>Dịch:</b> Có, ở một mức độ nào đó. Nó có thể giúp bạn giữ liên lạc sau khi đã gặp mọi người trực tiếp. Tuy nhiên, tôi vẫn nghĩ nó phù hợp nhất khi đóng vai trò hỗ trợ, chứ không phải cách chính để kết bạn thân.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to some extent</span></td><td><span class="say">(tu sâm íks-tent)</span><br><span class="ipa">/tə səm ɪkˈstent/</span></td><td class="pos">phr.</td><td class="vi">ở một mức độ nào đó</td></tr>
+            <tr><td><span class="en">keep in touch</span></td><td><span class="say">(kip in tắch)</span><br><span class="ipa">/kiːp ɪn tʌtʃ/</span></td><td class="pos">idiom</td><td class="vi">giữ liên lạc</td></tr>
+            <tr><td><span class="en">in person</span></td><td><span class="say">(in pớ-sừn)</span><br><span class="ipa">/ɪn ˈpɜːsn/</span></td><td class="pos">phr.</td><td class="vi">trực tiếp</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN LẬP DÀN Ý -->
+  <div class="card">
+    <h2>4. Luyện nói (20 phút) — áp template, ghi âm</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 4 bước.</li>
+        <li>Chọn <b>phương án khác</b> (ví dụ: B — mạng xã hội) và tự nói lại theo đúng template — ghi âm.</li>
+        <li>Ép mình dùng ít nhất 1 cụm cho mỗi bước ở mục 2.</li>
+        <li>Thử đề mới: <i>"Your friend wants to relax after a stressful week. Which is best: (A) watching a film, (B) going for a walk, (C) meeting friends?"</i> — chọn 1, nói 2 phút.</li>
+        <li>Bấm 🔁 <b>"Lặp đoạn + dịch"</b> ở bài mẫu để nghe lặp Anh–Việt trong khi làm việc khác.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist ghi nhớ template</h3>
+    <ul>
+      <li>Câu đầu có <b>nêu rõ phương án chọn</b> chưa? (Choose)</li>
+      <li>Có đủ <b>2 lý do</b>, mỗi lý do kèm <b>1 ví dụ cụ thể</b> chưa?</li>
+      <li>Có <b>nhắc 2 phương án kia</b> và nói vì sao kém hơn không? (Reject others)</li>
+      <li>Có câu <b>chốt</b> ("That's why…" / "All in all…") không?</li>
+      <li>Nói được <b>khoảng 2 phút</b> mà không dừng lâu quá không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 15 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 16 — FORMAT Part 2: Cụm từ &amp; lập dàn ý. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>
