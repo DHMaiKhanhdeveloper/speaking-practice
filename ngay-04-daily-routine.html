@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 4 — Part 1: Daily Routine</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#fb923c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#7c2d1255,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 4 · PART 1</span>
+  <h1>⏰ Daily Routine — Sinh hoạt hằng ngày</h1>
+  <p>Tuần 1 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về thói quen & sinh hoạt hằng ngày</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 13 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to wake up / get up</span></td><td><span class="say">(uêch úp / ghét úp)</span><br><span class="ipa">/weɪk ʌp/, /ɡet ʌp/</span></td><td class="pos">phr.v</td><td class="vi">thức dậy / ra khỏi giường</td><td>I usually wake up at six and get up straight away.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">daily routine</span></td><td><span class="say">(đây-li ru-tin)</span><br><span class="ipa">/ˈdeɪli ruːˈtiːn/</span></td><td class="pos">n phr.</td><td class="vi">thói quen hằng ngày</td><td>My daily routine is quite simple but busy.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to have a lie-in</span></td><td><span class="say">(hév ơ lai-in)</span><br><span class="ipa">/hæv ə ˈlaɪ ɪn/</span></td><td class="pos">v phr.</td><td class="vi">ngủ nướng, ngủ dậy muộn</td><td>At weekends I love to have a lie-in.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to get ready</span></td><td><span class="say">(ghét re-đi)</span><br><span class="ipa">/ɡet ˈredi/</span></td><td class="pos">v phr.</td><td class="vi">chuẩn bị (đi đâu đó)</td><td>It takes me about half an hour to get ready.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to commute</span></td><td><span class="say">(cơ-miut)</span><br><span class="ipa">/kəˈmjuːt/</span></td><td class="pos">v</td><td class="vi">đi lại (giữa nhà và chỗ làm)</td><td>I commute to work by motorbike every day.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to run errands</span></td><td><span class="say">(răn e-rừndz)</span><br><span class="ipa">/rʌn ˈerəndz/</span></td><td class="pos">v phr.</td><td class="vi">chạy việc vặt</td><td>I run a few errands after work, like grocery shopping.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">household chores</span></td><td><span class="say">(hao-sờ-hâuld choz)</span><br><span class="ipa">/ˈhaʊshəʊld tʃɔːz/</span></td><td class="pos">n phr.</td><td class="vi">việc nhà</td><td>In the evening I do the household chores.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">a tight schedule</span></td><td><span class="say">(ơ tait she-jiu)</span><br><span class="ipa">/ə taɪt ˈʃedjuːl/</span></td><td class="pos">n phr.</td><td class="vi">lịch trình dày đặc, kín</td><td>On weekdays I have a pretty tight schedule.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to wind down</span></td><td><span class="say">(uaind đao-n)</span><br><span class="ipa">/waɪnd daʊn/</span></td><td class="pos">phr.v</td><td class="vi">thư giãn, hạ nhiệt cuối ngày</td><td>I wind down by reading before bed.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">a night owl / a morning person</span></td><td><span class="say">(ơ nait au-lờ / mo-ninh pớ-sừn)</span><br><span class="ipa">/ə naɪt aʊl/, /ˈmɔːnɪŋ ˈpɜːsn/</span></td><td class="pos">n phr.</td><td class="vi">cú đêm / người dậy sớm</td><td>I'm a night owl, so mornings are hard for me.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to stick to a routine</span></td><td><span class="say">(stích tu ơ ru-tin)</span><br><span class="ipa">/stɪk tu ə ruːˈtiːn/</span></td><td class="pos">v phr.</td><td class="vi">bám sát, duy trì thói quen</td><td>I try to stick to a routine even at weekends.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">to nod off</span></td><td><span class="say">(nót óp)</span><br><span class="ipa">/nɒd ɒf/</span></td><td class="pos">phr.v</td><td class="vi">ngủ gật, thiếp đi</td><td>I sometimes nod off on the bus home.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">first thing in the morning</span></td><td><span class="say">(fớst thing in đờ mo-ninh)</span><br><span class="ipa">/fɜːst θɪŋ ɪn ðə ˈmɔːnɪŋ/</span></td><td class="pos">idiom</td><td class="vi">việc đầu tiên vào buổi sáng</td><td>I check my phone first thing in the morning.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Well, let me see…<i>À, để tôi xem nào…</i></span>
+        <span>That's a good question.<i>Đó là một câu hỏi hay.</i></span>
+        <span>To be honest,…<i>Thành thật mà nói,…</i></span>
+        <span>I'd say that…<i>Tôi cho rằng…</i></span>
+        <span>Actually,…<i>Thật ra,…</i></span>
+        <span>For example / For instance,…<i>Ví dụ như,…</i></span>
+        <span>…, you know.<i>…, bạn biết đấy.</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Q1. Can you tell me about your daily routine?<i>Bạn có thể kể về thói quen hằng ngày của bạn không?</i></p>
+        <p class="ans">Well, <span class="hl">my daily routine is pretty simple but quite busy</span>. I usually wake up around six, get ready, and then commute to work. In the evening, I do a few household chores and <span class="hl">wind down</span> with a book before bed.</p>
+        <p class="trans"><b>Dịch:</b> À, thói quen hằng ngày của tôi khá đơn giản nhưng cũng khá bận rộn. Tôi thường thức dậy khoảng sáu giờ, chuẩn bị, rồi đi làm. Buổi tối, tôi làm vài việc nhà và thư giãn với một cuốn sách trước khi ngủ.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">daily routine</span></td><td><span class="say">(đây-li ru-tin)</span><br><span class="ipa">/ˈdeɪli ruːˈtiːn/</span></td><td class="pos">n phr.</td><td class="vi">thói quen hằng ngày</td></tr>
+            <tr><td><span class="en">commute to work</span></td><td><span class="say">(cơ-miut tu uớc)</span><br><span class="ipa">/kəˈmjuːt tə wɜːk/</span></td><td class="pos">v phr.</td><td class="vi">đi làm</td></tr>
+            <tr><td><span class="en">household chores</span></td><td><span class="say">(hao-sờ-hâuld choz)</span><br><span class="ipa">/ˈhaʊshəʊld tʃɔːz/</span></td><td class="pos">n phr.</td><td class="vi">việc nhà</td></tr>
+            <tr><td><span class="en">wind down</span></td><td><span class="say">(uaind đao-n)</span><br><span class="ipa">/waɪnd daʊn/</span></td><td class="pos">phr.v</td><td class="vi">thư giãn cuối ngày</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: kể theo trình tự sáng → chiều → tối để câu trả lời có mạch rõ ràng.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. What time do you usually get up?<i>Bạn thường thức dậy lúc mấy giờ?</i></p>
+        <p class="ans">To be honest, <span class="hl">I get up quite early, at around six o'clock</span>. I'm a morning person, so I don't find it too hard. For example, on workdays I like to have a coffee and go for a short walk <span class="hl">first thing in the morning</span>.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi dậy khá sớm, khoảng sáu giờ. Tôi là người dậy sớm nên không thấy quá khó. Ví dụ, vào ngày làm việc tôi thích uống một ly cà phê và đi bộ một chút ngay việc đầu tiên trong buổi sáng.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">get up early</span></td><td><span class="say">(ghét úp ớ-li)</span><br><span class="ipa">/ɡet ʌp ˈɜːli/</span></td><td class="pos">v phr.</td><td class="vi">dậy sớm</td></tr>
+            <tr><td><span class="en">a morning person</span></td><td><span class="say">(ơ mo-ninh pớ-sừn)</span><br><span class="ipa">/ə ˈmɔːnɪŋ ˈpɜːsn/</span></td><td class="pos">n phr.</td><td class="vi">người dậy sớm</td></tr>
+            <tr><td><span class="en">go for a walk</span></td><td><span class="say">(gâu fo ơ uóc)</span><br><span class="ipa">/ɡəʊ fər ə wɔːk/</span></td><td class="pos">v phr.</td><td class="vi">đi bộ dạo</td></tr>
+            <tr><td><span class="en">first thing in the morning</span></td><td><span class="say">(fớst thing in đờ mo-ninh)</span><br><span class="ipa">/fɜːst θɪŋ ɪn ðə ˈmɔːnɪŋ/</span></td><td class="pos">idiom</td><td class="vi">việc đầu tiên buổi sáng</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. What do you usually do in the evenings?<i>Buổi tối bạn thường làm gì?</i></p>
+        <p class="ans">I'd say <span class="hl">my evenings are for relaxing and getting things done</span>. After I get home, I run a few errands and do some chores. Then I like to <span class="hl">wind down</span> by watching a series or chatting with my family.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng buổi tối của tôi là để thư giãn và hoàn thành nốt vài việc. Sau khi về nhà, tôi chạy vài việc vặt và làm việc nhà. Sau đó tôi thích thư giãn bằng cách xem một bộ phim dài tập hoặc trò chuyện với gia đình.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">get things done</span></td><td><span class="say">(ghét thingz đăn)</span><br><span class="ipa">/ɡet θɪŋz dʌn/</span></td><td class="pos">v phr.</td><td class="vi">hoàn thành công việc</td></tr>
+            <tr><td><span class="en">run errands</span></td><td><span class="say">(răn e-rừndz)</span><br><span class="ipa">/rʌn ˈerəndz/</span></td><td class="pos">v phr.</td><td class="vi">chạy việc vặt</td></tr>
+            <tr><td><span class="en">do chores</span></td><td><span class="say">(đu choz)</span><br><span class="ipa">/duː tʃɔːz/</span></td><td class="pos">v phr.</td><td class="vi">làm việc nhà</td></tr>
+            <tr><td><span class="en">wind down</span></td><td><span class="say">(uaind đao-n)</span><br><span class="ipa">/waɪnd daʊn/</span></td><td class="pos">phr.v</td><td class="vi">thư giãn cuối ngày</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. Is your routine the same at the weekend?<i>Cuối tuần thói quen của bạn có giống vậy không?</i></p>
+        <p class="ans">Actually, <span class="hl">my weekends are a lot more relaxed</span>. I don't stick to a strict schedule, so I often <span class="hl">have a lie-in</span>. For instance, last Sunday I slept until nine and then spent the whole morning cooking a big breakfast.</p>
+        <p class="trans"><b>Dịch:</b> Thật ra, cuối tuần của tôi thoải mái hơn nhiều. Tôi không bám theo lịch trình chặt chẽ nên thường ngủ nướng. Ví dụ, Chủ nhật tuần trước tôi ngủ đến chín giờ rồi dành cả buổi sáng nấu một bữa sáng thịnh soạn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">relaxed</span></td><td><span class="say">(ri-lác-sịt)</span><br><span class="ipa">/rɪˈlækst/</span></td><td class="pos">adj</td><td class="vi">thoải mái, thư thả</td></tr>
+            <tr><td><span class="en">stick to a schedule</span></td><td><span class="say">(stích tu ơ she-jiu)</span><br><span class="ipa">/stɪk tu ə ˈʃedjuːl/</span></td><td class="pos">v phr.</td><td class="vi">bám theo lịch trình</td></tr>
+            <tr><td><span class="en">have a lie-in</span></td><td><span class="say">(hév ơ lai-in)</span><br><span class="ipa">/hæv ə ˈlaɪ ɪn/</span></td><td class="pos">v phr.</td><td class="vi">ngủ nướng</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. Is there anything you'd like to change about your routine?<i>Có điều gì trong thói quen bạn muốn thay đổi không?</i></p>
+        <p class="ans">Yes, definitely. <span class="hl">I'd love to go to bed earlier</span> because I'm a bit of a night owl. Staying up late means I often <span class="hl">nod off</span> during the day. Ideally, I'd like to build a healthier evening routine and cut down on screen time.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, chắc chắn rồi. Tôi rất muốn đi ngủ sớm hơn vì tôi hơi cú đêm. Thức khuya khiến tôi thường ngủ gật vào ban ngày. Lý tưởng nhất là tôi muốn xây dựng một thói quen buổi tối lành mạnh hơn và giảm thời gian dùng màn hình.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">go to bed earlier</span></td><td><span class="say">(gâu tu bét ớ-li-ơ)</span><br><span class="ipa">/ɡəʊ tə bed ˈɜːliə/</span></td><td class="pos">v phr.</td><td class="vi">đi ngủ sớm hơn</td></tr>
+            <tr><td><span class="en">a night owl</span></td><td><span class="say">(ơ nait au-lờ)</span><br><span class="ipa">/ə naɪt aʊl/</span></td><td class="pos">n phr.</td><td class="vi">cú đêm</td></tr>
+            <tr><td><span class="en">nod off</span></td><td><span class="say">(nót óp)</span><br><span class="ipa">/nɒd ɒf/</span></td><td class="pos">phr.v</td><td class="vi">ngủ gật</td></tr>
+            <tr><td><span class="en">cut down on</span></td><td><span class="say">(cắt đao-n on)</span><br><span class="ipa">/kʌt daʊn ɒn/</span></td><td class="pos">phr.v</td><td class="vi">giảm bớt</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: dùng "I'd love to…" / "I'd like to…" để nói về mong muốn nghe tự nhiên hơn.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. How do you stay productive during the day?<i>Bạn giữ được năng suất trong ngày bằng cách nào?</i></p>
+        <p class="ans">Well, <span class="hl">I try to stick to a routine and plan my day in advance</span>. I usually make a to-do list first thing in the morning so I don't waste time. For example, tackling the hardest task early really <span class="hl">keeps me on track</span> for the rest of the day.</p>
+        <p class="trans"><b>Dịch:</b> À, tôi cố gắng duy trì thói quen và lên kế hoạch cho ngày của mình từ trước. Tôi thường lập danh sách việc cần làm ngay đầu buổi sáng để không lãng phí thời gian. Ví dụ, xử lý việc khó nhất từ sớm thực sự giúp tôi giữ đúng tiến độ cho cả ngày còn lại.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">stick to a routine</span></td><td><span class="say">(stích tu ơ ru-tin)</span><br><span class="ipa">/stɪk tu ə ruːˈtiːn/</span></td><td class="pos">v phr.</td><td class="vi">duy trì thói quen</td></tr>
+            <tr><td><span class="en">plan in advance</span></td><td><span class="say">(plén in ơd-vác)</span><br><span class="ipa">/plæn ɪn ədˈvɑːns/</span></td><td class="pos">v phr.</td><td class="vi">lên kế hoạch từ trước</td></tr>
+            <tr><td><span class="en">a to-do list</span></td><td><span class="say">(ơ tu-đu list)</span><br><span class="ipa">/ə tə ˈduː lɪst/</span></td><td class="pos">n phr.</td><td class="vi">danh sách việc cần làm</td></tr>
+            <tr><td><span class="en">keep on track</span></td><td><span class="say">(kip on trác)</span><br><span class="ipa">/kiːp ɒn træk/</span></td><td class="pos">v phr.</td><td class="vi">giữ đúng tiến độ</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe a typical weekday from morning to night."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm đúng âm cuối <b>-s</b> (chores, errands) và trọng âm ở <b>commute</b> /kəˈmjuːt/, <b>routine</b> /ruːˈtiːn/ chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 4 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 5 — Friends (Bạn bè). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

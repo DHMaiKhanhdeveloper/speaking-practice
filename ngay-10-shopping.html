@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 10 — Part 1: Shopping</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#facc15;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#713f1255,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 10 · PART 1</span>
+  <h1>🛍️ Shopping — Mua sắm</h1>
+  <p>Tuần 2 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về mua sắm & cửa hàng</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 13 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to go shopping</span></td><td><span class="say">(gâu sóp-ping)</span><br><span class="ipa">/ɡəʊ ˈʃɒpɪŋ/</span></td><td class="pos">v phr.</td><td class="vi">đi mua sắm</td><td>I often go shopping at the weekend.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">a bargain</span></td><td><span class="say">(ơ ba-gừn)</span><br><span class="ipa">/ə ˈbɑːɡɪn/</span></td><td class="pos">n</td><td class="vi">món hời, món mua được giá hời</td><td>These shoes were a real bargain.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">on sale</span></td><td><span class="say">(on sêu)</span><br><span class="ipa">/ɒn seɪl/</span></td><td class="pos">phr.</td><td class="vi">đang giảm giá, đang bán khuyến mãi</td><td>This jacket is on sale this week.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">window shopping</span></td><td><span class="say">(uyn-đâu sóp-ping)</span><br><span class="ipa">/ˈwɪndəʊ ˌʃɒpɪŋ/</span></td><td class="pos">n</td><td class="vi">đi ngắm đồ mà không mua</td><td>We just did some window shopping.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">a shopping spree</span></td><td><span class="say">(ơ sóp-ping spri)</span><br><span class="ipa">/ə ˈʃɒpɪŋ spriː/</span></td><td class="pos">n</td><td class="vi">một trận mua sắm thả ga</td><td>She went on a shopping spree after payday.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to shop online</span></td><td><span class="say">(sóp on-lain)</span><br><span class="ipa">/ʃɒp ˌɒnˈlaɪn/</span></td><td class="pos">v phr.</td><td class="vi">mua sắm trực tuyến</td><td>I usually shop online for clothes.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">a shopping mall</span></td><td><span class="say">(ơ sóp-ping mo)</span><br><span class="ipa">/ə ˈʃɒpɪŋ mɔːl/</span></td><td class="pos">n</td><td class="vi">trung tâm thương mại</td><td>There's a huge shopping mall near my house.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to splash out</span></td><td><span class="say">(splát aut)</span><br><span class="ipa">/splæʃ aʊt/</span></td><td class="pos">phr.v</td><td class="vi">vung tiền, chi mạnh tay</td><td>I splashed out on a new phone last month.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">affordable</span></td><td><span class="say">(ơ-pho-đơ-bồ)</span><br><span class="ipa">/əˈfɔːdəbl/</span></td><td class="pos">adj</td><td class="vi">giá phải chăng, hợp túi tiền</td><td>The prices there are quite affordable.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">a discount</span></td><td><span class="say">(ơ đít-cao)</span><br><span class="ipa">/ə ˈdɪskaʊnt/</span></td><td class="pos">n</td><td class="vi">sự giảm giá, chiết khấu</td><td>I got a 20% discount on this bag.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">brand-new</span></td><td><span class="say">(brén-niu)</span><br><span class="ipa">/ˌbrændˈnjuː/</span></td><td class="pos">adj</td><td class="vi">mới toanh, mới hoàn toàn</td><td>He bought a brand-new laptop.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">on a tight budget</span></td><td><span class="say">(on ơ tait ba-jịt)</span><br><span class="ipa">/ɒn ə taɪt ˈbʌdʒɪt/</span></td><td class="pos">phr.</td><td class="vi">eo hẹp về tiền bạc, ngân sách hạn hẹp</td><td>I'm on a tight budget this month.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">an impulse buy</span></td><td><span class="say">(ừn im-pừls bai)</span><br><span class="ipa">/ən ˈɪmpʌls baɪ/</span></td><td class="pos">n</td><td class="vi">món mua theo cảm hứng, mua bốc đồng</td><td>That dress was a total impulse buy.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Well, let me see…<i>À, để tôi xem nào…</i></span>
+        <span>That's a good question.<i>Đó là một câu hỏi hay.</i></span>
+        <span>To be honest,…<i>Thành thật mà nói,…</i></span>
+        <span>I'd say that…<i>Tôi cho rằng…</i></span>
+        <span>Actually,…<i>Thật ra,…</i></span>
+        <span>For example / For instance,…<i>Ví dụ như,…</i></span>
+        <span>…, you know.<i>…, bạn biết đấy.</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Q1. Do you enjoy shopping?<i>Bạn có thích mua sắm không?</i></p>
+        <p class="ans">To be honest, <span class="hl">I really enjoy going shopping</span>, especially for clothes and books. It's a nice way to relax and treat myself after a busy week. For example, I love wandering around a <span class="hl">shopping mall</span> with my friends at the weekend.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi rất thích đi mua sắm, đặc biệt là quần áo và sách. Đó là một cách hay để thư giãn và tự thưởng cho bản thân sau một tuần bận rộn. Ví dụ, tôi thích dạo quanh trung tâm thương mại cùng bạn bè vào cuối tuần.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">go shopping</span></td><td><span class="say">(gâu sóp-ping)</span><br><span class="ipa">/ɡəʊ ˈʃɒpɪŋ/</span></td><td class="pos">v phr.</td><td class="vi">đi mua sắm</td></tr>
+            <tr><td><span class="en">treat myself</span></td><td><span class="say">(trit mai-seo)</span><br><span class="ipa">/triːt maɪˈself/</span></td><td class="pos">v phr.</td><td class="vi">tự thưởng cho bản thân</td></tr>
+            <tr><td><span class="en">shopping mall</span></td><td><span class="say">(sóp-ping mo)</span><br><span class="ipa">/ˈʃɒpɪŋ mɔːl/</span></td><td class="pos">n</td><td class="vi">trung tâm thương mại</td></tr>
+            <tr><td><span class="en">wander around</span></td><td><span class="say">(oan-đơ ơ-raun)</span><br><span class="ipa">/ˈwɒndər əˈraʊnd/</span></td><td class="pos">phr.v</td><td class="vi">dạo quanh, đi lang thang</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: nêu rõ thích mua gì + lý do (thư giãn / tự thưởng) để câu trả lời dài và tự nhiên.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. Do you prefer shopping online or in stores?<i>Bạn thích mua sắm online hay tại cửa hàng hơn?</i></p>
+        <p class="ans">I'd say <span class="hl">I prefer to shop online</span> most of the time because it's convenient and I can compare prices easily. However, for clothes and shoes, I still like going to stores so I can try things on. It really depends on what I'm buying, you know.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng phần lớn thời gian tôi thích mua sắm online hơn vì nó tiện lợi và tôi có thể so sánh giá dễ dàng. Tuy nhiên, với quần áo và giày dép, tôi vẫn thích ra cửa hàng để có thể mặc thử. Nó thực sự tùy thuộc vào việc tôi mua gì, bạn biết đấy.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">shop online</span></td><td><span class="say">(sóp on-lain)</span><br><span class="ipa">/ʃɒp ˌɒnˈlaɪn/</span></td><td class="pos">v phr.</td><td class="vi">mua sắm trực tuyến</td></tr>
+            <tr><td><span class="en">compare prices</span></td><td><span class="say">(cừm-pe prai-sịz)</span><br><span class="ipa">/kəmˈpeə ˈpraɪsɪz/</span></td><td class="pos">v phr.</td><td class="vi">so sánh giá cả</td></tr>
+            <tr><td><span class="en">try things on</span></td><td><span class="say">(trai things on)</span><br><span class="ipa">/traɪ θɪŋz ɒn/</span></td><td class="pos">phr.v</td><td class="vi">mặc thử, thử đồ</td></tr>
+            <tr><td><span class="en">convenient</span></td><td><span class="say">(cừn-vi-ni-ừnt)</span><br><span class="ipa">/kənˈviːniənt/</span></td><td class="pos">adj</td><td class="vi">tiện lợi</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. What kind of things do you usually buy?<i>Bạn thường mua những loại đồ gì?</i></p>
+        <p class="ans">Well, <span class="hl">I mostly buy everyday things</span> like groceries, clothes and books. I'm quite careful with money, so I always look for <span class="hl">a good bargain</span> or something that's on sale. For instance, I recently bought a jacket with a big discount.</p>
+        <p class="trans"><b>Dịch:</b> À, tôi chủ yếu mua những thứ hằng ngày như thực phẩm, quần áo và sách. Tôi khá cẩn thận với tiền bạc, nên tôi luôn tìm những món hời hoặc thứ đang giảm giá. Ví dụ, gần đây tôi mua được một chiếc áo khoác với mức giảm giá lớn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">everyday things</span></td><td><span class="say">(ép-vri-đây things)</span><br><span class="ipa">/ˈevrideɪ θɪŋz/</span></td><td class="pos">n phr.</td><td class="vi">những thứ hằng ngày</td></tr>
+            <tr><td><span class="en">groceries</span></td><td><span class="say">(grâu-sơ-riz)</span><br><span class="ipa">/ˈɡrəʊsəriz/</span></td><td class="pos">n</td><td class="vi">thực phẩm, đồ tạp hóa</td></tr>
+            <tr><td><span class="en">a good bargain</span></td><td><span class="say">(ơ gút ba-gừn)</span><br><span class="ipa">/ə ɡʊd ˈbɑːɡɪn/</span></td><td class="pos">n</td><td class="vi">một món hời</td></tr>
+            <tr><td><span class="en">discount</span></td><td><span class="say">(đít-cao)</span><br><span class="ipa">/ˈdɪskaʊnt/</span></td><td class="pos">n</td><td class="vi">sự giảm giá</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. How often do you go shopping?<i>Bạn có thường xuyên đi mua sắm không?</i></p>
+        <p class="ans">Well, <span class="hl">I go shopping for groceries almost every week</span>, but I only buy clothes now and then. Since I'm often <span class="hl">on a tight budget</span>, I try not to shop too often. For example, I usually do a big shop at the supermarket every Saturday morning.</p>
+        <p class="trans"><b>Dịch:</b> À, tôi đi mua thực phẩm gần như mỗi tuần, nhưng chỉ thỉnh thoảng mới mua quần áo. Vì tôi thường có ngân sách hạn hẹp, nên tôi cố gắng không mua sắm quá thường xuyên. Ví dụ, tôi thường mua một đợt lớn ở siêu thị vào mỗi sáng thứ Bảy.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">now and then</span></td><td><span class="say">(nau ừn đen)</span><br><span class="ipa">/naʊ ənd ðen/</span></td><td class="pos">idiom</td><td class="vi">thỉnh thoảng</td></tr>
+            <tr><td><span class="en">on a tight budget</span></td><td><span class="say">(on ơ tait ba-jịt)</span><br><span class="ipa">/ɒn ə taɪt ˈbʌdʒɪt/</span></td><td class="pos">phr.</td><td class="vi">ngân sách hạn hẹp</td></tr>
+            <tr><td><span class="en">do a big shop</span></td><td><span class="say">(đu ơ big sóp)</span><br><span class="ipa">/duː ə bɪɡ ʃɒp/</span></td><td class="pos">v phr.</td><td class="vi">mua một đợt lớn</td></tr>
+            <tr><td><span class="en">supermarket</span></td><td><span class="say">(su-pơ-ma-kịt)</span><br><span class="ipa">/ˈsuːpəmɑːkɪt/</span></td><td class="pos">n</td><td class="vi">siêu thị</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. Do you tend to spend or save your money?<i>Bạn có xu hướng tiêu tiền hay tiết kiệm?</i></p>
+        <p class="ans">To be honest, <span class="hl">I try to save rather than spend</span>. I usually set a budget and stick to it, and I avoid <span class="hl">impulse buys</span> as much as I can. That said, once in a while I do splash out on something special, like a nice meal or a trip.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi cố gắng tiết kiệm hơn là tiêu xài. Tôi thường đặt ra một ngân sách và tuân theo nó, đồng thời tránh những món mua bốc đồng hết mức có thể. Tuy vậy, thỉnh thoảng tôi cũng chi mạnh tay cho một thứ gì đó đặc biệt, như một bữa ăn ngon hoặc một chuyến đi.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">set a budget</span></td><td><span class="say">(sét ơ ba-jịt)</span><br><span class="ipa">/set ə ˈbʌdʒɪt/</span></td><td class="pos">v phr.</td><td class="vi">đặt ra ngân sách</td></tr>
+            <tr><td><span class="en">stick to it</span></td><td><span class="say">(stích tu ít)</span><br><span class="ipa">/stɪk tuː ɪt/</span></td><td class="pos">phr.v</td><td class="vi">tuân theo nó</td></tr>
+            <tr><td><span class="en">impulse buy</span></td><td><span class="say">(im-pừls bai)</span><br><span class="ipa">/ˈɪmpʌls baɪ/</span></td><td class="pos">n</td><td class="vi">món mua bốc đồng</td></tr>
+            <tr><td><span class="en">splash out</span></td><td><span class="say">(splát aut)</span><br><span class="ipa">/splæʃ aʊt/</span></td><td class="pos">phr.v</td><td class="vi">chi mạnh tay</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: dùng "rather than", "that said" để thể hiện sự đối lập — ghi điểm ngữ pháp B2.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. Has shopping changed much in recent years?<i>Việc mua sắm có thay đổi nhiều trong những năm gần đây không?</i></p>
+        <p class="ans">Absolutely. <span class="hl">Shopping has changed a lot recently</span>, mainly because more and more people shop online now. It's much more convenient, and there are always big discounts on shopping websites. For example, my parents used to visit markets every day, but now they order almost everything on their phones.</p>
+        <p class="trans"><b>Dịch:</b> Hoàn toàn đúng. Việc mua sắm đã thay đổi rất nhiều gần đây, chủ yếu vì ngày càng nhiều người mua sắm trực tuyến. Nó tiện lợi hơn nhiều, và luôn có những đợt giảm giá lớn trên các trang web mua sắm. Ví dụ, bố mẹ tôi từng đi chợ mỗi ngày, nhưng giờ họ đặt hầu hết mọi thứ trên điện thoại.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">change a lot</span></td><td><span class="say">(chênh-jơ ơ lót)</span><br><span class="ipa">/tʃeɪndʒ ə lɒt/</span></td><td class="pos">v phr.</td><td class="vi">thay đổi rất nhiều</td></tr>
+            <tr><td><span class="en">shop online</span></td><td><span class="say">(sóp on-lain)</span><br><span class="ipa">/ʃɒp ˌɒnˈlaɪn/</span></td><td class="pos">v phr.</td><td class="vi">mua sắm trực tuyến</td></tr>
+            <tr><td><span class="en">big discounts</span></td><td><span class="say">(big đít-cao)</span><br><span class="ipa">/bɪɡ ˈdɪskaʊnts/</span></td><td class="pos">n phr.</td><td class="vi">những đợt giảm giá lớn</td></tr>
+            <tr><td><span class="en">used to</span></td><td><span class="say">(diu-stu)</span><br><span class="ipa">/ˈjuːst tuː/</span></td><td class="pos">v phr.</td><td class="vi">từng (trong quá khứ)</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe the last thing you bought and why."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm đúng các từ khó chủ đề này: <b>bargain</b> (/ˈbɑːɡɪn/), <b>affordable</b> (/əˈfɔːdəbl/) và âm cuối <b>-s</b> trong "clothes", "discounts" chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 10 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 11 — Holidays &amp; Festivals (Lễ hội). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

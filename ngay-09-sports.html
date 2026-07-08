@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 9 — Part 1: Sports & Exercise</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#2dd4bf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#134e4a55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 9 · PART 1</span>
+  <h1>⚽ Sports & Exercise — Thể thao & tập luyện</h1>
+  <p>Tuần 2 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về thể thao & tập luyện</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 13 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to work out</span></td><td><span class="say">(uơc aut)</span><br><span class="ipa">/wɜːk aʊt/</span></td><td class="pos">phr.v</td><td class="vi">tập thể dục, tập gym</td><td>I work out three times a week.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to keep fit</span></td><td><span class="say">(kip fít)</span><br><span class="ipa">/kiːp fɪt/</span></td><td class="pos">v phr.</td><td class="vi">giữ dáng, giữ sức khỏe</td><td>Cycling is a great way to keep fit.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to go for a jog</span></td><td><span class="say">(gâu fo ơ jóc)</span><br><span class="ipa">/ɡəʊ fər ə dʒɒɡ/</span></td><td class="pos">v phr.</td><td class="vi">đi chạy bộ</td><td>I go for a jog before breakfast.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">a team sport</span></td><td><span class="say">(ơ tim spo-tờ)</span><br><span class="ipa">/ə tiːm spɔːt/</span></td><td class="pos">n phr.</td><td class="vi">môn thể thao đồng đội</td><td>Football is my favourite team sport.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">competitive</span></td><td><span class="say">(cơm-pe-tơ-típ)</span><br><span class="ipa">/kəmˈpetətɪv/</span></td><td class="pos">adj</td><td class="vi">có tính ganh đua, cạnh tranh</td><td>He's very competitive when he plays.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to break a sweat</span></td><td><span class="say">(brêch ơ suét)</span><br><span class="ipa">/breɪk ə swet/</span></td><td class="pos">idiom</td><td class="vi">vận động đến mức đổ mồ hôi</td><td>A quick run makes me break a sweat.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to get in shape</span></td><td><span class="say">(ghét in shêp)</span><br><span class="ipa">/ɡet ɪn ʃeɪp/</span></td><td class="pos">phr.v</td><td class="vi">lấy lại vóc dáng, khỏe lên</td><td>I want to get in shape this summer.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">a couch potato</span></td><td><span class="say">(ơ cauch pơ-tây-tâu)</span><br><span class="ipa">/ə ˈkaʊtʃ pəˌteɪtəʊ/</span></td><td class="pos">idiom</td><td class="vi">người lười, chỉ nằm xem TV</td><td>Don't be a couch potato all weekend.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to warm up</span></td><td><span class="say">(uom úp)</span><br><span class="ipa">/wɔːm ʌp/</span></td><td class="pos">phr.v</td><td class="vi">khởi động trước khi tập</td><td>Always warm up before you exercise.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">stamina</span></td><td><span class="say">(sta-mơ-nơ)</span><br><span class="ipa">/ˈstæmɪnə/</span></td><td class="pos">n</td><td class="vi">sức bền, thể lực</td><td>Running builds up your stamina.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to join a gym</span></td><td><span class="say">(join ơ jim)</span><br><span class="ipa">/dʒɔɪn ə dʒɪm/</span></td><td class="pos">v phr.</td><td class="vi">đăng ký phòng tập gym</td><td>I joined a gym near my house.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">to take part in</span></td><td><span class="say">(têch pa-tờ in)</span><br><span class="ipa">/teɪk pɑːt ɪn/</span></td><td class="pos">phr.v</td><td class="vi">tham gia (vào)</td><td>I often take part in local races.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">to be into sth</span></td><td><span class="say">(bi in-tu)</span><br><span class="ipa">/bi ˈɪntə/</span></td><td class="pos">phr.v</td><td class="vi">mê, thích cái gì</td><td>I'm really into badminton these days.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Well, let me see…<i>À, để tôi xem nào…</i></span>
+        <span>That's a good question.<i>Đó là một câu hỏi hay.</i></span>
+        <span>To be honest,…<i>Thành thật mà nói,…</i></span>
+        <span>I'd say that…<i>Tôi cho rằng…</i></span>
+        <span>Actually,…<i>Thật ra,…</i></span>
+        <span>For example / For instance,…<i>Ví dụ như,…</i></span>
+        <span>…, you know.<i>…, bạn biết đấy.</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Q1. Do you play any sports?<i>Bạn có chơi môn thể thao nào không?</i></p>
+        <p class="ans">Yes, I do. <span class="hl">I'm really into badminton</span>, and I play it with my colleagues twice a week. It's a great way to keep fit and it's a lot of fun. For example, we usually book a court after work on Fridays.</p>
+        <p class="trans"><b>Dịch:</b> Có chứ. Tôi rất mê cầu lông, và tôi chơi cùng đồng nghiệp hai lần một tuần. Đó là một cách tuyệt vời để giữ dáng và cũng rất vui. Ví dụ, chúng tôi thường đặt sân sau giờ làm vào các ngày thứ Sáu.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">be into</span></td><td><span class="say">(bi in-tu)</span><br><span class="ipa">/bi ˈɪntə/</span></td><td class="pos">phr.v</td><td class="vi">mê, thích</td></tr>
+            <tr><td><span class="en">keep fit</span></td><td><span class="say">(kip fít)</span><br><span class="ipa">/kiːp fɪt/</span></td><td class="pos">v phr.</td><td class="vi">giữ dáng, khỏe</td></tr>
+            <tr><td><span class="en">book a court</span></td><td><span class="say">(búc ơ co-tờ)</span><br><span class="ipa">/bʊk ə kɔːt/</span></td><td class="pos">v phr.</td><td class="vi">đặt sân</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: nêu 1 môn thể thao + tần suất + lý do (khỏe / vui).</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. How often do you exercise?<i>Bạn tập thể dục thường xuyên không?</i></p>
+        <p class="ans">Well, <span class="hl">I try to work out around four times a week</span>. I'm quite busy, but I always set aside about an hour in the evening. For instance, I go for a jog on weekdays and join a longer session at the gym on Sundays.</p>
+        <p class="trans"><b>Dịch:</b> À, tôi cố gắng tập khoảng bốn lần một tuần. Tôi khá bận, nhưng tôi luôn dành ra khoảng một tiếng vào buổi tối. Ví dụ, tôi chạy bộ vào các ngày trong tuần và tập một buổi dài hơn ở phòng gym vào Chủ nhật.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">work out</span></td><td><span class="say">(uơc aut)</span><br><span class="ipa">/wɜːk aʊt/</span></td><td class="pos">phr.v</td><td class="vi">tập thể dục</td></tr>
+            <tr><td><span class="en">set aside</span></td><td><span class="say">(sét ơ-said)</span><br><span class="ipa">/set əˈsaɪd/</span></td><td class="pos">phr.v</td><td class="vi">dành riêng ra</td></tr>
+            <tr><td><span class="en">go for a jog</span></td><td><span class="say">(gâu fo ơ jóc)</span><br><span class="ipa">/ɡəʊ fər ə dʒɒɡ/</span></td><td class="pos">v phr.</td><td class="vi">đi chạy bộ</td></tr>
+            <tr><td><span class="en">on weekdays</span></td><td><span class="say">(on uých-đêz)</span><br><span class="ipa">/ɒn ˈwiːkdeɪz/</span></td><td class="pos">phr.</td><td class="vi">vào các ngày trong tuần</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. What are the benefits of exercise?<i>Tập thể dục mang lại lợi ích gì?</i></p>
+        <p class="ans">I'd say <span class="hl">exercise keeps us both healthy and relaxed</span>. It helps us stay in shape and relieve stress after a long day. For example, whenever I break a sweat at the gym, I feel much happier and sleep better at night.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng tập thể dục giúp chúng ta vừa khỏe mạnh vừa thư thái. Nó giúp ta giữ dáng và giảm căng thẳng sau một ngày dài. Ví dụ, mỗi khi tôi vận động đổ mồ hôi ở phòng gym, tôi thấy vui hơn nhiều và ngủ ngon hơn vào ban đêm.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">stay in shape</span></td><td><span class="say">(stây in shêp)</span><br><span class="ipa">/steɪ ɪn ʃeɪp/</span></td><td class="pos">v phr.</td><td class="vi">giữ vóc dáng</td></tr>
+            <tr><td><span class="en">relieve stress</span></td><td><span class="say">(ri-liv strét)</span><br><span class="ipa">/rɪˈliːv stres/</span></td><td class="pos">v phr.</td><td class="vi">giảm căng thẳng</td></tr>
+            <tr><td><span class="en">break a sweat</span></td><td><span class="say">(brêch ơ suét)</span><br><span class="ipa">/breɪk ə swet/</span></td><td class="pos">idiom</td><td class="vi">vận động đổ mồ hôi</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. Do you prefer team sports or individual sports?<i>Bạn thích thể thao đồng đội hay cá nhân hơn?</i></p>
+        <p class="ans">To be honest, <span class="hl">I prefer team sports</span> like football because I enjoy playing with others. Working as a team is exciting, and it helps me make friends. That said, I sometimes go for a jog on my own when I want to clear my head.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi thích thể thao đồng đội như bóng đá hơn vì tôi thích chơi cùng người khác. Phối hợp theo nhóm rất thú vị, và nó giúp tôi kết bạn. Tuy vậy, đôi khi tôi chạy bộ một mình khi muốn thư giãn đầu óc.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">team sports</span></td><td><span class="say">(tim spo-tsờ)</span><br><span class="ipa">/tiːm spɔːts/</span></td><td class="pos">n phr.</td><td class="vi">thể thao đồng đội</td></tr>
+            <tr><td><span class="en">work as a team</span></td><td><span class="say">(uơc az ơ tim)</span><br><span class="ipa">/wɜːk əz ə tiːm/</span></td><td class="pos">v phr.</td><td class="vi">phối hợp theo nhóm</td></tr>
+            <tr><td><span class="en">clear my head</span></td><td><span class="say">(cli-ờ mai hét)</span><br><span class="ipa">/klɪə maɪ hed/</span></td><td class="pos">idiom</td><td class="vi">thư giãn đầu óc</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: chọn 1 phía + lý do, rồi thêm "That said,…" để nêu ngoại lệ cho tự nhiên.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. Did you play any sports when you were a child?<i>Hồi nhỏ bạn có chơi môn thể thao nào không?</i></p>
+        <p class="ans">Yes, I did. <span class="hl">I used to play football almost every day</span> after school with my friends. We weren't very competitive, but we had a great time running around. Those matches are some of my happiest childhood memories.</p>
+        <p class="trans"><b>Dịch:</b> Có chứ. Hồi nhỏ tôi thường chơi bóng đá gần như mỗi ngày sau giờ học cùng bạn bè. Chúng tôi không quá ganh đua, nhưng chạy nhảy cùng nhau rất vui. Những trận đấu đó là một trong những kỷ niệm tuổi thơ hạnh phúc nhất của tôi.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">used to play</span></td><td><span class="say">(diu-sờ tu plây)</span><br><span class="ipa">/juːst tə pleɪ/</span></td><td class="pos">v phr.</td><td class="vi">thường chơi (trong quá khứ)</td></tr>
+            <tr><td><span class="en">competitive</span></td><td><span class="say">(cơm-pe-tơ-típ)</span><br><span class="ipa">/kəmˈpetətɪv/</span></td><td class="pos">adj</td><td class="vi">có tính ganh đua</td></tr>
+            <tr><td><span class="en">childhood memories</span></td><td><span class="say">(chaild-hút me-mơ-riz)</span><br><span class="ipa">/ˈtʃaɪldhʊd ˈmeməriz/</span></td><td class="pos">n phr.</td><td class="vi">kỷ niệm tuổi thơ</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. Do you like watching sports on TV?<i>Bạn có thích xem thể thao trên TV không?</i></p>
+        <p class="ans">Actually, yes. <span class="hl">I really enjoy watching football matches on TV</span>, especially at the weekend. It's exciting to cheer for my favourite team with my family. For example, we never miss a big final, and the atmosphere at home is amazing.</p>
+        <p class="trans"><b>Dịch:</b> Thật ra là có. Tôi rất thích xem các trận bóng đá trên TV, nhất là vào cuối tuần. Cổ vũ cho đội bóng yêu thích cùng gia đình thật thú vị. Ví dụ, chúng tôi không bao giờ bỏ lỡ một trận chung kết lớn, và không khí ở nhà rất tuyệt.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">watch a match</span></td><td><span class="say">(uóch ơ mách)</span><br><span class="ipa">/wɒtʃ ə mætʃ/</span></td><td class="pos">v phr.</td><td class="vi">xem một trận đấu</td></tr>
+            <tr><td><span class="en">cheer for</span></td><td><span class="say">(chi-ờ fo)</span><br><span class="ipa">/tʃɪə fɔː/</span></td><td class="pos">phr.v</td><td class="vi">cổ vũ cho</td></tr>
+            <tr><td><span class="en">a big final</span></td><td><span class="say">(ơ bíc phai-nừl)</span><br><span class="ipa">/ə bɪɡ ˈfaɪnl/</span></td><td class="pos">n phr.</td><td class="vi">một trận chung kết lớn</td></tr>
+            <tr><td><span class="en">the atmosphere</span></td><td><span class="say">(đơ át-mớt-phi-ờ)</span><br><span class="ipa">/ðə ˈætməsfɪə/</span></td><td class="pos">n</td><td class="vi">không khí, bầu không khí</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe a sport you enjoy and how it keeps you healthy."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm đúng các từ khó: <b>stamina</b> /ˈstæmɪnə/, <b>competitive</b> /kəmˈpetətɪv/ và âm cuối <b>-s</b> trong <b>sports</b> chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 9 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 10 — Shopping (Mua sắm). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

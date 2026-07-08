@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ trình VSTEP Speaking — 8 tuần (1 giờ/ngày)</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155;
+    --p1:#38bdf8; --p2:#a78bfa; --p3:#f472b6; --rev:#fbbf24; --test:#22c55e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.6;padding:0 0 60px}
+  header{padding:34px 20px 26px;text-align:center;background:radial-gradient(circle at top,#1e3a5f55,transparent)}
+  header h1{margin:0 0 6px;font-size:28px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  .bar{position:sticky;top:0;z-index:10;background:#0f172aee;backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .bar .prog{flex:1;min-width:160px;height:12px;background:#0b1324;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+  .bar .prog>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .bar b{color:var(--accent2)}
+  .bar button{background:#33415544;color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+  .bar button:hover{background:#475569}
+  section.phase{margin:26px 0 8px}
+  .phase-h{display:flex;align-items:center;gap:12px;margin:24px 0 6px;padding:10px 14px;border-radius:12px;
+    background:linear-gradient(90deg,#1e293b,#1e293b00);border-left:4px solid var(--accent)}
+  .phase-h h2{margin:0;font-size:19px}
+  .phase-h span{color:var(--muted);font-size:14px}
+  .week{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+  .week>summary{cursor:pointer;list-style:none;padding:14px 18px;font-size:17px;font-weight:600;
+    display:flex;align-items:center;gap:10px;background:var(--card2)}
+  .week>summary::-webkit-details-marker{display:none}
+  .week>summary .goal{font-weight:400;color:var(--muted);font-size:14px;margin-left:auto}
+  .week>summary .wbar{width:70px;height:8px;background:#0b1324;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .week>summary .wbar>span{display:block;height:100%;width:0;background:var(--accent2)}
+  .day{padding:14px 18px;border-top:1px solid var(--line)}
+  .day h4{margin:0 0 8px;font-size:15px;color:var(--accent)}
+  .day h4 .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-left:8px;color:#0b1324}
+  .t-p1{background:var(--p1)} .t-p2{background:var(--p2)} .t-p3{background:var(--p3)}
+  .t-rev{background:var(--rev)} .t-test{background:var(--test)}
+  ul.tasks{list-style:none;margin:0;padding:0}
+  ul.tasks li{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+  ul.tasks li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
+  ul.tasks input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent2);flex-shrink:0;cursor:pointer}
+  ul.tasks li .min{color:var(--muted);font-size:12px;white-space:nowrap;background:#0b1324;padding:1px 8px;border-radius:6px;align-self:flex-start;margin-top:3px}
+  .done label{text-decoration:line-through;color:var(--muted)}
+  .tips{background:#0b1324;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:26px 0}
+  .tips h3{margin:0 0 8px;color:var(--warn)}
+  .tips ul{margin:6px 0;padding-left:20px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+  .legend span{font-size:12px;padding:3px 10px;border-radius:20px;color:#0b1324;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--card2)}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 Lộ trình VSTEP Speaking cấp tốc</h1>
+  <p>8 tuần · 1 giờ mỗi ngày · Mục tiêu B2 (5.5 – 7.0)</p>
+  <p style="font-size:13px">Mỗi ngày 1 chủ đề · Part 1 → Part 2 → Part 3 → Ôn thi</p>
+  <div class="legend">
+    <span class="t-p1">Part 1</span>
+    <span class="t-p2">Part 2</span>
+    <span class="t-p3">Part 3</span>
+    <span class="t-rev">Ôn tập / Format</span>
+    <span class="t-test">Thi thử</span>
+  </div>
+</header>
+
+<div class="bar">
+  <span>Tiến độ:</span>
+  <div class="prog"><span id="progFill"></span></div>
+  <b id="progText">0%</b>
+  <button onclick="expandAll(true)">Mở tất cả</button>
+  <button onclick="expandAll(false)">Thu gọn</button>
+  <button onclick="resetAll()">Xóa tiến độ</button>
+</div>
+
+<div class="wrap">
+
+  <div class="tips">
+    <h3>📋 Cấu trúc bài thi (12–14 phút)</h3>
+    <table>
+      <tr><th>Phần</th><th>Nội dung</th><th>Thời gian</th><th>Trọng tâm</th></tr>
+      <tr><td><b>Part 1 – Social Interaction</b></td><td>Trả lời 3–6 câu hỏi về 2 chủ đề quen thuộc</td><td>~3 phút</td><td>Phản xạ, tự nhiên</td></tr>
+      <tr><td><b>Part 2 – Solution Discussion</b></td><td>Chọn 1/3 phương án + giải thích lý do</td><td>~4 phút (1' chuẩn bị)</td><td>Lập luận, so sánh</td></tr>
+      <tr><td><b>Part 3 – Topic Development</b></td><td>Phát triển chủ đề theo sơ đồ + câu hỏi mở rộng</td><td>~5 phút (1' chuẩn bị)</td><td>Phát triển ý, trôi chảy</td></tr>
+    </table>
+    <p style="margin:10px 0 0;color:var(--muted)"><b>4 tiêu chí chấm:</b> Grammar · Vocabulary · Pronunciation · Fluency &amp; Coherence (Discourse Management).</p>
+  </div>
+
+  <div class="phase-h"><h2>Giai đoạn 1 — Part 1 (mỗi ngày 1 chủ đề)</h2><span>Tuần 1–2</span></div>
+  <div id="g1"></div>
+
+  <div class="phase-h" style="border-color:var(--p2)"><h2>Giai đoạn 2 — Part 2 (Solution Discussion)</h2><span>Tuần 3–4</span></div>
+  <div id="g2"></div>
+
+  <div class="phase-h" style="border-color:var(--p3)"><h2>Giai đoạn 3 — Part 3 (Topic Development)</h2><span>Tuần 5–6</span></div>
+  <div id="g3"></div>
+
+  <div class="phase-h" style="border-color:var(--test)"><h2>Giai đoạn 4 — Ôn bài &amp; thi thử</h2><span>Tuần 7–8</span></div>
+  <div id="g4"></div>
+
+  <div class="tips">
+    <h3>💡 Khung 1 giờ mỗi ngày (chủ đề mới)</h3>
+    <ul>
+      <li><b>15'</b> — Học 12–15 từ vựng &amp; cụm từ của chủ đề (viết ra sổ).</li>
+      <li><b>15'</b> — Xem câu hỏi thường gặp + chuẩn bị ý mẫu (Point–Explain–Example).</li>
+      <li><b>20'</b> — Nói &amp; <b>ghi âm</b> phần trả lời theo chủ đề.</li>
+      <li><b>10'</b> — Nghe lại, ghi lỗi, nói lại phần yếu nhất.</li>
+    </ul>
+    <h3 style="margin-top:14px">🔑 Nguyên tắc vàng</h3>
+    <ul>
+      <li><b>Luôn ghi âm và nghe lại</b> — cách tiến bộ nhanh nhất.</li>
+      <li><b>Không trả lời cụt:</b> Ý chính → Giải thích → Ví dụ.</li>
+      <li>Dùng câu "câu giờ" tự nhiên: <i>"That's an interesting question, let me think…"</i></li>
+      <li>Tuần cuối giảm học mới, tập trung phản xạ &amp; tự tin.</li>
+    </ul>
+  </div>
+
+  <footer>Tích các ô để theo dõi tiến độ — dữ liệu được lưu tự động trong trình duyệt.<br>Cập nhật 08/06/2026 · Chúc bạn thi tốt! 🚀</footer>
+</div>
+
+<script>
+/* ---------- DỮ LIỆU LỘ TRÌNH ---------- */
+// Khung chuẩn cho 1 ngày học 1 chủ đề Part 1
+function p1day(topic, vocab){
+  return {t:"p1", title:"Chủ đề: "+topic, tasks:[
+    ["Học 12–15 từ vựng & cụm về "+vocab,"15"],
+    ["Xem câu hỏi thường gặp + chuẩn bị ý mẫu (lý do + ví dụ)","15"],
+    ["Trả lời 6 câu Part 1 về "+topic+" (ghi âm)","20"],
+    ["Nghe lại, ghi lỗi & nói lại 2 câu yếu nhất","10"]]};
+}
+// Khung 1 ngày 1 chủ đề Part 2
+function p2day(topic){
+  return {t:"p2", title:"Part 2: "+topic, tasks:[
+    ["Đọc đề + lập dàn ý trong 1 phút (chọn phương án + 2 lý do)","10"],
+    ["Học 8–10 từ vựng & cụm liên quan chủ đề","15"],
+    ["Nói 2 phút theo template (ghi âm)","20"],
+    ["Nghe lại, kiểm tra đủ 2 lý do + ví dụ, nói lại lần 2","15"]]};
+}
+// Khung 1 ngày 1 chủ đề Part 3
+function p3day(topic){
+  return {t:"p3", title:"Part 3: "+topic, tasks:[
+    ["Lập mind map keyword trong 1 phút","10"],
+    ["Học 8–10 từ vựng & cụm liên quan chủ đề","15"],
+    ["Nói 2 phút (3 ý: Point–Explain–Example) + 2 câu follow-up (ghi âm)","20"],
+    ["Nghe lại, sửa lỗi & nói lại phần yếu","15"]]};
+}
+
+const PLAN = {
+  g1: { title:"Giai đoạn 1", weeks:[
+    { w:1, goal:"Part 1 — 7 chủ đề nền tảng", days:[
+      p1day("Family (Gia đình)","gia đình, họ hàng, mối quan hệ"),
+      p1day("Hobbies & Free time (Sở thích)","sở thích, giải trí, thời gian rảnh"),
+      p1day("Hometown (Quê hương)","quê hương, nơi sống, đặc điểm vùng miền"),
+      p1day("Daily routine (Sinh hoạt hằng ngày)","thói quen, giờ giấc, công việc thường ngày"),
+      p1day("Friends (Bạn bè)","bạn bè, tính cách, kỷ niệm"),
+      p1day("Food & Cooking (Ẩm thực)","món ăn, nấu nướng, khẩu vị"),
+      p1day("Work / Study (Công việc / Học tập)","nghề nghiệp, môn học, mục tiêu")
+    ]},
+    { w:2, goal:"Part 1 — 7 chủ đề mở rộng", days:[
+      p1day("Music (Âm nhạc)","thể loại nhạc, nhạc cụ, ca sĩ"),
+      p1day("Sports & Exercise (Thể thao)","môn thể thao, tập luyện, sức khỏe"),
+      p1day("Shopping (Mua sắm)","mua sắm, cửa hàng, online"),
+      p1day("Holidays & Festivals (Lễ hội)","ngày lễ, phong tục, ăn mừng"),
+      p1day("Technology & Phones (Công nghệ)","điện thoại, ứng dụng, mạng xã hội"),
+      p1day("Weather & Seasons (Thời tiết)","mùa, khí hậu, thời tiết yêu thích"),
+      p1day("Travel & Transport (Du lịch)","du lịch, phương tiện, địa điểm")
+    ]}
+  ]},
+  g2: { title:"Giai đoạn 2", weeks:[
+    { w:3, goal:"Format Part 2 (2 ngày) + 5 chủ đề", days:[
+      {t:"rev", title:"FORMAT Part 2 — Template", tasks:[
+        ["Hiểu cấu trúc Part 2: đề cho 3 phương án, chọn 1","10"],
+        ["Học template: Chọn → Lý do 1 (+ví dụ) → Lý do 2 (+ví dụ) → Loại bỏ phương án khác","25"],
+        ["Xem 1 bài mẫu Part 2 điểm cao","15"],
+        ["Tập đọc đề & gạch keyword","10"]]},
+      {t:"rev", title:"FORMAT Part 2 — Cụm từ & lập dàn ý", tasks:[
+        ["Học cụm so sánh: Compared to… / rather than… / the main advantage…","15"],
+        ["Học cụm bảo vệ quan điểm & phản biện phương án khác","15"],
+        ["Luyện lập dàn ý trong 1 phút cho 2 đề","20"],
+        ["Nói thử 1 đề ngắn (ghi âm)","10"]]},
+      p2day("Choosing a gift for a friend (Chọn quà tặng)"),
+      p2day("Choosing a holiday destination (Chọn nơi đi nghỉ)"),
+      p2day("Choosing a means of transport (Chọn phương tiện đi lại)"),
+      p2day("Choosing a way to learn English (Chọn cách học tiếng Anh)"),
+      p2day("Choosing a way to keep fit (Chọn cách giữ sức khỏe)")
+    ]},
+    { w:4, goal:"Part 2 — 7 chủ đề", days:[
+      p2day("Choosing a place to live (Chọn nơi sống)"),
+      p2day("Choosing a way to reduce stress (Chọn cách giảm căng thẳng)"),
+      p2day("Choosing how to spend free time (Chọn cách dùng thời gian rảnh)"),
+      p2day("Choosing a part-time job (Chọn việc làm thêm)"),
+      p2day("Choosing a way to save money (Chọn cách tiết kiệm tiền)"),
+      p2day("Choosing how to celebrate an event (Chọn cách tổ chức dịp đặc biệt)"),
+      {t:"rev", title:"Ôn tập & mini test Part 2", tasks:[
+        ["Ôn template + toàn bộ cụm từ Part 2","15"],
+        ["Làm 2 đề Part 2 liên tiếp, bấm giờ (ghi âm)","30"],
+        ["Tự chấm 4 tiêu chí, ghi 3 điểm cần cải thiện","15"]]}
+    ]}
+  ]},
+  g3: { title:"Giai đoạn 3", weeks:[
+    { w:5, goal:"Format Part 3 (2 ngày) + 5 chủ đề", days:[
+      {t:"rev", title:"FORMAT Part 3 — Template & mind map", tasks:[
+        ["Hiểu cấu trúc Part 3 + cách đọc sơ đồ gợi ý","10"],
+        ["Học template: Mở bài → 3 ý (Point–Explain–Example) → Kết","20"],
+        ["Tập viết mind map keyword trong 1 phút (không viết câu)","15"],
+        ["Xem 1 bài mẫu Part 3 điểm cao","15"]]},
+      {t:"rev", title:"FORMAT Part 3 — Cụm phát triển ý & follow-up", tasks:[
+        ["Học cụm: For instance / This is because / As a result / Moreover","15"],
+        ["Học cách trả lời follow-up: Why…? / Do you think…? / How…?","15"],
+        ["Nói thử 1 đề + 2 câu follow-up (ghi âm)","20"],
+        ["Nghe lại, ghi chú điểm cần sửa","10"]]},
+      p3day("Benefits of learning English (Lợi ích học tiếng Anh)"),
+      p3day("Importance of physical exercise (Tầm quan trọng của tập thể dục)"),
+      p3day("Impact of technology on life (Tác động của công nghệ)"),
+      p3day("Benefits of reading books (Lợi ích của đọc sách)"),
+      p3day("Protecting the environment (Bảo vệ môi trường)")
+    ]},
+    { w:6, goal:"Part 3 — 7 chủ đề", days:[
+      p3day("Advantages of public transport (Lợi ích giao thông công cộng)"),
+      p3day("Living in the city vs countryside (Sống ở thành phố / nông thôn)"),
+      p3day("The internet in education (Internet trong giáo dục)"),
+      p3day("The importance of friendship (Tầm quan trọng của tình bạn)"),
+      p3day("Healthy eating habits (Thói quen ăn uống lành mạnh)"),
+      p3day("The impact of social media (Tác động của mạng xã hội)"),
+      {t:"rev", title:"Ôn tập & mini test Part 3", tasks:[
+        ["Ôn template + cụm phát triển ý Part 3","15"],
+        ["Làm 1 đề Part 3 đầy đủ + 4 câu follow-up (ghi âm)","30"],
+        ["Tự chấm 4 tiêu chí, ghi 3 điểm cần cải thiện","15"]]}
+    ]}
+  ]},
+  g4: { title:"Giai đoạn 4", weeks:[
+    { w:7, goal:"Thi thử full test + sửa lỗi", days:[
+      {t:"test", title:"FULL TEST #1 (cả 3 phần)", tasks:[
+        ["Làm full test liền mạch, bấm giờ (ghi âm)","25"],
+        ["Nghe lại toàn bộ, chấm theo 4 tiêu chí","25"],
+        ["Liệt kê 5 lỗi lặp lại nhiều nhất","10"]]},
+      {t:"rev", title:"Sửa lỗi từ test #1", tasks:[
+        ["Sửa 3 lỗi ngữ pháp hay gặp nhất","20"],
+        ["Luyện lại phần thi yếu nhất 2 lần (ghi âm)","30"],
+        ["Học cụm thay thế cho từ hay lặp","10"]]},
+      {t:"test", title:"FULL TEST #2", tasks:[
+        ["Làm full test mới, bấm giờ (ghi âm)","25"],
+        ["Tự chấm + so sánh với test #1","20"],
+        ["Ghi điểm tiến bộ & điểm còn yếu","15"]]},
+      {t:"rev", title:"Tăng cường phát âm & ngữ điệu", tasks:[
+        ["Shadowing tập trung ngữ điệu","20"],
+        ["Luyện 10 từ hay phát âm sai (ghi âm so sánh)","25"],
+        ["Đọc to 1 đoạn, kiểm tra trọng âm","15"]]},
+      {t:"test", title:"FULL TEST #3", tasks:[
+        ["Làm full test, mô phỏng áp lực phòng thi (ghi âm)","25"],
+        ["Tự chấm 4 tiêu chí","20"],
+        ["Nhờ giáo viên/bạn nghe & góp ý nếu được","15"]]},
+      {t:"rev", title:"Củng cố điểm yếu nhất", tasks:[
+        ["Luyện tập trung phần điểm thấp nhất qua 3 test","35"],
+        ["Ôn lại các cụm từ chức năng quan trọng","25"]]},
+      {t:"rev", title:"Ôn tổng hợp tuần 7", tasks:[
+        ["Lướt lại toàn bộ từ vựng các chủ đề","25"],
+        ["Trả lời nhanh 10 câu Part 1 giữ phản xạ","25"],
+        ["Lập kế hoạch tuần cuối","10"]]}
+    ]},
+    { w:8, goal:"Tinh chỉnh, giữ phong độ & tự tin", days:[
+      {t:"test", title:"FULL TEST #4", tasks:[
+        ["Full test bấm giờ (ghi âm)","25"],
+        ["Tự chấm, xác nhận ổn định band mục tiêu","20"],
+        ["Ghi 2–3 điểm cuối cần lưu ý","15"]]},
+      {t:"rev", title:"Giữ phản xạ — không học mới", tasks:[
+        ["Trả lời 8 câu Part 1 + 1 đề Part 2 nhẹ (ghi âm)","35"],
+        ["Nghe lại, tự khen điểm tốt để tăng tự tin","15"],
+        ["Ôn cụm 'câu giờ' để không bị khựng","10"]]},
+      {t:"rev", title:"Luyện Part 3 nhẹ nhàng", tasks:[
+        ["1 đề Part 3 thoải mái, không áp lực (ghi âm)","25"],
+        ["Ôn template & cụm phát triển ý","20"],
+        ["Đọc to để giữ giọng & ngữ điệu","15"]]},
+      {t:"test", title:"FULL TEST #5 (cuối cùng)", tasks:[
+        ["Full test cuối, mô phỏng thi thật (ghi âm)","25"],
+        ["Tự chấm — thước đo cuối cùng","20"],
+        ["Tổng kết hành trình, tự động viên","15"]]},
+      {t:"rev", title:"Thư giãn & ôn nhẹ", tasks:[
+        ["Xem 1 bài thi mẫu điểm cao lấy cảm hứng","25"],
+        ["Lướt nhanh flashcard từ vựng","20"],
+        ["Nói 5 câu bất kỳ để giữ miệng quen tiếng Anh","15"]]},
+      {t:"rev", title:"Chuẩn bị tâm lý (trước thi)", tasks:[
+        ["Đọc lại checklist cụm từ chức năng","20"],
+        ["Tập hít thở, nói chậm – rõ – tự tin","15"],
+        ["Ngủ đủ giấc, chuẩn bị giấy tờ thi","10"]]},
+      {t:"test", title:"NGÀY THI 🎉", tasks:[
+        ["Khởi động miệng: nói vài câu tiếng Anh trước khi vào phòng","15"],
+        ["Bình tĩnh – dùng câu 'câu giờ' khi cần – nói rõ ràng","-"],
+        ["Tự tin thể hiện hết những gì đã luyện. Good luck!","-"]]}
+    ]}
+  ]}
+};
+
+/* ---------- RENDER ---------- */
+const dayNames=["Ngày 1 (T2)","Ngày 2 (T3)","Ngày 3 (T4)","Ngày 4 (T5)","Ngày 5 (T6)","Ngày 6 (T7)","Ngày 7 (CN)"];
+const tagLabel={p1:"Part 1",p2:"Part 2",p3:"Part 3",rev:"Ôn/Format",test:"Thi thử"};
+let idc=0;
+function render(){
+  for(const gk of ["g1","g2","g3","g4"]){
+    const host=document.getElementById(gk);
+    for(const wk of PLAN[gk].weeks){
+      const det=document.createElement("details");
+      det.className="week";
+      det.innerHTML=`<summary>📅 Tuần ${wk.w}
+        <span class="goal">${wk.goal}</span>
+        <span class="wbar"><span data-wbar="${wk.w}"></span></span></summary>`;
+      wk.days.forEach((d,i)=>{
+        const div=document.createElement("div");
+        div.className="day";
+        let li="";
+        d.tasks.forEach(t=>{
+          const id="c"+(idc++);
+          const min = t[1]==="-" ? "" : `<span class="min">${t[1]}'</span>`;
+          li+=`<li><label><input type="checkbox" id="${id}" data-week="${wk.w}"><span>${t[0]}</span></label>${min}</li>`;
+        });
+        div.innerHTML=`<h4>${dayNames[i]}<span class="tag t-${d.t}">${tagLabel[d.t]}</span> — ${d.title}</h4><ul class="tasks">${li}</ul>`;
+        det.appendChild(div);
+      });
+      host.appendChild(det);
+    }
+  }
+  document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change',()=>{toggle(cb);save();updateProg();});
+  });
+  load();updateProg();
+}
+function toggle(cb){ cb.closest('li').classList.toggle('done',cb.checked); }
+function save(){
+  const s={};document.querySelectorAll('input[type=checkbox]').forEach(cb=>{if(cb.checked)s[cb.id]=1;});
+  localStorage.setItem('vstep_speaking','v2'+JSON.stringify(s));
+}
+function load(){
+  let raw=localStorage.getItem('vstep_speaking')||'';
+  if(raw.startsWith('v2')) raw=raw.slice(2); else raw='{}';
+  const s=JSON.parse(raw||'{}');
+  document.querySelectorAll('input[type=checkbox]').forEach(cb=>{if(s[cb.id]){cb.checked=true;toggle(cb);}});
+}
+function updateProg(){
+  const all=[...document.querySelectorAll('input[type=checkbox]')];
+  const done=all.filter(c=>c.checked).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progText').textContent=pct+'%';
+  for(let w=1;w<=8;w++){
+    const ws=all.filter(c=>c.dataset.week==w);
+    const wd=ws.filter(c=>c.checked).length;
+    const el=document.querySelector(`[data-wbar="${w}"]`);
+    if(el)el.style.width=(ws.length?wd/ws.length*100:0)+'%';
+  }
+}
+function expandAll(o){document.querySelectorAll('details.week').forEach(d=>d.open=o);}
+function resetAll(){if(confirm('Xóa toàn bộ tiến độ đã tích?')){localStorage.removeItem('vstep_speaking');location.reload();}}
+render();
+</script>
+</body>
+</html>

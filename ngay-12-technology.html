@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 12 — Part 1: Technology & Phones</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#155e7555,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 12 · PART 1</span>
+  <h1>📱 Technology & Phones — Công nghệ</h1>
+  <p>Tuần 2 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về công nghệ, điện thoại & mạng xã hội</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 13 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">a smartphone</span></td><td><span class="say">(ơ smát-phôn)</span><br><span class="ipa">/ə ˈsmɑːtfəʊn/</span></td><td class="pos">n</td><td class="vi">điện thoại thông minh</td><td>I use my smartphone for almost everything.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">an app</span></td><td><span class="say">(ơn áp)</span><br><span class="ipa">/ən æp/</span></td><td class="pos">n</td><td class="vi">ứng dụng</td><td>There's an app for nearly every task now.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to download</span></td><td><span class="say">(đao-lâu-đờ)</span><br><span class="ipa">/ˌdaʊnˈləʊd/</span></td><td class="pos">v</td><td class="vi">tải xuống</td><td>I download music to listen offline.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">social media</span></td><td><span class="say">(sâu-sừl mi-đi-ơ)</span><br><span class="ipa">/ˈsəʊʃl ˈmiːdiə/</span></td><td class="pos">n</td><td class="vi">mạng xã hội</td><td>I check social media a few times a day.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to scroll through sth</span></td><td><span class="say">(scrâu thru)</span><br><span class="ipa">/skrəʊl θruː/</span></td><td class="pos">phr.v</td><td class="vi">lướt xem (bảng tin)</td><td>I scroll through my feed on the bus.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to stay connected</span></td><td><span class="say">(stây cơ-néc-tịt)</span><br><span class="ipa">/steɪ kəˈnektɪd/</span></td><td class="pos">v phr.</td><td class="vi">giữ kết nối, liên lạc</td><td>Apps help me stay connected with friends abroad.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">a gadget</span></td><td><span class="say">(ơ ga-jịt)</span><br><span class="ipa">/ə ˈɡædʒɪt/</span></td><td class="pos">n</td><td class="vi">thiết bị công nghệ nhỏ</td><td>He's always buying the latest gadget.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">up to date</span></td><td><span class="say">(úp tu đêt)</span><br><span class="ipa">/ʌp tə deɪt/</span></td><td class="pos">adj phr.</td><td class="vi">cập nhật, mới nhất</td><td>The news app keeps me up to date.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">screen time</span></td><td><span class="say">(scrin taim)</span><br><span class="ipa">/skriːn taɪm/</span></td><td class="pos">n</td><td class="vi">thời gian dùng màn hình</td><td>I'm trying to cut down my screen time.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to be addicted to sth</span></td><td><span class="say">(bi ơ-đíc-tịt tu)</span><br><span class="ipa">/bi əˈdɪktɪd tə/</span></td><td class="pos">adj phr.</td><td class="vi">nghiện cái gì</td><td>Some teenagers are addicted to their phones.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to keep in touch</span></td><td><span class="say">(kip in tắch)</span><br><span class="ipa">/kiːp ɪn tʌtʃ/</span></td><td class="pos">idiom</td><td class="vi">giữ liên lạc</td><td>I use video calls to keep in touch with family.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">user-friendly</span></td><td><span class="say">(diu-dơ frenh-đli)</span><br><span class="ipa">/ˈjuːzə ˈfrendli/</span></td><td class="pos">adj</td><td class="vi">dễ sử dụng</td><td>This app is really user-friendly.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">to go viral</span></td><td><span class="say">(gâu vai-rừl)</span><br><span class="ipa">/ɡəʊ ˈvaɪrəl/</span></td><td class="pos">idiom</td><td class="vi">lan truyền chóng mặt</td><td>The funny clip went viral overnight.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Well, let me see…<i>À, để tôi xem nào…</i></span>
+        <span>That's a good question.<i>Đó là một câu hỏi hay.</i></span>
+        <span>To be honest,…<i>Thành thật mà nói,…</i></span>
+        <span>I'd say that…<i>Tôi cho rằng…</i></span>
+        <span>Actually,…<i>Thật ra,…</i></span>
+        <span>For example / For instance,…<i>Ví dụ như,…</i></span>
+        <span>…, you know.<i>…, bạn biết đấy.</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Q1. How often do you use your phone?<i>Bạn dùng điện thoại thường xuyên không?</i></p>
+        <p class="ans">To be honest, <span class="hl">I use my phone almost all day long</span>. I check it first thing in the morning and last thing at night, you know. For example, I rely on it for messages, maps and music, so it's hard to put it down.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi dùng điện thoại gần như cả ngày. Tôi kiểm tra nó ngay khi thức dậy và trước khi đi ngủ, bạn biết đấy. Ví dụ, tôi phụ thuộc vào nó để nhắn tin, xem bản đồ và nghe nhạc, nên rất khó để đặt nó xuống.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">all day long</span></td><td><span class="say">(ol đây long)</span><br><span class="ipa">/ɔːl deɪ lɒŋ/</span></td><td class="pos">phr.</td><td class="vi">cả ngày dài</td></tr>
+            <tr><td><span class="en">first thing in the morning</span></td><td><span class="say">(phớt thing in đơ mo-ning)</span><br><span class="ipa">/fɜːst θɪŋ ɪn ðə ˈmɔːnɪŋ/</span></td><td class="pos">phr.</td><td class="vi">việc đầu tiên buổi sáng</td></tr>
+            <tr><td><span class="en">rely on</span></td><td><span class="say">(ri-lai on)</span><br><span class="ipa">/rɪˈlaɪ ɒn/</span></td><td class="pos">phr.v</td><td class="vi">phụ thuộc vào</td></tr>
+            <tr><td><span class="en">put it down</span></td><td><span class="say">(pút ít đao)</span><br><span class="ipa">/pʊt ɪt daʊn/</span></td><td class="pos">phr.v</td><td class="vi">đặt xuống, buông ra</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: đừng chỉ nói "a lot" — thêm thời điểm cụ thể (sáng / tối) và lý do để câu dài tự nhiên hơn.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. What do you use your phone for the most?<i>Bạn dùng điện thoại nhiều nhất cho việc gì?</i></p>
+        <p class="ans">I'd say <span class="hl">I mainly use it to stay connected with people</span>. I text my friends and make video calls to my family every day. On top of that, I love <span class="hl">scrolling through social media</span> to relax and catch up on the news.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng chủ yếu tôi dùng nó để giữ kết nối với mọi người. Tôi nhắn tin cho bạn bè và gọi video cho gia đình mỗi ngày. Ngoài ra, tôi thích lướt mạng xã hội để thư giãn và cập nhật tin tức.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">stay connected</span></td><td><span class="say">(stây cơ-néc-tịt)</span><br><span class="ipa">/steɪ kəˈnektɪd/</span></td><td class="pos">v phr.</td><td class="vi">giữ kết nối</td></tr>
+            <tr><td><span class="en">make video calls</span></td><td><span class="say">(mêch vi-đi-âu col)</span><br><span class="ipa">/meɪk ˈvɪdiəʊ kɔːlz/</span></td><td class="pos">v phr.</td><td class="vi">gọi video</td></tr>
+            <tr><td><span class="en">scroll through social media</span></td><td><span class="say">(scrâu thru sâu-sừl mi-đi-ơ)</span><br><span class="ipa">/skrəʊl θruː ˈsəʊʃl ˈmiːdiə/</span></td><td class="pos">v phr.</td><td class="vi">lướt mạng xã hội</td></tr>
+            <tr><td><span class="en">catch up on the news</span></td><td><span class="say">(cách úp on đơ niuz)</span><br><span class="ipa">/kætʃ ʌp ɒn ðə njuːz/</span></td><td class="pos">v phr.</td><td class="vi">cập nhật tin tức</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. Could you live without your smartphone?<i>Bạn có thể sống thiếu điện thoại thông minh không?</i></p>
+        <p class="ans">Honestly, <span class="hl">it would be really hard to live without it</span>. I depend on it for work, navigation and staying in touch, so a day without it feels strange. That said, I think a short digital detox now and then would actually do me good.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, sẽ rất khó để sống thiếu nó. Tôi phụ thuộc vào nó cho công việc, chỉ đường và giữ liên lạc, nên một ngày không có nó cảm thấy thật kỳ lạ. Tuy vậy, tôi nghĩ một đợt "cai" công nghệ ngắn thỉnh thoảng thực ra sẽ tốt cho tôi.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">live without</span></td><td><span class="say">(lív ưi-thaut)</span><br><span class="ipa">/lɪv wɪˈðaʊt/</span></td><td class="pos">v phr.</td><td class="vi">sống thiếu</td></tr>
+            <tr><td><span class="en">depend on</span></td><td><span class="say">(đi-pend on)</span><br><span class="ipa">/dɪˈpend ɒn/</span></td><td class="pos">phr.v</td><td class="vi">phụ thuộc vào</td></tr>
+            <tr><td><span class="en">a digital detox</span></td><td><span class="say">(ơ đi-ji-tồ đi-tóx)</span><br><span class="ipa">/ə ˈdɪdʒɪtl ˈdiːtɒks/</span></td><td class="pos">n phr.</td><td class="vi">đợt "cai" thiết bị số</td></tr>
+            <tr><td><span class="en">do me good</span></td><td><span class="say">(đu mi gút)</span><br><span class="ipa">/duː miː ɡʊd/</span></td><td class="pos">idiom</td><td class="vi">tốt cho tôi</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. Do you use social media much?<i>Bạn dùng mạng xã hội nhiều không?</i></p>
+        <p class="ans">Yes, quite a lot actually. <span class="hl">I'm a bit addicted to social media</span>, especially in the evening. I use it to share photos and see what my friends are up to. For instance, I sometimes lose track of time watching short videos that <span class="hl">go viral</span>.</p>
+        <p class="trans"><b>Dịch:</b> Có, thực ra là khá nhiều. Tôi hơi nghiện mạng xã hội, đặc biệt là vào buổi tối. Tôi dùng nó để chia sẻ ảnh và xem bạn bè đang làm gì. Ví dụ, đôi khi tôi quên cả thời gian khi xem những video ngắn lan truyền chóng mặt.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">be addicted to</span></td><td><span class="say">(bi ơ-đíc-tịt tu)</span><br><span class="ipa">/bi əˈdɪktɪd tə/</span></td><td class="pos">adj phr.</td><td class="vi">nghiện cái gì</td></tr>
+            <tr><td><span class="en">share photos</span></td><td><span class="say">(she phâu-tâuz)</span><br><span class="ipa">/ʃeə ˈfəʊtəʊz/</span></td><td class="pos">v phr.</td><td class="vi">chia sẻ ảnh</td></tr>
+            <tr><td><span class="en">lose track of time</span></td><td><span class="say">(luz trác óv taim)</span><br><span class="ipa">/luːz træk əv taɪm/</span></td><td class="pos">idiom</td><td class="vi">quên cả thời gian</td></tr>
+            <tr><td><span class="en">go viral</span></td><td><span class="say">(gâu vai-rừl)</span><br><span class="ipa">/ɡəʊ ˈvaɪrəl/</span></td><td class="pos">idiom</td><td class="vi">lan truyền chóng mặt</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: nếu bị hỏi "Why?", hãy thêm cảm xúc (relaxing / fun) và một hành động cụ thể (share photos, watch clips).</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. How has technology changed your life?<i>Công nghệ đã thay đổi cuộc sống của bạn thế nào?</i></p>
+        <p class="ans">Well, <span class="hl">technology has made my life so much easier</span>. I can work from home, pay bills and shop online in just a few taps. For example, thanks to video calls, <span class="hl">I can keep in touch</span> with relatives who live far away, which was much harder before.</p>
+        <p class="trans"><b>Dịch:</b> À, công nghệ đã khiến cuộc sống của tôi dễ dàng hơn rất nhiều. Tôi có thể làm việc tại nhà, thanh toán hóa đơn và mua sắm trực tuyến chỉ với vài cú chạm. Ví dụ, nhờ có gọi video, tôi có thể giữ liên lạc với người thân ở xa, điều mà trước đây khó hơn nhiều.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">make life easier</span></td><td><span class="say">(mêch laif i-di-ơ)</span><br><span class="ipa">/meɪk laɪf ˈiːziə/</span></td><td class="pos">v phr.</td><td class="vi">khiến cuộc sống dễ hơn</td></tr>
+            <tr><td><span class="en">work from home</span></td><td><span class="say">(uợc from hôm)</span><br><span class="ipa">/wɜːk frəm həʊm/</span></td><td class="pos">v phr.</td><td class="vi">làm việc tại nhà</td></tr>
+            <tr><td><span class="en">shop online</span></td><td><span class="say">(sóp on-lain)</span><br><span class="ipa">/ʃɒp ˌɒnˈlaɪn/</span></td><td class="pos">v phr.</td><td class="vi">mua sắm trực tuyến</td></tr>
+            <tr><td><span class="en">keep in touch</span></td><td><span class="say">(kip in tắch)</span><br><span class="ipa">/kiːp ɪn tʌtʃ/</span></td><td class="pos">idiom</td><td class="vi">giữ liên lạc</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. Do you think we rely on technology too much?<i>Bạn có nghĩ chúng ta phụ thuộc vào công nghệ quá nhiều không?</i></p>
+        <p class="ans">Actually, I do think so. <span class="hl">A lot of people can't put their phones down</span>, even during meals. It's convenient, but I worry that too much screen time is bad for our health. For instance, I try to switch off my phone before bed so I can sleep better.</p>
+        <p class="trans"><b>Dịch:</b> Thật ra, tôi nghĩ là có. Rất nhiều người không thể rời điện thoại, kể cả trong bữa ăn. Nó tiện lợi, nhưng tôi lo rằng dùng màn hình quá nhiều có hại cho sức khỏe. Ví dụ, tôi cố tắt điện thoại trước khi ngủ để ngủ ngon hơn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">rely on technology</span></td><td><span class="say">(ri-lai on tếc-nó-lơ-ji)</span><br><span class="ipa">/rɪˈlaɪ ɒn tekˈnɒlədʒi/</span></td><td class="pos">v phr.</td><td class="vi">phụ thuộc vào công nghệ</td></tr>
+            <tr><td><span class="en">screen time</span></td><td><span class="say">(scrin taim)</span><br><span class="ipa">/skriːn taɪm/</span></td><td class="pos">n</td><td class="vi">thời gian dùng màn hình</td></tr>
+            <tr><td><span class="en">be bad for</span></td><td><span class="say">(bi bát fo)</span><br><span class="ipa">/bi bæd fɔː/</span></td><td class="pos">adj phr.</td><td class="vi">có hại cho</td></tr>
+            <tr><td><span class="en">switch off</span></td><td><span class="say">(suých óp)</span><br><span class="ipa">/swɪtʃ ɒf/</span></td><td class="pos">phr.v</td><td class="vi">tắt (thiết bị)</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe an app or device you can't live without."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm rõ <b>"gadget"</b> (/ˈɡædʒɪt/), <b>"social media"</b> (/ˈsəʊʃl/) và âm cuối <b>-s</b> trong "apps", "photos" chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 12 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 13 — Weather &amp; Seasons (Thời tiết). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 11 — Part 1: Holidays & Festivals</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#fb7185;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#88133755,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 11 · PART 1</span>
+  <h1>🎉 Holidays & Festivals — Lễ hội</h1>
+  <p>Tuần 2 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về ngày lễ & lễ hội</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 13 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to celebrate</span></td><td><span class="say">(se-lơ-brêit)</span><br><span class="ipa">/ˈselɪbreɪt/</span></td><td class="pos">v</td><td class="vi">kỷ niệm, ăn mừng</td><td>We celebrate Tet with our whole family every year.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">a public holiday</span></td><td><span class="say">(páp-lịch hó-lơ-đây)</span><br><span class="ipa">/ˌpʌblɪk ˈhɒlədeɪ/</span></td><td class="pos">n phr.</td><td class="vi">ngày lễ (nghỉ) chính thức</td><td>Tet is the most important public holiday in Vietnam.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">a tradition</span></td><td><span class="say">(trơ-đí-sừn)</span><br><span class="ipa">/trəˈdɪʃn/</span></td><td class="pos">n</td><td class="vi">truyền thống</td><td>Wrapping banh chung is an old tradition in my family.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to get together</span></td><td><span class="say">(ghét tơ-ghe-đơ)</span><br><span class="ipa">/ɡet təˈɡeðə/</span></td><td class="pos">phr.v</td><td class="vi">tụ họp, gặp mặt</td><td>All my relatives get together on the first day of Tet.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">a family reunion</span></td><td><span class="say">(phe-mơ-li ri-diu-ni-ừn)</span><br><span class="ipa">/ˈfæmɪli riːˈjuːniən/</span></td><td class="pos">n phr.</td><td class="vi">cuộc đoàn tụ gia đình</td><td>Tet is a time for a big family reunion.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">decorations</span></td><td><span class="say">(đe-cơ-rêi-sừnz)</span><br><span class="ipa">/ˌdekəˈreɪʃnz/</span></td><td class="pos">n</td><td class="vi">đồ trang trí</td><td>We put up red decorations before the festival.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">festive</span></td><td><span class="say">(fét-tịv)</span><br><span class="ipa">/ˈfestɪv/</span></td><td class="pos">adj</td><td class="vi">mang không khí lễ hội</td><td>The whole town has a festive feel during Tet.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to take place</span></td><td><span class="say">(têch plêis)</span><br><span class="ipa">/teɪk pleɪs/</span></td><td class="pos">v phr.</td><td class="vi">diễn ra</td><td>The festival takes place in early spring.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">a day off</span></td><td><span class="say">(ơ đây óf)</span><br><span class="ipa">/ə deɪ ɒf/</span></td><td class="pos">n phr.</td><td class="vi">một ngày nghỉ</td><td>I always get a few days off during Tet.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to exchange gifts</span></td><td><span class="say">(ích-schêinj ghíf-ts)</span><br><span class="ipa">/ɪksˈtʃeɪndʒ ɡɪfts/</span></td><td class="pos">v phr.</td><td class="vi">trao đổi quà tặng</td><td>My friends and I exchange gifts at the end of the year.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to look forward to</span></td><td><span class="say">(lúc fo-uợt tu)</span><br><span class="ipa">/lʊk ˈfɔːwəd tə/</span></td><td class="pos">phr.v</td><td class="vi">mong chờ, háo hức</td><td>I really look forward to Tet every year.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">a lively atmosphere</span></td><td><span class="say">(laiv-li át-mơs-fia)</span><br><span class="ipa">/ˈlaɪvli ˈætməsfɪə/</span></td><td class="pos">n phr.</td><td class="vi">không khí sôi động</td><td>There is a lively atmosphere in the streets during the holiday.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">to ring in the New Year</span></td><td><span class="say">(ring in đơ niu dia)</span><br><span class="ipa">/rɪŋ ɪn ðə njuː jɪə/</span></td><td class="pos">idiom</td><td class="vi">đón chào năm mới</td><td>We stay up late to ring in the New Year together.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Well, let me see…<i>À, để tôi xem nào…</i></span>
+        <span>That's a good question.<i>Đó là một câu hỏi hay.</i></span>
+        <span>To be honest,…<i>Thành thật mà nói,…</i></span>
+        <span>I'd say that…<i>Tôi cho rằng…</i></span>
+        <span>Actually,…<i>Thật ra,…</i></span>
+        <span>For example / For instance,…<i>Ví dụ như,…</i></span>
+        <span>…, you know.<i>…, bạn biết đấy.</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Q1. What is your favourite festival?<i>Lễ hội yêu thích nhất của bạn là gì?</i></p>
+        <p class="ans">Well, my favourite festival is <span class="hl">definitely Tet, the Lunar New Year</span>. I love it because it's the one time of year when my whole family <span class="hl">gets together</span>. For example, we cook traditional food, visit relatives, and give lucky money to the children.</p>
+        <p class="trans"><b>Dịch:</b> À, lễ hội yêu thích nhất của tôi chắc chắn là Tết, Tết Nguyên Đán. Tôi thích nó vì đó là dịp duy nhất trong năm mà cả gia đình tôi tụ họp. Ví dụ, chúng tôi nấu món ăn truyền thống, thăm họ hàng và lì xì cho trẻ con.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">favourite festival</span></td><td><span class="say">(fêi-vơ-rịt fét-tơ-vừl)</span><br><span class="ipa">/ˈfeɪvərɪt ˈfestɪvl/</span></td><td class="pos">n phr.</td><td class="vi">lễ hội yêu thích</td></tr>
+            <tr><td><span class="en">Lunar New Year</span></td><td><span class="say">(lu-nơ niu dia)</span><br><span class="ipa">/ˈluːnə njuː jɪə/</span></td><td class="pos">n phr.</td><td class="vi">Tết Nguyên Đán</td></tr>
+            <tr><td><span class="en">get together</span></td><td><span class="say">(ghét tơ-ghe-đơ)</span><br><span class="ipa">/ɡet təˈɡeðə/</span></td><td class="pos">phr.v</td><td class="vi">tụ họp, gặp mặt</td></tr>
+            <tr><td><span class="en">lucky money</span></td><td><span class="say">(lắc-ki mă-ni)</span><br><span class="ipa">/ˈlʌki ˈmʌni/</span></td><td class="pos">n phr.</td><td class="vi">tiền lì xì</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: nêu tên lễ hội cụ thể + 1 lý do + 2–3 hoạt động thật để câu trả lời sinh động.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. How do you usually celebrate it?<i>Bạn thường ăn mừng nó như thế nào?</i></p>
+        <p class="ans">To be honest, we celebrate it in a very traditional way. A few days before Tet, we clean the house and <span class="hl">put up decorations</span> like peach blossoms and red banners. On the first morning, we all <span class="hl">gather round</span> the table for a big meal and wish each other good luck.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, chúng tôi ăn mừng theo cách rất truyền thống. Vài ngày trước Tết, chúng tôi dọn nhà và bày đồ trang trí như hoa đào và câu đối đỏ. Sáng đầu tiên, tất cả quây quần bên bàn ăn cho một bữa cơm lớn và chúc nhau may mắn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">put up decorations</span></td><td><span class="say">(pút úp đe-cơ-rêi-sừnz)</span><br><span class="ipa">/pʊt ʌp ˌdekəˈreɪʃnz/</span></td><td class="pos">v phr.</td><td class="vi">bày/treo đồ trang trí</td></tr>
+            <tr><td><span class="en">peach blossom</span></td><td><span class="say">(pít blót-sừm)</span><br><span class="ipa">/piːtʃ ˈblɒsəm/</span></td><td class="pos">n phr.</td><td class="vi">hoa đào</td></tr>
+            <tr><td><span class="en">gather round</span></td><td><span class="say">(ga-đơ raund)</span><br><span class="ipa">/ˈɡæðə raʊnd/</span></td><td class="pos">phr.v</td><td class="vi">quây quần lại</td></tr>
+            <tr><td><span class="en">wish sb good luck</span></td><td><span class="say">(uých gút lắc)</span><br><span class="ipa">/wɪʃ ɡʊd lʌk/</span></td><td class="pos">v phr.</td><td class="vi">chúc ai may mắn</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. What is the most important holiday in your country?<i>Ngày lễ quan trọng nhất ở nước bạn là gì?</i></p>
+        <p class="ans">I'd say the most important holiday in Vietnam is Tet, <span class="hl">without a doubt</span>. It marks the beginning of the lunar year and it's when people honour their ancestors. For most families, it's the biggest <span class="hl">family reunion</span> of the year, so everyone tries to come home.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng ngày lễ quan trọng nhất ở Việt Nam là Tết, không nghi ngờ gì. Nó đánh dấu sự khởi đầu của năm âm lịch và là lúc mọi người tưởng nhớ tổ tiên. Với hầu hết các gia đình, đó là cuộc đoàn tụ gia đình lớn nhất trong năm, nên ai cũng cố gắng về nhà.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">without a doubt</span></td><td><span class="say">(uých-đaut ơ đaut)</span><br><span class="ipa">/wɪˈðaʊt ə daʊt/</span></td><td class="pos">phr.</td><td class="vi">không nghi ngờ gì</td></tr>
+            <tr><td><span class="en">mark the beginning</span></td><td><span class="say">(mác đơ bi-ghi-nìng)</span><br><span class="ipa">/mɑːk ðə bɪˈɡɪnɪŋ/</span></td><td class="pos">v phr.</td><td class="vi">đánh dấu sự khởi đầu</td></tr>
+            <tr><td><span class="en">honour their ancestors</span></td><td><span class="say">(o-nơ đe án-sét-tơz)</span><br><span class="ipa">/ˈɒnə ðeər ˈænsestəz/</span></td><td class="pos">v phr.</td><td class="vi">tưởng nhớ tổ tiên</td></tr>
+            <tr><td><span class="en">family reunion</span></td><td><span class="say">(phe-mơ-li ri-diu-ni-ừn)</span><br><span class="ipa">/ˈfæmɪli riːˈjuːniən/</span></td><td class="pos">n phr.</td><td class="vi">đoàn tụ gia đình</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. What do you usually do on holidays?<i>Bạn thường làm gì vào những ngày nghỉ lễ?</i></p>
+        <p class="ans">Well, on <span class="hl">a day off</span> I like to relax and spend time with the people I love. Usually, I sleep in a bit, then meet up with friends or visit my grandparents. For example, during the last long holiday, we <span class="hl">took a short trip</span> to the countryside, which was really lovely.</p>
+        <p class="trans"><b>Dịch:</b> À, vào một ngày nghỉ, tôi thích thư giãn và dành thời gian cho những người tôi yêu thương. Thường thì tôi ngủ nướng một chút, rồi gặp gỡ bạn bè hoặc thăm ông bà. Ví dụ, trong kỳ nghỉ dài vừa rồi, chúng tôi đã có một chuyến đi ngắn về vùng quê, thực sự rất tuyệt.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">a day off</span></td><td><span class="say">(ơ đây óf)</span><br><span class="ipa">/ə deɪ ɒf/</span></td><td class="pos">n phr.</td><td class="vi">một ngày nghỉ</td></tr>
+            <tr><td><span class="en">sleep in</span></td><td><span class="say">(slip in)</span><br><span class="ipa">/sliːp ɪn/</span></td><td class="pos">phr.v</td><td class="vi">ngủ nướng</td></tr>
+            <tr><td><span class="en">meet up with</span></td><td><span class="say">(mít úp uých)</span><br><span class="ipa">/miːt ʌp wɪð/</span></td><td class="pos">phr.v</td><td class="vi">gặp gỡ, tụ tập với</td></tr>
+            <tr><td><span class="en">take a short trip</span></td><td><span class="say">(têch ơ sót tríp)</span><br><span class="ipa">/teɪk ə ʃɔːt trɪp/</span></td><td class="pos">v phr.</td><td class="vi">đi chơi ngắn ngày</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. Have festivals changed over time?<i>Các lễ hội có thay đổi theo thời gian không?</i></p>
+        <p class="ans">Yes, I think they have <span class="hl">changed quite a lot</span> over the years. In the past, festivals were mostly about family and tradition, but nowadays they feel more commercial. For instance, people spend more on shopping and travelling, and some old customs are slowly <span class="hl">dying out</span>.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, tôi nghĩ chúng đã thay đổi khá nhiều qua nhiều năm. Ngày xưa, lễ hội chủ yếu xoay quanh gia đình và truyền thống, nhưng ngày nay chúng mang tính thương mại hơn. Ví dụ, mọi người chi tiêu nhiều hơn cho mua sắm và du lịch, và một số phong tục cũ đang dần mai một.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">change over time</span></td><td><span class="say">(chêinj âu-vơ taim)</span><br><span class="ipa">/tʃeɪndʒ ˈəʊvə taɪm/</span></td><td class="pos">v phr.</td><td class="vi">thay đổi theo thời gian</td></tr>
+            <tr><td><span class="en">commercial</span></td><td><span class="say">(cơ-mơ-sừl)</span><br><span class="ipa">/kəˈmɜːʃl/</span></td><td class="pos">adj</td><td class="vi">mang tính thương mại</td></tr>
+            <tr><td><span class="en">customs</span></td><td><span class="say">(cắt-tơmz)</span><br><span class="ipa">/ˈkʌstəmz/</span></td><td class="pos">n</td><td class="vi">phong tục</td></tr>
+            <tr><td><span class="en">die out</span></td><td><span class="say">(đai aut)</span><br><span class="ipa">/daɪ aʊt/</span></td><td class="pos">phr.v</td><td class="vi">mai một, biến mất</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: dùng "In the past…" và "nowadays…" để so sánh xưa – nay, sẽ ăn điểm ngữ pháp.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. Do you prefer celebrating with family or friends?<i>Bạn thích ăn mừng cùng gia đình hay bạn bè hơn?</i></p>
+        <p class="ans">That's a good question. I'd say I prefer celebrating with my family, especially during big holidays like Tet. There's something warm about a <span class="hl">family reunion</span> that friends can't really replace. That said, I do enjoy the <span class="hl">lively atmosphere</span> when I go out with friends afterwards.</p>
+        <p class="trans"><b>Dịch:</b> Đó là một câu hỏi hay. Tôi cho rằng tôi thích ăn mừng cùng gia đình hơn, đặc biệt là vào những dịp lễ lớn như Tết. Có điều gì đó ấm áp ở một buổi đoàn tụ gia đình mà bạn bè không thể thay thế được. Tuy vậy, tôi cũng thích không khí sôi động khi đi chơi với bạn bè sau đó.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">family reunion</span></td><td><span class="say">(phe-mơ-li ri-diu-ni-ừn)</span><br><span class="ipa">/ˈfæmɪli riːˈjuːniən/</span></td><td class="pos">n phr.</td><td class="vi">đoàn tụ gia đình</td></tr>
+            <tr><td><span class="en">warm</span></td><td><span class="say">(uom)</span><br><span class="ipa">/wɔːm/</span></td><td class="pos">adj</td><td class="vi">ấm áp</td></tr>
+            <tr><td><span class="en">replace</span></td><td><span class="say">(ri-plêis)</span><br><span class="ipa">/rɪˈpleɪs/</span></td><td class="pos">v</td><td class="vi">thay thế</td></tr>
+            <tr><td><span class="en">lively atmosphere</span></td><td><span class="say">(laiv-li át-mơs-fia)</span><br><span class="ipa">/ˈlaɪvli ˈætməsfɪə/</span></td><td class="pos">n phr.</td><td class="vi">không khí sôi động</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe your favourite festival and how you celebrate it."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm đúng các từ khó <b>festive</b>, <b>tradition</b> và âm cuối <b>-s</b> trong <b>decorations</b> chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 11 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 12 — Technology &amp; Phones (Công nghệ). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      (trans || ans).after(rep);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        if(label) label.after(rep); else vocabWrap.appendChild(rep);
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>
