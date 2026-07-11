@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 40 — Healthy eating habits</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 40 · PART 3</span>
+  <h1>🥗 Healthy eating habits — Thói quen ăn uống lành mạnh</h1>
+  <p>Tuần 6 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the importance of healthy eating habits."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>preventing diseases &amp; physical health</span>
+        <span><b>Nhánh 2</b>boosting energy &amp; concentration</span>
+        <span><b>Nhánh 3</b>improving long-term well-being</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">a balanced diet</span></td><td><span class="say">(ơ bel-lần-x-t đai-ợt)</span><br><span class="ipa">/ə ˈbælənst ˈdaɪət/</span></td><td class="pos">n phr.</td><td class="vi">chế độ ăn cân bằng</td><td>Eating a balanced diet is the foundation of good health.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">nutrients</span></td><td><span class="say">(niu-tri-ần-tx)</span><br><span class="ipa">/ˈnjuːtriənts/</span></td><td class="pos">n</td><td class="vi">chất dinh dưỡng</td><td>Fruits and vegetables are rich in essential nutrients.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">processed food</span></td><td><span class="say">(prô-xét phu-d)</span><br><span class="ipa">/ˈprəʊsest fuːd/</span></td><td class="pos">n phr.</td><td class="vi">thực phẩm chế biến sẵn</td><td>Processed food often contains high levels of salt and sugar.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to cut down on</span></td><td><span class="say">(tu cắt đao-n on)</span><br><span class="ipa">/tə kʌt daʊn ɒn/</span></td><td class="pos">v phr.</td><td class="vi">cắt giảm (đường, muối...)</td><td>Doctors advise people to cut down on sugar to prevent obesity.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">portion control</span></td><td><span class="say">(po-sừn cân-trôl)</span><br><span class="ipa">/ˈpɔːʃn kənˈtrəʊl/</span></td><td class="pos">n phr.</td><td class="vi">kiểm soát khẩu phần ăn</td><td>Portion control helps prevent overeating at meals.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">saturated fat</span></td><td><span class="say">(xát-chờ-rê-tịt phét)</span><br><span class="ipa">/ˈsætʃəreɪtɪd fæt/</span></td><td class="pos">n phr.</td><td class="vi">chất béo bão hòa</td><td>Too much saturated fat can raise your cholesterol levels.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to boost the immune system</span></td><td><span class="say">(tu bu-x-t đi i-miu-n xít-tựm)</span><br><span class="ipa">/tə buːst ði ɪˈmjuːn ˈsɪstəm/</span></td><td class="pos">v phr.</td><td class="vi">tăng cường hệ miễn dịch</td><td>A diet high in vitamins can boost the immune system.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">dietary fibre</span></td><td><span class="say">(đai-ợt-tri phai-bơ)</span><br><span class="ipa">/ˈdaɪətri ˈfaɪbə/</span></td><td class="pos">n phr.</td><td class="vi">chất xơ trong khẩu phần ăn</td><td>Whole grains are an excellent source of dietary fibre.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to maintain a healthy weight</span></td><td><span class="say">(tu mên-tên ơ hen-thi quây-t)</span><br><span class="ipa">/tə meɪnˈteɪn ə ˈhelθi weɪt/</span></td><td class="pos">v phr.</td><td class="vi">duy trì cân nặng khỏe mạnh</td><td>Regular, well-balanced meals help you maintain a healthy weight.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">junk food</span></td><td><span class="say">(châng phu-d)</span><br><span class="ipa">/dʒʌŋk fuːd/</span></td><td class="pos">n phr.</td><td class="vi">đồ ăn vặt không lành mạnh</td><td>Eating too much junk food can lead to weight gain.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">nutritional value</span></td><td><span class="say">(niu-tri-sừn-nồ vel-liu)</span><br><span class="ipa">/njuːˈtrɪʃənl ˈvæljuː/</span></td><td class="pos">n phr.</td><td class="vi">giá trị dinh dưỡng</td><td>Fast food usually has very little nutritional value.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">you are what you eat</span></td><td><span class="say">(diu a quốt diu i-t)</span><br><span class="ipa">/juː ɑː wɒt juː iːt/</span></td><td class="pos">idiom</td><td class="vi">ăn uống thế nào, cơ thể thế đó</td><td>As the saying goes, you are what you eat, so choose your meals wisely.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the importance of healthy eating habits.<i>Bài mẫu — Hãy nói về tầm quan trọng của thói quen ăn uống lành mạnh.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> maintaining good health, I believe healthy eating habits play three especially important roles. <span class="hl">One of the main reasons</span> a balanced diet matters so much is that it helps prevent a wide range of diseases. <span class="hl">This is because</span> eating too much processed food, saturated fat and sugar is closely linked to conditions like obesity, heart disease and diabetes. <span class="hl">For instance,</span> someone who regularly eats fruits, vegetables and whole grains instead of junk food is far less likely to develop these health problems later in life. <span class="hl">Moreover,</span> what we eat has a direct effect on our energy levels and our ability to concentrate throughout the day. <span class="hl">As a result,</span> students and workers who follow a nutritious diet tend to stay more focused and perform better at school or at work, while those who skip meals or rely on sugary snacks often feel tired and sluggish by midday. <span class="hl">Another point worth mentioning is</span> that healthy eating habits formed early in life tend to last into adulthood and improve overall well-being. <span class="hl">This can be explained by the fact that</span> people who practise portion control and choose nutrient-rich foods from a young age are more likely to maintain a healthy weight and avoid chronic illnesses as they get older. <span class="hl">To sum up,</span> eating well protects our physical health, sharpens our mind, and lays the foundation for a healthier future, which is why I think healthy eating habits deserve far more attention than they usually get.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến việc duy trì sức khỏe tốt, tôi tin rằng thói quen ăn uống lành mạnh đóng ba vai trò đặc biệt quan trọng. Một trong những lý do chính khiến chế độ ăn cân bằng quan trọng đến vậy là nó giúp phòng ngừa nhiều loại bệnh tật. Điều này là vì ăn quá nhiều thực phẩm chế biến sẵn, chất béo bão hòa và đường có liên quan chặt chẽ đến các bệnh như béo phì, bệnh tim và tiểu đường. Chẳng hạn, một người thường xuyên ăn trái cây, rau củ và ngũ cốc nguyên hạt thay vì đồ ăn vặt sẽ ít có khả năng mắc phải những vấn đề sức khỏe này về sau. Hơn nữa, những gì chúng ta ăn có ảnh hưởng trực tiếp đến mức năng lượng và khả năng tập trung trong suốt cả ngày. Kết quả là, học sinh và người đi làm ăn uống dinh dưỡng thường tập trung tốt hơn và làm việc hiệu quả hơn ở trường hoặc ở công sở, trong khi những người bỏ bữa hoặc phụ thuộc vào đồ ăn vặt nhiều đường thường cảm thấy mệt mỏi và uể oải vào giữa ngày. Một điểm khác đáng nhắc đến là thói quen ăn uống lành mạnh được hình thành từ sớm thường kéo dài đến tuổi trưởng thành và cải thiện sức khỏe tổng thể. Điều này có thể giải thích bởi việc những người thực hành kiểm soát khẩu phần ăn và chọn thực phẩm giàu dinh dưỡng từ khi còn trẻ có nhiều khả năng duy trì cân nặng khỏe mạnh và tránh được các bệnh mãn tính khi về già. Tóm lại, ăn uống lành mạnh bảo vệ sức khỏe thể chất, giúp đầu óc minh mẫn hơn và đặt nền móng cho một tương lai khỏe mạnh, đó là lý do tôi nghĩ thói quen ăn uống lành mạnh xứng đáng được quan tâm nhiều hơn nữa.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">obesity</span></td><td><span class="say">(âu-bi-xơ-ti)</span><br><span class="ipa">/əʊˈbiːsəti/</span></td><td class="pos">n</td><td class="vi">bệnh béo phì</td></tr>
+            <tr><td><span class="en">chronic illness</span></td><td><span class="say">(crô-níc in-nợt)</span><br><span class="ipa">/ˈkrɒnɪk ˈɪlnəs/</span></td><td class="pos">n phr.</td><td class="vi">bệnh mãn tính</td></tr>
+            <tr><td><span class="en">sluggish</span></td><td><span class="say">(x-lâg-ghít)</span><br><span class="ipa">/ˈslʌɡɪʃ/</span></td><td class="pos">adj</td><td class="vi">uể oải, chậm chạp</td></tr>
+            <tr><td><span class="en">whole grains</span></td><td><span class="say">(hôồ grên-z)</span><br><span class="ipa">/həʊl ɡreɪnz/</span></td><td class="pos">n phr.</td><td class="vi">ngũ cốc nguyên hạt</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (disease prevention), câu 5-6 = Point 2 (energy &amp; concentration), câu 7-8 = Point 3 (long-term well-being), câu 9 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do you think fast food should be taxed more heavily?<i>Bạn có nghĩ đồ ăn nhanh nên bị đánh thuế nặng hơn không?</i></p>
+        <p class="ans"><span class="hl">I would argue that</span> taxing fast food more heavily could be an effective way to reduce unhealthy eating habits, especially among young people. If prices rise, people may think twice before buying junk food regularly and choose healthier alternatives instead. However, the extra tax revenue should also be invested in nutrition education, rather than simply punishing consumers.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng việc đánh thuế đồ ăn nhanh nặng hơn có thể là một cách hiệu quả để giảm thói quen ăn uống không lành mạnh, đặc biệt là ở giới trẻ. Nếu giá tăng, mọi người có thể sẽ cân nhắc kỹ hơn trước khi mua đồ ăn vặt thường xuyên và chọn các lựa chọn lành mạnh hơn thay thế. Tuy nhiên, khoản thuế thu thêm cũng nên được đầu tư vào giáo dục dinh dưỡng, thay vì chỉ đơn thuần trừng phạt người tiêu dùng.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">tax revenue</span></td><td><span class="say">(tex re-vờ-niu)</span><br><span class="ipa">/tæks ˈrevənjuː/</span></td><td class="pos">n phr.</td><td class="vi">nguồn thu từ thuế</td></tr>
+            <tr><td><span class="en">consumer</span></td><td><span class="say">(cần-xiu-mơ)</span><br><span class="ipa">/kənˈsjuːmə/</span></td><td class="pos">n</td><td class="vi">người tiêu dùng</td></tr>
+            <tr><td><span class="en">alternative</span></td><td><span class="say">(o-tơ-nờ-tiv)</span><br><span class="ipa">/ɔːlˈtɜːnətɪv/</span></td><td class="pos">n</td><td class="vi">lựa chọn thay thế</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: What changes have you made to eat more healthily?<i>Bạn đã thay đổi những gì để ăn uống lành mạnh hơn?</i></p>
+        <p class="ans">In my opinion, <span class="hl">the most effective change I've made is</span> cooking more meals at home instead of ordering delivery food. This allows me to control the amount of oil, salt and sugar in each dish, and I've also started reading nutrition labels before buying packaged snacks. As a result, I feel more energetic and my digestion has improved noticeably.</p>
+        <p class="trans"><b>Dịch:</b> Theo tôi, thay đổi hiệu quả nhất mà tôi đã thực hiện là tự nấu ăn nhiều hơn ở nhà thay vì đặt đồ ăn giao tận nơi. Điều này giúp tôi kiểm soát được lượng dầu, muối và đường trong mỗi món ăn, và tôi cũng đã bắt đầu đọc nhãn dinh dưỡng trước khi mua đồ ăn vặt đóng gói. Kết quả là tôi cảm thấy tràn đầy năng lượng hơn và hệ tiêu hóa của tôi cũng cải thiện rõ rệt.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">delivery food</span></td><td><span class="say">(đi-li-vờ-ri phu-d)</span><br><span class="ipa">/dɪˈlɪvəri fuːd/</span></td><td class="pos">n phr.</td><td class="vi">đồ ăn giao tận nơi</td></tr>
+            <tr><td><span class="en">nutrition label</span></td><td><span class="say">(niu-tri-sừn lê-bồ)</span><br><span class="ipa">/njuːˈtrɪʃn ˈleɪbl/</span></td><td class="pos">n phr.</td><td class="vi">nhãn dinh dưỡng</td></tr>
+            <tr><td><span class="en">digestion</span></td><td><span class="say">(đai-chét-chừn)</span><br><span class="ipa">/daɪˈdʒestʃən/</span></td><td class="pos">n</td><td class="vi">sự tiêu hóa</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "How…?" (ví dụ: "How does diet affect mental health?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 40 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Chủ đề tiếp theo: The impact of social media. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

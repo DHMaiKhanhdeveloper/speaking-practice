@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 38 — The internet in education</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 38 · PART 3</span>
+  <h1>💻 The internet in education — Internet trong giáo dục</h1>
+  <p>Tuần 6 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the role of the internet in education."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>access to online resources</span>
+        <span><b>Nhánh 2</b>flexible, self-paced learning</span>
+        <span><b>Nhánh 3</b>distractions &amp; lack of interaction</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">online resources</span></td><td><span class="say">(on-lai rì-xo-x-xiz)</span><br><span class="ipa">/ˈɒnlaɪn rɪˈsɔːsɪz/</span></td><td class="pos">n phr.</td><td class="vi">tài nguyên trực tuyến</td><td>Students can find a wealth of online resources to support their studies.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">self-paced learning</span></td><td><span class="say">(xelf-pết lơ-ninh)</span><br><span class="ipa">/self peɪst ˈlɜːnɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">học theo tốc độ của bản thân</td><td>Self-paced learning allows students to review lessons as many times as they need.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">an e-learning platform</span></td><td><span class="say">(ơn i-lơ-ninh plát-phom)</span><br><span class="ipa">/ən iː ˈlɜːnɪŋ ˈplætfɔːm/</span></td><td class="pos">n phr.</td><td class="vi">nền tảng học trực tuyến</td><td>Many universities now use an e-learning platform to deliver lectures.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to access course materials</span></td><td><span class="say">(tu ác-xét co-x mờ-ti-ri-ơl-x)</span><br><span class="ipa">/tə ˈækses kɔːs məˈtɪəriəlz/</span></td><td class="pos">v phr.</td><td class="vi">truy cập tài liệu học tập</td><td>Students can access course materials at any time of day.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">a distraction</span></td><td><span class="say">(ơ đi-x-trác-sừn)</span><br><span class="ipa">/ə dɪˈstrækʃn/</span></td><td class="pos">n</td><td class="vi">sự xao nhãng</td><td>Social media can easily become a distraction during online classes.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to fall behind</span></td><td><span class="say">(tu phôl bi-hai-nd)</span><br><span class="ipa">/tə fɔːl bɪˈhaɪnd/</span></td><td class="pos">v phr.</td><td class="vi">bị tụt lại (trong học tập)</td><td>Without proper guidance, some students fall behind in an online course.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">an online course</span></td><td><span class="say">(ơn on-lai co-x)</span><br><span class="ipa">/ən ˈɒnlaɪn kɔːs/</span></td><td class="pos">n phr.</td><td class="vi">khóa học trực tuyến</td><td>She signed up for an online course to improve her English.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to enroll in a program</span></td><td><span class="say">(tu in-rôn in ơ prô-gram)</span><br><span class="ipa">/tə ɪnˈrəʊl ɪn ə ˈprəʊɡræm/</span></td><td class="pos">v phr.</td><td class="vi">đăng ký một chương trình học</td><td>Thousands of learners enroll in the program every year.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">interactive learning</span></td><td><span class="say">(in-tơ-rác-tiv lơ-ninh)</span><br><span class="ipa">/ˌɪntərˈæktɪv ˈlɜːnɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">học tương tác</td><td>Interactive learning tools make lessons more engaging for young students.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">a virtual classroom</span></td><td><span class="say">(ơ vơ-chu-ồ cla-x-rum)</span><br><span class="ipa">/ə ˈvɜːtʃuəl ˈklɑːsruːm/</span></td><td class="pos">n phr.</td><td class="vi">lớp học ảo</td><td>Teachers can hold live discussions in a virtual classroom.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">digital literacy</span></td><td><span class="say">(đi-chi-tồ li-tơ-rờ-xi)</span><br><span class="ipa">/ˈdɪdʒɪtl ˈlɪtərəsi/</span></td><td class="pos">n phr.</td><td class="vi">năng lực số, kiến thức số</td><td>Digital literacy is now considered an essential life skill.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">face-to-face interaction</span></td><td><span class="say">(phây-x tu phây-x in-tơ-rác-sừn)</span><br><span class="ipa">/feɪs tə feɪs ˌɪntərˈækʃn/</span></td><td class="pos">n phr.</td><td class="vi">tương tác trực tiếp</td><td>Nothing can fully replace face-to-face interaction with a teacher.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the role of the internet in education.<i>Bài mẫu — Hãy nói về vai trò của internet trong giáo dục.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> education today, I believe the internet has become an incredibly powerful tool, and I'd like to focus on three main points. <span class="hl">One of the main reasons</span> the internet has transformed how we learn is that it gives students access to a huge range of <span class="hl">online resources</span>. <span class="hl">This is because</span> platforms such as YouTube, digital libraries and various e-learning platforms provide free lectures, articles and exercises on almost any subject imaginable. <span class="hl">For instance,</span> a student who doesn't understand a maths lesson can simply search for a tutorial video and <span class="hl">access course materials</span> within seconds, without waiting for the next class. <span class="hl">Moreover,</span> the internet also makes education far more flexible through <span class="hl">self-paced learning</span>, since learners can study whenever and wherever suits them best. <span class="hl">As a result,</span> people who work full-time or live in remote areas can still <span class="hl">enroll in a program</span> and complete a degree without ever setting foot in a <span class="hl">virtual classroom</span> at a fixed time. <span class="hl">Another point worth mentioning is</span> that the internet also brings certain challenges to education. <span class="hl">This can be explained by the fact that</span> constant notifications and social media can easily become <span class="hl">a distraction</span>, causing learners who lack <span class="hl">digital literacy</span> and self-discipline to <span class="hl">fall behind</span>. <span class="hl">To sum up,</span> although the internet offers tremendous opportunities through online resources and flexible learning, students still need strong self-control and digital literacy skills to truly benefit from it.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến giáo dục ngày nay, tôi tin rằng internet đã trở thành một công cụ vô cùng mạnh mẽ, và tôi muốn tập trung vào ba điểm chính. Một trong những lý do chính khiến internet làm thay đổi cách chúng ta học là nó cho phép học sinh tiếp cận một lượng lớn tài nguyên trực tuyến. Điều này là vì các nền tảng như YouTube, thư viện số và nhiều nền tảng học trực tuyến khác cung cấp bài giảng, bài viết và bài tập miễn phí về hầu như bất kỳ chủ đề nào có thể tưởng tượng được. Chẳng hạn, một học sinh không hiểu bài toán có thể chỉ cần tìm một video hướng dẫn và truy cập tài liệu học tập chỉ trong vài giây, mà không cần chờ đến buổi học tiếp theo. Hơn nữa, internet còn giúp việc học trở nên linh hoạt hơn nhiều nhờ hình thức học theo tốc độ của bản thân, vì người học có thể học bất cứ khi nào và ở đâu phù hợp nhất với họ. Kết quả là, những người làm việc toàn thời gian hoặc sống ở vùng sâu vùng xa vẫn có thể đăng ký một chương trình học và hoàn thành tấm bằng mà không bao giờ phải bước chân vào một lớp học ảo vào một giờ cố định. Một điểm khác đáng nhắc đến là internet cũng mang lại một số thách thức cho giáo dục. Điều này có thể được giải thích bởi việc các thông báo liên tục và mạng xã hội có thể dễ dàng trở thành sự xao nhãng, khiến những người học thiếu năng lực số và tính tự giác bị tụt lại phía sau. Tóm lại, mặc dù internet mang lại những cơ hội to lớn thông qua tài nguyên trực tuyến và việc học linh hoạt, học sinh vẫn cần có khả năng tự kiểm soát tốt và kỹ năng năng lực số để thực sự hưởng lợi từ nó.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">tutorial video</span></td><td><span class="say">(tiu-to-ri-ồ vi-đi-ô)</span><br><span class="ipa">/tjuːˈtɔːriəl ˈvɪdiəʊ/</span></td><td class="pos">n phr.</td><td class="vi">video hướng dẫn</td></tr>
+            <tr><td><span class="en">remote areas</span></td><td><span class="say">(ri-mốt e-ri-ợs)</span><br><span class="ipa">/rɪˈməʊt ˈeəriəz/</span></td><td class="pos">n phr.</td><td class="vi">vùng sâu vùng xa</td></tr>
+            <tr><td><span class="en">self-discipline</span></td><td><span class="say">(xelf đi-xơ-plin)</span><br><span class="ipa">/self ˈdɪsəplɪn/</span></td><td class="pos">n</td><td class="vi">tính tự giác, kỷ luật bản thân</td></tr>
+            <tr><td><span class="en">imaginable</span></td><td><span class="say">(i-mé-chi-nờ-bồ)</span><br><span class="ipa">/ɪˈmædʒɪnəbl/</span></td><td class="pos">adj</td><td class="vi">có thể tưởng tượng được</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (online resources), câu 5-6 = Point 2 (self-paced/flexible learning), câu 7-8 = Point 3 (distractions/challenges), câu 9 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do you think online learning can fully replace classroom learning?<i>Bạn có nghĩ học trực tuyến có thể hoàn toàn thay thế học trên lớp không?</i></p>
+        <p class="ans"><span class="hl">Personally, I don't think so.</span> While online learning offers great flexibility and access to resources, I believe face-to-face interaction with teachers and classmates is still essential for motivation, immediate feedback and social development. In my view, a blended approach that combines both methods works best.</p>
+        <p class="trans"><b>Dịch:</b> Cá nhân tôi không nghĩ vậy. Mặc dù học trực tuyến mang lại sự linh hoạt và khả năng tiếp cận tài nguyên rất lớn, tôi tin rằng tương tác trực tiếp với giáo viên và bạn học vẫn rất cần thiết cho động lực, phản hồi tức thì và sự phát triển xã hội. Theo tôi, một cách tiếp cận kết hợp cả hai phương pháp sẽ hiệu quả nhất.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">flexibility</span></td><td><span class="say">(phlếc-xi-bi-li-ti)</span><br><span class="ipa">/ˌfleksəˈbɪləti/</span></td><td class="pos">n</td><td class="vi">sự linh hoạt</td></tr>
+            <tr><td><span class="en">motivation</span></td><td><span class="say">(mô-ti-vê-sừn)</span><br><span class="ipa">/ˌməʊtɪˈveɪʃn/</span></td><td class="pos">n</td><td class="vi">động lực</td></tr>
+            <tr><td><span class="en">a blended approach</span></td><td><span class="say">(ơ blen-đid ơ-prô-ch)</span><br><span class="ipa">/ə ˈblendɪd əˈprəʊtʃ/</span></td><td class="pos">n phr.</td><td class="vi">phương pháp kết hợp</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: How do you use the internet to support your own studies?<i>Bạn sử dụng internet như thế nào để hỗ trợ việc học của mình?</i></p>
+        <p class="ans">In my daily study routine, <span class="hl">I rely heavily on the internet</span> to fill in gaps in my knowledge. For example, I watch tutorial videos whenever I struggle with a difficult topic, and I use an e-learning platform to practise my listening and speaking skills. Whenever a question comes up, I can simply look it up online instead of waiting until the next lesson.</p>
+        <p class="trans"><b>Dịch:</b> Trong thói quen học tập hằng ngày, tôi dựa rất nhiều vào internet để lấp đầy những lỗ hổng kiến thức. Ví dụ, tôi xem video hướng dẫn bất cứ khi nào gặp khó khăn với một chủ đề, và tôi dùng một nền tảng học trực tuyến để luyện kỹ năng nghe và nói. Bất cứ khi nào có thắc mắc, tôi có thể tra cứu ngay trên mạng thay vì chờ đến buổi học tiếp theo.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to fill in a gap</span></td><td><span class="say">(tu phin in ơ gáp)</span><br><span class="ipa">/tə fɪl ɪn ə ɡæp/</span></td><td class="pos">v phr.</td><td class="vi">lấp đầy lỗ hổng (kiến thức)</td></tr>
+            <tr><td><span class="en">to struggle with</span></td><td><span class="say">(tu x-trâ-gồ uýt)</span><br><span class="ipa">/tə ˈstrʌɡl wɪð/</span></td><td class="pos">v phr.</td><td class="vi">gặp khó khăn với</td></tr>
+            <tr><td><span class="en">to look something up</span></td><td><span class="say">(tu lúc xăm-thing âp)</span><br><span class="ipa">/tə lʊk ˈsʌmθɪŋ ʌp/</span></td><td class="pos">v phr.</td><td class="vi">tra cứu (thông tin)</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "How…?" (ví dụ: "How might the internet change education in the future?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 38 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Chủ đề tiếp theo: The importance of friendship. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>
