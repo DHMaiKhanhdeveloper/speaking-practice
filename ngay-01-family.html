@@ -122,6 +122,7 @@
   <div class="card">
     <h2>1. Từ vựng &amp; cụm từ chủ đề (học 13 mục)</h2>
     <div class="body">
+      <button id="loopAllVocab1" class="replabel" type="button" style="background:#22c55e">🔁 Lặp toàn bộ 13 từ vựng (Anh + nghĩa)</button>
       <table class="main">
         <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
         <tr><td class="num">1</td><td><span class="en">immediate family</span></td><td><span class="say">(ìm mí đi ợt)</span><br><span class="ipa">/ɪˈmiːdiət/</span></td><td class="pos">adj+n</td><td class="vi">gia đình ruột thịt (bố mẹ, anh chị em)</td><td>My immediate family is quite small.</td></tr>
@@ -167,6 +168,7 @@
   <div class="card">
     <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
     <div class="body">
+      <button id="loopAllQA" class="replabel" type="button" style="background:#22c55e">🔁 Lặp toàn bộ 6 câu hỏi + trả lời mẫu</button>
 
       <div class="q">
         <p class="ques">Q1. Can you tell me a little about your family?<i>Bạn có thể kể đôi chút về gia đình mình không?</i></p>
@@ -209,6 +211,7 @@
             <tr><td><span class="en">take after</span></td><td><span class="say">(têch áp-tơ)</span><br><span class="ipa">/teɪk ˈɑːftə/</span></td><td class="pos">phr.v</td><td class="vi">giống (ai)</td></tr>
             <tr><td><span class="en">looks and personality</span></td><td><span class="say">(lúc-sừn pơ-sơ-na-li-ti)</span><br><span class="ipa">/lʊks ən ˌpɜːsəˈnæləti/</span></td><td class="pos">n</td><td class="vi">ngoại hình và tính cách</td></tr>
             <tr><td><span class="en">calm</span></td><td><span class="say">(cam)</span><br><span class="ipa">/kɑːm/</span></td><td class="pos">adj</td><td class="vi">điềm tĩnh</td></tr>
+            <tr><td><span class="en">quite calm</span></td><td><span class="say">(qoai cam)</span><br><span class="ipa">/kwaɪt kɑːm/</span></td><td class="pos">adv+adj</td><td class="vi">khá điềm tĩnh</td></tr>
             <tr><td><span class="en">patient</span></td><td><span class="say">(pây-sừnt)</span><br><span class="ipa">/ˈpeɪʃnt/</span></td><td class="pos">adj</td><td class="vi">kiên nhẫn</td></tr>
           </table>
         </div>
@@ -574,6 +577,42 @@ function inject(){
   });
 }
 inject();
+
+/* Nút lặp TOÀN BỘ mục 3 (6 câu hỏi + trả lời mẫu), đọc nối tiếp: Q1,A1,Q2,A2,... */
+(function(){
+  const btn = document.getElementById('loopAllQA');
+  if(!btn) return;
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const texts = [];
+    document.querySelectorAll('.card .q').forEach(q=>{
+      const ques = q.querySelector('.ques');
+      const ans = q.querySelector('.ans');
+      if(ques){
+        const raw = (ques.firstChild && ques.firstChild.nodeType===3) ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+        texts.push(raw.replace(/^Q\d+\.\s*/,'').trim());
+      }
+      if(ans) texts.push(ans.textContent.trim());
+    });
+    loopEnglishSeq(texts, btn);
+  });
+})();
+
+/* Nút lặp TOÀN BỘ mục 1 (13 từ vựng), đọc từ tiếng Anh rồi nghĩa tiếng Việt */
+(function(){
+  const btn = document.getElementById('loopAllVocab1');
+  if(!btn) return;
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const pairs = [];
+    document.querySelectorAll('table.main tr').forEach(tr=>{
+      if(tr.querySelector('th')) return;
+      const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+      if(en && vi) pairs.push({en: en.textContent.trim(), vi: vi.textContent.trim()});
+    });
+    loopPairs(pairs, btn);
+  });
+})();
 
 /* Điều khiển tốc độ */
 document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
