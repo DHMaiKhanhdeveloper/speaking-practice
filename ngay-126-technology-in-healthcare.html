@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 126 — The Role of Technology in Healthcare</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f87171;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#f8717155,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 126 · PART 3</span>
+  <h1>🏥 The Role of Technology in Healthcare — Vai trò của công nghệ trong y tế</h1>
+  <p>Tuần 21 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the role of technology in modern healthcare."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>faster, more accurate diagnosis</span>
+        <span><b>Nhánh 2</b>telemedicine &amp; remote access to care</span>
+        <span><b>Nhánh 3</b>challenges: cost, data privacy, over-reliance</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">medical technology</span></td><td><span class="say">(me-đi-cồ tec-no-lơ-ji)</span><br><span class="ipa">/ˈmedɪkl tekˈnɒlədʒi/</span></td><td class="pos">n phr.</td><td class="vi">công nghệ y tế</td><td>Medical technology has advanced dramatically over the past two decades.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to diagnose a disease</span></td><td><span class="say">(tu đai-ợt-nâu-x ơ đi-di-x)</span><br><span class="ipa">/tə ˈdaɪəɡnəʊz ə dɪˈziːz/</span></td><td class="pos">v phr.</td><td class="vi">chẩn đoán bệnh</td><td>AI systems can now help doctors diagnose diseases at an early stage.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">telemedicine</span></td><td><span class="say">(te-li-me-đi-xin)</span><br><span class="ipa">/ˌteliˈmedɪsɪn/</span></td><td class="pos">n</td><td class="vi">khám chữa bệnh từ xa</td><td>Telemedicine allows patients in rural areas to consult specialists online.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">electronic health records</span></td><td><span class="say">(i-lếc-tro-níc heo-th re-co-t-x)</span><br><span class="ipa">/ɪˌlekˈtrɒnɪk helθ ˈrekɔːdz/</span></td><td class="pos">n phr.</td><td class="vi">hồ sơ bệnh án điện tử</td><td>Electronic health records make it easier for doctors to share patient information.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to monitor vital signs</span></td><td><span class="say">(tu mo-ni-tờ vai-tồ xai-n-x)</span><br><span class="ipa">/tə ˈmɒnɪtə ˈvaɪtl saɪnz/</span></td><td class="pos">v phr.</td><td class="vi">theo dõi các chỉ số sinh tồn</td><td>Wearable devices can monitor vital signs like heart rate around the clock.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">a life-saving device</span></td><td><span class="say">(ơ lai-p xê-vinh đi-vai-x)</span><br><span class="ipa">/ə ˈlaɪf ˌseɪvɪŋ dɪˈvaɪs/</span></td><td class="pos">n phr.</td><td class="vi">thiết bị cứu sống</td><td>A pacemaker is a life-saving device for people with heart conditions.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">robotic surgery</span></td><td><span class="say">(rô-bo-tíc xơ-jơ-ri)</span><br><span class="ipa">/rəʊˈbɒtɪk ˈsɜːdʒəri/</span></td><td class="pos">n phr.</td><td class="vi">phẫu thuật bằng robot</td><td>Robotic surgery allows for greater precision during complex operations.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">data privacy</span></td><td><span class="say">(đây-tơ prai-vơ-xi)</span><br><span class="ipa">/ˈdeɪtə ˈprɪvəsi/</span></td><td class="pos">n phr.</td><td class="vi">quyền riêng tư dữ liệu</td><td>Hospitals must protect patients' data privacy when storing digital records.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to access healthcare</span></td><td><span class="say">(tu éc-xe-x heo-th-ke-ờ)</span><br><span class="ipa">/tə ˈækses ˈhelθkeə/</span></td><td class="pos">v phr.</td><td class="vi">tiếp cận dịch vụ y tế</td><td>People in remote villages can now access healthcare through mobile apps.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">over-reliance on technology</span></td><td><span class="say">(âu-vơ ri-lai-ần-x on tec-no-lơ-ji)</span><br><span class="ipa">/ˌəʊvə rɪˈlaɪəns ɒn tekˈnɒlədʒi/</span></td><td class="pos">n phr.</td><td class="vi">sự phụ thuộc quá mức vào công nghệ</td><td>Some experts worry about over-reliance on technology in modern hospitals.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">a breakthrough</span></td><td><span class="say">(ơ brếch-thru)</span><br><span class="ipa">/ə ˈbreɪkθruː/</span></td><td class="pos">n</td><td class="vi">bước đột phá</td><td>The vaccine was a major breakthrough in preventive medicine.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">affordable treatment</span></td><td><span class="say">(ợ-pho-đơ-bồ trit-mừn-t)</span><br><span class="ipa">/əˈfɔːdəbl ˈtriːtmənt/</span></td><td class="pos">n phr.</td><td class="vi">phương pháp điều trị có chi phí hợp lý</td><td>Technology can help make affordable treatment available to more people.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the role of technology in modern healthcare.<i>Bài mẫu — Hãy nói về vai trò của công nghệ trong y tế hiện đại.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> healthcare, I think technology has transformed the way doctors treat patients more than almost any other field. <span class="hl">One of the main effects</span> is that it has made diagnosis faster and far more accurate, since tools powered by artificial intelligence can now help doctors <span class="hl">diagnose diseases</span> like cancer at a much earlier stage than before. <span class="hl">This is because</span> these systems can analyse huge amounts of medical data and detect patterns that even experienced doctors might overlook. <span class="hl">For instance,</span> many hospitals now use software that scans X-rays and flags potential problems within seconds. <span class="hl">Moreover,</span> technology has also improved access to care through services like telemedicine, which allow patients in remote areas to consult specialists online instead of travelling long distances. <span class="hl">Another point worth mentioning is</span> that wearable devices can monitor vital signs continuously, alerting users and doctors immediately if something seems wrong. <span class="hl">However,</span> this rapid progress also raises concerns, particularly around data privacy, since electronic health records store extremely sensitive personal information that could be misused if not properly protected. <span class="hl">To sum up,</span> technology plays a huge role in making diagnosis faster, care more accessible, and treatment more effective, but hospitals and governments still need to address privacy and cost issues to make sure everyone truly benefits.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến y tế, tôi nghĩ công nghệ đã thay đổi cách các bác sĩ điều trị bệnh nhân nhiều hơn hầu như bất kỳ lĩnh vực nào khác. Một trong những tác động chính là nó đã giúp việc chẩn đoán nhanh hơn và chính xác hơn nhiều, vì các công cụ sử dụng trí tuệ nhân tạo giờ đây có thể giúp bác sĩ chẩn đoán các bệnh như ung thư ở giai đoạn sớm hơn nhiều so với trước đây. Điều này là vì các hệ thống này có thể phân tích một lượng lớn dữ liệu y tế và phát hiện các dấu hiệu mà ngay cả bác sĩ giàu kinh nghiệm cũng có thể bỏ sót. Chẳng hạn, nhiều bệnh viện hiện sử dụng phần mềm quét ảnh X-quang và cảnh báo các vấn đề tiềm ẩn chỉ trong vài giây. Hơn nữa, công nghệ cũng đã cải thiện khả năng tiếp cận dịch vụ y tế thông qua các dịch vụ như khám chữa bệnh từ xa, cho phép bệnh nhân ở vùng sâu vùng xa tham vấn bác sĩ chuyên khoa qua mạng thay vì phải di chuyển xa. Một điểm khác đáng nhắc đến là các thiết bị đeo thông minh có thể theo dõi liên tục các chỉ số sinh tồn, cảnh báo ngay cho người dùng và bác sĩ nếu có điều gì bất thường. Tuy nhiên, sự tiến bộ nhanh chóng này cũng gây ra lo ngại, đặc biệt là về quyền riêng tư dữ liệu, vì hồ sơ bệnh án điện tử lưu trữ những thông tin cá nhân vô cùng nhạy cảm có thể bị lạm dụng nếu không được bảo vệ đúng cách. Tóm lại, công nghệ đóng vai trò rất lớn trong việc giúp chẩn đoán nhanh hơn, chăm sóc dễ tiếp cận hơn và điều trị hiệu quả hơn, nhưng các bệnh viện và chính phủ vẫn cần giải quyết các vấn đề về quyền riêng tư và chi phí để đảm bảo mọi người thực sự được hưởng lợi.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to diagnose a disease</span></td><td><span class="say">(tu đai-ợt-nâu-x ơ đi-di-x)</span><br><span class="ipa">/tə ˈdaɪəɡnəʊz ə dɪˈziːz/</span></td><td class="pos">v phr.</td><td class="vi">chẩn đoán bệnh</td></tr>
+            <tr><td><span class="en">telemedicine</span></td><td><span class="say">(te-li-me-đi-xin)</span><br><span class="ipa">/ˌteliˈmedɪsɪn/</span></td><td class="pos">n</td><td class="vi">khám chữa bệnh từ xa</td></tr>
+            <tr><td><span class="en">to monitor vital signs</span></td><td><span class="say">(tu mo-ni-tờ vai-tồ xai-n-x)</span><br><span class="ipa">/tə ˈmɒnɪtə ˈvaɪtl saɪnz/</span></td><td class="pos">v phr.</td><td class="vi">theo dõi chỉ số sinh tồn</td></tr>
+            <tr><td><span class="en">data privacy</span></td><td><span class="say">(đây-tơ prai-vơ-xi)</span><br><span class="ipa">/ˈdeɪtə ˈprɪvəsi/</span></td><td class="pos">n phr.</td><td class="vi">quyền riêng tư dữ liệu</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (chẩn đoán nhanh &amp; chính xác hơn), câu 5-6 = Point 2 (tiếp cận y tế qua telemedicine &amp; thiết bị đeo), câu 7 = Point 3 (thách thức về quyền riêng tư), câu 8 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do you think technology will ever replace doctors completely?<i>Bạn có nghĩ công nghệ sẽ hoàn toàn thay thế bác sĩ không?</i></p>
+        <p class="ans">I don't think so, at least not completely. While AI can support <span class="hl">diagnosis</span> and handle repetitive tasks very efficiently, patients still need human doctors for empathy, complex decision-making, and situations that require a personal touch that machines simply can't replicate.</p>
+        <p class="trans"><b>Dịch:</b> Tôi không nghĩ vậy, ít nhất là không hoàn toàn. Dù AI có thể hỗ trợ chẩn đoán và xử lý các công việc lặp lại rất hiệu quả, bệnh nhân vẫn cần bác sĩ con người vì sự đồng cảm, khả năng ra quyết định phức tạp, và những tình huống đòi hỏi sự quan tâm cá nhân mà máy móc đơn giản là không thể thay thế được.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to diagnose a disease</span></td><td><span class="say">(tu đai-ợt-nâu-x ơ đi-di-x)</span><br><span class="ipa">/tə ˈdaɪəɡnəʊz ə dɪˈziːz/</span></td><td class="pos">v phr.</td><td class="vi">chẩn đoán bệnh</td></tr>
+            <tr><td><span class="en">a breakthrough</span></td><td><span class="say">(ơ brếch-thru)</span><br><span class="ipa">/ə ˈbreɪkθruː/</span></td><td class="pos">n</td><td class="vi">bước đột phá</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: How can technology help make healthcare more affordable?<i>Công nghệ có thể giúp y tế trở nên dễ tiếp cận về chi phí hơn như thế nào?</i></p>
+        <p class="ans">Technology can lower costs by reducing the need for hospital visits — <span class="hl">telemedicine</span>, for example, saves both time and travel expenses. Automating routine tasks like record-keeping also frees up staff, which can eventually lead to more <span class="hl">affordable treatment</span> for patients.</p>
+        <p class="trans"><b>Dịch:</b> Công nghệ có thể giảm chi phí bằng cách giảm nhu cầu đến bệnh viện — ví dụ như khám chữa bệnh từ xa giúp tiết kiệm cả thời gian lẫn chi phí đi lại. Việc tự động hóa các công việc thường ngày như lưu hồ sơ cũng giải phóng nhân viên, từ đó có thể dẫn đến chi phí điều trị hợp lý hơn cho bệnh nhân.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">telemedicine</span></td><td><span class="say">(te-li-me-đi-xin)</span><br><span class="ipa">/ˌteliˈmedɪsɪn/</span></td><td class="pos">n</td><td class="vi">khám chữa bệnh từ xa</td></tr>
+            <tr><td><span class="en">affordable treatment</span></td><td><span class="say">(ợ-pho-đơ-bồ trit-mừn-t)</span><br><span class="ipa">/əˈfɔːdəbl ˈtriːtmənt/</span></td><td class="pos">n phr.</td><td class="vi">điều trị chi phí hợp lý</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "How…?" (ví dụ: "How has technology changed hospitals in your country?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, However…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 126 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Chủ đề tiếp theo: The Impact of Consumerism on Society. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

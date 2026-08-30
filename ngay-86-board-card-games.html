@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 86 — Board Games and Card Games</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#7c5a1055,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 86 · PART 1</span>
+  <h1>🎲 Board Games and Card Games — Cờ bàn và bài</h1>
+  <p>Tuần 13 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về cờ bàn &amp; trò chơi bài</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 14 mục)</h2>
+    <div class="body">
+      <button id="loopAllVocab1" class="replabel" type="button" style="background:#22c55e">🔁 Lặp toàn bộ 14 từ vựng (Anh + nghĩa)</button>
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">board game</span></td><td><span class="say">(bo-đ ghêm)</span><br><span class="ipa">/bɔːd ɡeɪm/</span></td><td class="pos">n phr.</td><td class="vi">trò chơi cờ bàn</td><td>Monopoly is a classic board game.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">card game</span></td><td><span class="say">(ca-đ ghêm)</span><br><span class="ipa">/kɑːd ɡeɪm/</span></td><td class="pos">n phr.</td><td class="vi">trò chơi bài</td><td>We played a simple card game after dinner.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to roll the dice</span></td><td><span class="say">(râu-l đơ đai-s)</span><br><span class="ipa">/rəʊl ðə daɪs/</span></td><td class="pos">v phr.</td><td class="vi">đổ xúc xắc</td><td>You roll the dice to see how many spaces you move.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">strategy</span></td><td><span class="say">(strá-tơ-ji)</span><br><span class="ipa">/ˈstrætədʒi/</span></td><td class="pos">n</td><td class="vi">chiến thuật</td><td>Winning this game requires careful strategy.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">opponent</span></td><td><span class="say">(ơ-pâu-nần-t)</span><br><span class="ipa">/əˈpəʊnənt/</span></td><td class="pos">n</td><td class="vi">đối thủ</td><td>My opponent made a clever move.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to shuffle</span></td><td><span class="say">(shắ-phồ)</span><br><span class="ipa">/ˈʃʌfl/</span></td><td class="pos">v</td><td class="vi">xáo (bài)</td><td>Let me shuffle the cards before we start.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to bluff</span></td><td><span class="say">(bláp)</span><br><span class="ipa">/blʌf/</span></td><td class="pos">v</td><td class="vi">lừa, giả vờ</td><td>He tried to bluff, but I didn't believe him.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">rules</span></td><td><span class="say">(ru-l-z)</span><br><span class="ipa">/ruːlz/</span></td><td class="pos">n</td><td class="vi">luật chơi</td><td>We had to read the rules carefully first.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to take turns</span></td><td><span class="say">(têch tơ-n-z)</span><br><span class="ipa">/teɪk tɜːnz/</span></td><td class="pos">v phr.</td><td class="vi">lần lượt, thay phiên</td><td>We take turns rolling the dice.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">addictive</span></td><td><span class="say">(ơ-đíc-tiv)</span><br><span class="ipa">/əˈdɪktɪv/</span></td><td class="pos">adj</td><td class="vi">gây nghiện, cuốn hút</td><td>This card game is surprisingly addictive.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">family gathering</span></td><td><span class="say">(phe-mơ-li ghe-thơ-ring)</span><br><span class="ipa">/ˈfæməli ˈɡæðərɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">buổi tụ họp gia đình</td><td>We play cards at every family gathering.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">to win/lose gracefully</span></td><td><span class="say">(guyn/lu-z grês-phồ-li)</span><br><span class="ipa">/wɪn/luːz ˈɡreɪsfəli/</span></td><td class="pos">v phr.</td><td class="vi">thắng/thua một cách lịch sự</td><td>It's important to win or lose gracefully.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">tabletop game</span></td><td><span class="say">(tê-bồ-top ghêm)</span><br><span class="ipa">/ˈteɪbltɒp ɡeɪm/</span></td><td class="pos">n phr.</td><td class="vi">trò chơi trên bàn</td><td>Tabletop games bring the whole family together.</td></tr>
+        <tr><td class="num">14</td><td><span class="en">luck</span></td><td><span class="say">(lấc)</span><br><span class="ipa">/lʌk/</span></td><td class="pos">n</td><td class="vi">may mắn</td><td>Some games depend more on luck than skill.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Right,…<i>Được rồi,…</i></span>
+        <span>Let me put it this way…<i>Để tôi nói thế này…</i></span>
+        <span>As I see it,…<i>Theo tôi thấy,…</i></span>
+        <span>Truth be told,…<i>Nói thật thì,…</i></span>
+        <span>Well, actually,…<i>À, thực ra thì,…</i></span>
+        <span>…, don't you think?<i>…, bạn không nghĩ vậy sao?</i></span>
+        <span>For one thing,…<i>Một điều là,…</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+      <button id="loopAllQA" class="replabel" type="button" style="background:#22c55e">🔁 Lặp toàn bộ 6 câu hỏi + trả lời mẫu</button>
+
+      <div class="q">
+        <p class="ques">Q1. Do you enjoy playing board games or card games?<i>Bạn có thích chơi cờ bàn hay bài không?</i></p>
+        <p class="ans">Right, I really enjoy both, actually. There's something satisfying about sitting around a table with friends instead of staring at a screen. <span class="hl">Card games are great for a quick match</span>, while board games are better for a longer, more relaxed evening.</p>
+        <p class="trans"><b>Dịch:</b> Được rồi, thực ra tôi thích cả hai. Có điều gì đó thỏa mãn khi ngồi quanh bàn cùng bạn bè thay vì nhìn chằm chằm vào màn hình. Trò chơi bài rất hợp cho một ván nhanh, trong khi cờ bàn phù hợp hơn cho một buổi tối dài, thư thái hơn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">card game</span></td><td><span class="say">(ca-đ ghêm)</span><br><span class="ipa">/kɑːd ɡeɪm/</span></td><td class="pos">n phr.</td><td class="vi">trò chơi bài</td></tr>
+            <tr><td><span class="en">board game</span></td><td><span class="say">(bo-đ ghêm)</span><br><span class="ipa">/bɔːd ɡeɪm/</span></td><td class="pos">n phr.</td><td class="vi">trò chơi cờ bàn</td></tr>
+            <tr><td><span class="en">satisfying</span></td><td><span class="say">(sé-tít-phai-ing)</span><br><span class="ipa">/ˈsætɪsfaɪɪŋ/</span></td><td class="pos">adj</td><td class="vi">thỏa mãn, hài lòng</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: so sánh 2 loại trò chơi (bài vs cờ bàn) giúp câu trả lời có chiều sâu hơn.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. What's your favourite board game or card game?<i>Trò chơi cờ bàn hoặc bài yêu thích của bạn là gì?</i></p>
+        <p class="ans">Let me put it this way — my favourite is probably a <span class="hl">strategy-based board game</span> where you have to plan several moves ahead. I love games that reward strategy rather than pure luck.</p>
+        <p class="trans"><b>Dịch:</b> Để tôi nói thế này — trò chơi yêu thích của tôi có lẽ là một trò cờ bàn thiên về chiến thuật, nơi bạn phải tính toán trước nhiều nước đi. Tôi thích những trò chơi coi trọng chiến thuật hơn là chỉ dựa vào may mắn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">strategy</span></td><td><span class="say">(strá-tơ-ji)</span><br><span class="ipa">/ˈstrætədʒi/</span></td><td class="pos">n</td><td class="vi">chiến thuật</td></tr>
+            <tr><td><span class="en">plan ahead</span></td><td><span class="say">(plen ơ-hét)</span><br><span class="ipa">/plæn əˈhed/</span></td><td class="pos">v phr.</td><td class="vi">tính toán trước</td></tr>
+            <tr><td><span class="en">luck</span></td><td><span class="say">(lấc)</span><br><span class="ipa">/lʌk/</span></td><td class="pos">n</td><td class="vi">may mắn</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. Who do you usually play these games with?<i>Bạn thường chơi những trò này cùng ai?</i></p>
+        <p class="ans">As I see it, I usually play with my family, especially during <span class="hl">family gatherings</span> like Tet. We take turns choosing which game to play, and it's become a nice little tradition.</p>
+        <p class="trans"><b>Dịch:</b> Theo tôi thấy, tôi thường chơi cùng gia đình, đặc biệt là trong các buổi tụ họp gia đình như dịp Tết. Chúng tôi thay phiên nhau chọn trò chơi, và điều đó đã trở thành một truyền thống nhỏ đáng yêu.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">family gathering</span></td><td><span class="say">(phe-mơ-li ghe-thơ-ring)</span><br><span class="ipa">/ˈfæməli ˈɡæðərɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">buổi tụ họp gia đình</td></tr>
+            <tr><td><span class="en">take turns</span></td><td><span class="say">(têch tơ-n-z)</span><br><span class="ipa">/teɪk tɜːnz/</span></td><td class="pos">v phr.</td><td class="vi">thay phiên nhau</td></tr>
+            <tr><td><span class="en">tradition</span></td><td><span class="say">(trơ-đi-shừn)</span><br><span class="ipa">/trəˈdɪʃn/</span></td><td class="pos">n</td><td class="vi">truyền thống</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. Do you think board games are still popular in the age of video games?<i>Bạn có nghĩ cờ bàn vẫn phổ biến trong thời đại trò chơi điện tử không?</i></p>
+        <p class="ans">Truth be told, I think board games have actually made a comeback recently. Even though video games are everywhere, a lot of people find <span class="hl">tabletop games</span> more social because you can talk and laugh with your opponent face to face.</p>
+        <p class="trans"><b>Dịch:</b> Nói thật thì, tôi nghĩ cờ bàn thực ra đang trở lại gần đây. Mặc dù trò chơi điện tử có ở khắp nơi, nhiều người thấy trò chơi trên bàn mang tính giao lưu hơn vì bạn có thể trò chuyện và cười đùa trực tiếp với đối thủ.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">comeback</span></td><td><span class="say">(câm-béc)</span><br><span class="ipa">/ˈkʌmbæk/</span></td><td class="pos">n</td><td class="vi">sự trở lại</td></tr>
+            <tr><td><span class="en">tabletop game</span></td><td><span class="say">(tê-bồ-top ghêm)</span><br><span class="ipa">/ˈteɪbltɒp ɡeɪm/</span></td><td class="pos">n phr.</td><td class="vi">trò chơi trên bàn</td></tr>
+            <tr><td><span class="en">opponent</span></td><td><span class="say">(ơ-pâu-nần-t)</span><br><span class="ipa">/əˈpəʊnənt/</span></td><td class="pos">n</td><td class="vi">đối thủ</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. Do you prefer games based on luck or games based on strategy?<i>Bạn thích trò chơi dựa vào may mắn hay chiến thuật hơn?</i></p>
+        <p class="ans">Well, actually, I lean towards games that require strategy rather than pure luck. I find it more rewarding to win because of a clever plan rather than a lucky <span class="hl">roll of the dice</span>, although a bit of luck does make things exciting.</p>
+        <p class="trans"><b>Dịch:</b> À, thực ra thì, tôi nghiêng về những trò chơi cần chiến thuật hơn là chỉ dựa vào may mắn. Tôi thấy thắng nhờ một kế hoạch khôn ngoan sẽ đáng giá hơn là nhờ một lần đổ xúc xắc may mắn, dù rằng một chút may mắn cũng khiến mọi thứ thú vị hơn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">roll of the dice</span></td><td><span class="say">(râu-l ơv đơ đai-s)</span><br><span class="ipa">/rəʊl əv ðə daɪs/</span></td><td class="pos">n phr.</td><td class="vi">lần đổ xúc xắc</td></tr>
+            <tr><td><span class="en">clever</span></td><td><span class="say">(clé-vơ)</span><br><span class="ipa">/ˈklevə/</span></td><td class="pos">adj</td><td class="vi">khôn ngoan, thông minh</td></tr>
+            <tr><td><span class="en">exciting</span></td><td><span class="say">(ích-sai-ting)</span><br><span class="ipa">/ɪkˈsaɪtɪŋ/</span></td><td class="pos">adj</td><td class="vi">thú vị, hồi hộp</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: nêu rõ bạn nghiêng về bên nào trước, tránh trả lời "cả hai đều được" chung chung.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. Have you ever had an argument during a game?<i>Bạn đã bao giờ tranh cãi khi đang chơi một trò chơi chưa?</i></p>
+        <p class="ans">For one thing, yes, definitely! Once my brother and I argued for ages because we disagreed about the <span class="hl">rules</span> of a card game. In the end, we just agreed to look them up online to settle it, and we try to win or lose gracefully now.</p>
+        <p class="trans"><b>Dịch:</b> Một điều là, có chứ, chắc chắn rồi! Có lần anh trai tôi và tôi tranh cãi rất lâu vì không đồng ý về luật chơi của một trò chơi bài. Cuối cùng, chúng tôi đồng ý tra cứu trên mạng để giải quyết, và giờ chúng tôi cố gắng thắng hoặc thua một cách lịch sự.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">rules</span></td><td><span class="say">(ru-l-z)</span><br><span class="ipa">/ruːlz/</span></td><td class="pos">n</td><td class="vi">luật chơi</td></tr>
+            <tr><td><span class="en">settle</span></td><td><span class="say">(sé-tồ)</span><br><span class="ipa">/ˈsetl/</span></td><td class="pos">v</td><td class="vi">giải quyết (tranh chấp)</td></tr>
+            <tr><td><span class="en">win or lose gracefully</span></td><td><span class="say">(guyn o lu-z grês-phồ-li)</span><br><span class="ipa">/wɪn ɔː luːz ˈɡreɪsfəli/</span></td><td class="pos">v phr.</td><td class="vi">thắng/thua lịch sự</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe a board game or card game you would teach a child."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm đúng từ <b>opponent</b> /əˈpəʊnənt/ và <b>strategy</b> /ˈstrætədʒi/ chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 86 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 87 — Choosing a Gift for a Teacher. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Nút lặp TOÀN BỘ mục 3 (6 câu hỏi + trả lời mẫu), đọc nối tiếp: Q1,A1,Q2,A2,... */
+(function(){
+  const btn = document.getElementById('loopAllQA');
+  if(!btn) return;
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const texts = [];
+    document.querySelectorAll('.card .q').forEach(q=>{
+      const ques = q.querySelector('.ques');
+      const ans = q.querySelector('.ans');
+      if(ques){
+        const raw = (ques.firstChild && ques.firstChild.nodeType===3) ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+        texts.push(raw.replace(/^Q\d+\.\s*/,'').trim());
+      }
+      if(ans) texts.push(ans.textContent.trim());
+    });
+    loopEnglishSeq(texts, btn);
+  });
+})();
+
+/* Nút lặp TOÀN BỘ mục 1 (14 từ vựng), đọc từ tiếng Anh rồi nghĩa tiếng Việt */
+(function(){
+  const btn = document.getElementById('loopAllVocab1');
+  if(!btn) return;
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const pairs = [];
+    document.querySelectorAll('table.main tr').forEach(tr=>{
+      if(tr.querySelector('th')) return;
+      const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+      if(en && vi) pairs.push({en: en.textContent.trim(), vi: vi.textContent.trim()});
+    });
+    loopPairs(pairs, btn);
+  });
+})();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

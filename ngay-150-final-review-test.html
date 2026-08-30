@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 150 — Ôn tập tổng kết Giai đoạn 7 &amp; Thi thử tổng hợp 150 ngày</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#7c5a1055,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 150 · ÔN TẬP</span>
+  <h1>🎓 Ôn tập tổng kết Giai đoạn 7 — Thi thử tổng hợp 150 ngày — Ôn tập cuối giai đoạn</h1>
+  <p>Tuần 25 · Ôn tập cuối giai đoạn · Tổng ôn Ngày 128–149: Technology in Healthcare, Mental Health Awareness, Renewable Energy, Work-Life Balance, Social Media Influence, các đề "Choosing…", Remote Learning, Ageing Population, Consumerism, Ethical Consumption + 1 đề thi thử tổng hợp cả 150 ngày</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Ôn từ vựng trọng tâm (mục 1) — đọc lại bảng &amp; nghe phát âm</div>
+        <div><b>20'</b><br>Bốc ngẫu nhiên 3 nhóm chủ đề: luyện nhanh 1 câu hỏi Part 1 + 1 đề Part 2 + 1 đề Part 3 (mục 2)</div>
+        <div><b>15'</b><br>Tự ghi âm phần trả lời rồi nghe lại, gạch chân lỗi</div>
+        <div><b>10'</b><br>Tự chấm theo 4 tiêu chí VSTEP (mục 3)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG TRỌNG TÂM -->
+  <div class="card">
+    <h2>1. Từ vựng trọng tâm — tổng hợp Giai đoạn 7 (Ngày 128–149)</h2>
+    <div class="body">
+      <p class="vi">Từ Ngày 128 đến Ngày 149, bạn đã học nhiều chủ đề nâng cao: <b>Technology in Healthcare, Mental Health Awareness, Renewable Energy, Work-Life Balance, Social Media Influence</b>, các đề Part 2 <b>Choosing a Health App / a Way to Reduce Stress / a Green Habit / a Course to Upskill / a Volunteer Cause</b>, và các đề Part 3 <b>Remote Learning, The Ageing Population, Consumerism, Ethical Consumption, The Future of Work</b>. Bảng dưới đây chọn lọc ~15 cụm từ hữu ích nhất, đại diện cho phần lớn các nhóm chủ đề trên, cộng thêm vài cụm tổng kết cả hành trình 150 ngày.</p>
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Chủ đề</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">medical technology</span></td><td><span class="say">(me-đi-cồ tec-no-lơ-ji)</span><br><span class="ipa">/ˈmedɪkl tekˈnɒlədʒi/</span></td><td class="pos">Healthcare</td><td class="vi">công nghệ y tế</td><td>Modern medical technology allows doctors to diagnose diseases much earlier.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to raise awareness</span></td><td><span class="say">(tu rêi-z ơ-que-nợ-x)</span><br><span class="ipa">/tə reɪz əˈweənəs/</span></td><td class="pos">Mental Health</td><td class="vi">nâng cao nhận thức</td><td>Schools should do more to raise awareness of mental health among students.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">renewable energy</span></td><td><span class="say">(ri-niu-ơ-bồ e-nơ-ji)</span><br><span class="ipa">/rɪˈnjuːəbl ˈenədʒi/</span></td><td class="pos">Renewable Energy</td><td class="vi">năng lượng tái tạo</td><td>Many countries are investing heavily in renewable energy sources like solar and wind.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to strike a balance</span></td><td><span class="say">(tu x-trai-c ơ ba-lần-x)</span><br><span class="ipa">/tə straɪk ə ˈbæləns/</span></td><td class="pos">Work-Life Balance</td><td class="vi">tạo sự cân bằng</td><td>It can be hard to strike a balance between a demanding job and family life.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">social media influence</span></td><td><span class="say">(xâu-sồ mi-đi-ơ in-phlu-ần-x)</span><br><span class="ipa">/ˈsəʊʃl ˈmiːdiə ˈɪnfluəns/</span></td><td class="pos">Social Media</td><td class="vi">ảnh hưởng của mạng xã hội</td><td>Social media influence can shape how young people see themselves.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">a health app</span></td><td><span class="say">(ơ hen-th áp)</span><br><span class="ipa">/ə helθ æp/</span></td><td class="pos">Choosing Health App</td><td class="vi">ứng dụng sức khỏe</td><td>I use a health app to track my daily steps and sleep quality.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to reduce stress</span></td><td><span class="say">(tu ri-điu-x x-trét)</span><br><span class="ipa">/tə rɪˈdjuːs stres/</span></td><td class="pos">Reduce Stress</td><td class="vi">giảm căng thẳng</td><td>Regular exercise is one of the best ways to reduce stress.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">an eco-friendly habit</span></td><td><span class="say">(ần i-câu phren-đli ha-bịt)</span><br><span class="ipa">/ən ˈiːkəʊ ˈfrendli ˈhæbɪt/</span></td><td class="pos">Green Habit</td><td class="vi">thói quen thân thiện môi trường</td><td>Bringing your own shopping bag is a simple eco-friendly habit.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to upskill</span></td><td><span class="say">(tu ấp-x-kin)</span><br><span class="ipa">/tə ˈʌpskɪl/</span></td><td class="pos">Course to Upskill</td><td class="vi">nâng cao kỹ năng</td><td>Many workers take online courses to upskill and stay competitive.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">a worthy cause</span></td><td><span class="say">(ơ quơ-thi co-z)</span><br><span class="ipa">/ə ˈwɜːði kɔːz/</span></td><td class="pos">Volunteer Cause</td><td class="vi">một mục đích đáng giá</td><td>Planting trees is a worthy cause that benefits future generations.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">remote learning</span></td><td><span class="say">(ri-mâu-t lơ-ning)</span><br><span class="ipa">/rɪˈməʊt ˈlɜːnɪŋ/</span></td><td class="pos">Remote Learning</td><td class="vi">học từ xa</td><td>Remote learning became common during the pandemic.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">an ageing population</span></td><td><span class="say">(ần ê-jing pop-piu-lê-sờn)</span><br><span class="ipa">/ən ˈeɪdʒɪŋ ˌpɒpjuˈleɪʃn/</span></td><td class="pos">Ageing Population</td><td class="vi">dân số già hóa</td><td>An ageing population puts pressure on the healthcare system.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">consumerism</span></td><td><span class="say">(cần-xiu-mơ-ri-zầm)</span><br><span class="ipa">/kənˈsjuːmərɪzəm/</span></td><td class="pos">Consumerism</td><td class="vi">chủ nghĩa tiêu dùng</td><td>Excessive consumerism can lead to a lot of unnecessary waste.</td></tr>
+        <tr><td class="num">14</td><td><span class="en">ethical consumption</span></td><td><span class="say">(e-thi-cồ cần-xâm-sờn)</span><br><span class="ipa">/ˈeθɪkl kənˈsʌmpʃn/</span></td><td class="pos">Ethical Consumption</td><td class="vi">tiêu dùng có đạo đức</td><td>Ethical consumption means choosing products that do not harm people or the planet.</td></tr>
+        <tr><td class="num">15</td><td><span class="en">the future of work</span></td><td><span class="say">(thơ phiu-chơ ov quơ-c)</span><br><span class="ipa">/ðə ˈfjuːtʃə əv wɜːk/</span></td><td class="pos">Future of Work</td><td class="vi">tương lai của công việc</td><td>Automation is expected to reshape the future of work in many industries.</td></tr>
+      </table>
+      <p class="vi">👉 Ngoài ra, đừng quên các cụm liên quan đến <b>Mental Health</b> (to seek support, to cope with pressure), <b>Renewable Energy</b> (to cut carbon emissions, a sustainable future) và <b>Future of Work</b> (to embrace automation, transferable skills) — đã học chi tiết ở Ngày 147–149.</p>
+    </div>
+  </div>
+
+  <!-- 2. MINI TEST -->
+  <div class="card">
+    <h2>2. Mini Test — bốc ngẫu nhiên Part 1 / Part 2 / Part 3</h2>
+    <div class="body">
+      <p class="vi"><b>📌 Cách làm:</b> Chuẩn bị nhẩm ý trong 1 phút cho mỗi câu, sau đó nói to và ghi âm. Chỉ xem đáp án mẫu <i>sau khi</i> đã tự trả lời.</p>
+
+      <div class="q">
+        <p class="ques">Part 1: Do you think mobile apps are helpful for taking care of your health?<i>Bạn có nghĩ rằng các ứng dụng di động hữu ích cho việc chăm sóc sức khỏe không?</i></p>
+        <p class="ans">Yes, <span class="hl">I definitely think</span> health apps are helpful for staying on top of my wellbeing. I personally use <span class="hl">a health app</span> to track my daily steps, monitor my sleep, and remind me to drink enough water. What I like most is that it turns healthy living into small, manageable goals, so I feel motivated rather than overwhelmed. Of course, an app can't replace a real doctor, but as a simple daily tool it genuinely helps me build better habits.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, tôi chắc chắn nghĩ rằng các ứng dụng sức khỏe rất hữu ích để theo sát tình trạng sức khỏe của mình. Cá nhân tôi dùng một ứng dụng sức khỏe để đếm số bước đi hằng ngày, theo dõi giấc ngủ và nhắc tôi uống đủ nước. Điều tôi thích nhất là nó biến việc sống lành mạnh thành những mục tiêu nhỏ, dễ quản lý, nên tôi thấy có động lực thay vì quá tải. Tất nhiên, một ứng dụng không thể thay thế bác sĩ thật, nhưng như một công cụ đơn giản hằng ngày, nó thực sự giúp tôi xây dựng thói quen tốt hơn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">a health app</span></td><td><span class="say">(ơ hen-th áp)</span><br><span class="ipa">/ə helθ æp/</span></td><td class="pos">n phr.</td><td class="vi">ứng dụng sức khỏe</td></tr>
+            <tr><td><span class="en">overwhelmed</span></td><td><span class="say">(âu-vơ-quem-đ)</span><br><span class="ipa">/ˌəʊvəˈwelmd/</span></td><td class="pos">adj</td><td class="vi">bị quá tải, choáng ngợp</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Part 2: There are three ways you could reduce stress in your daily life: exercising regularly, practising meditation, or spending time in nature. Which one would you choose? Give reasons.<i>Có ba cách bạn có thể giảm căng thẳng trong cuộc sống hằng ngày: tập thể dục đều đặn, thực hành thiền, hoặc dành thời gian với thiên nhiên. Bạn sẽ chọn cách nào? Hãy đưa ra lý do.</i></p>
+        <p class="ans"><span class="hl">If I had to pick one</span>, I would choose to exercise regularly as my main way to <span class="hl">reduce stress</span>. <span class="hl">The main reason</span> I'd go for this option is that physical activity releases tension almost immediately; after a good run or a gym session, my mind feels clearer and my mood noticeably improves. <span class="hl">What's more,</span> exercise brings long-term benefits beyond stress relief, such as better sleep, more energy, and improved physical health, so I get several rewards from a single habit. <span class="hl">Compared to</span> meditation, which I find valuable but quite difficult to stick with because it requires patience and a quiet space, exercise feels more natural and easier to fit into my routine. As for spending time in nature, while it's genuinely refreshing, it depends a lot on the weather and on living near green spaces, which isn't always convenient in a busy city. <span class="hl">That's why I'd choose</span> regular exercise over the other two — it's reliable, flexible, and gives me both mental and physical benefits at once.</p>
+        <p class="trans"><b>Dịch:</b> Nếu phải chọn một, tôi sẽ chọn tập thể dục đều đặn làm cách chính để giảm căng thẳng. Lý do chính tôi chọn phương án này là vì hoạt động thể chất giải tỏa căng thẳng gần như ngay lập tức; sau một buổi chạy bộ hay tập gym, đầu óc tôi thấy sáng suốt hơn và tâm trạng cải thiện rõ rệt. Hơn nữa, tập thể dục mang lại lợi ích lâu dài ngoài việc giảm stress, như ngủ ngon hơn, nhiều năng lượng hơn và sức khỏe thể chất tốt hơn, nên tôi nhận được nhiều phần thưởng từ một thói quen duy nhất. So với thiền, điều mà tôi thấy giá trị nhưng khá khó duy trì vì cần sự kiên nhẫn và một không gian yên tĩnh, tập thể dục cảm thấy tự nhiên hơn và dễ đưa vào lịch sinh hoạt hơn. Còn về việc dành thời gian với thiên nhiên, mặc dù nó thực sự sảng khoái, nó phụ thuộc nhiều vào thời tiết và việc sống gần các không gian xanh, điều không phải lúc nào cũng thuận tiện ở một thành phố bận rộn. Đó là lý do tôi chọn tập thể dục đều đặn thay vì hai cách kia — nó đáng tin cậy, linh hoạt và mang lại cho tôi cả lợi ích tinh thần lẫn thể chất cùng lúc.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to release tension</span></td><td><span class="say">(tu ri-li-x ten-sờn)</span><br><span class="ipa">/tə rɪˈliːs ˈtenʃn/</span></td><td class="pos">v phr.</td><td class="vi">giải tỏa căng thẳng</td></tr>
+            <tr><td><span class="en">to stick with</span></td><td><span class="say">(tu x-tíc quíth)</span><br><span class="ipa">/tə stɪk wɪð/</span></td><td class="pos">phr.v</td><td class="vi">kiên trì duy trì</td></tr>
+            <tr><td><span class="en">refreshing</span></td><td><span class="say">(ri-phré-sing)</span><br><span class="ipa">/rɪˈfreʃɪŋ/</span></td><td class="pos">adj</td><td class="vi">sảng khoái, tươi mới</td></tr>
+            <tr><td><span class="en">green spaces</span></td><td><span class="say">(grin x-pê-xịt)</span><br><span class="ipa">/ɡriːn ˈspeɪsɪz/</span></td><td class="pos">n phr.</td><td class="vi">không gian xanh</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Part 3: What can societies do to prepare for an ageing population?<i>Xã hội có thể làm gì để chuẩn bị cho tình trạng dân số già hóa?</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> an ageing population, I believe societies need to plan ahead carefully, because the number of older people is rising quickly in many countries while the working-age population is shrinking. <span class="hl">One of the main reasons</span> preparation matters is that a larger elderly population places heavy pressure on healthcare and pension systems. <span class="hl">This is because</span> older citizens generally need more medical care and financial support, so governments must strengthen hospitals, train more healthcare workers, and make pension funds sustainable well in advance. <span class="hl">For instance,</span> countries like Japan have already invested in elderly care facilities and home-care services to cope with rising demand. <span class="hl">Moreover,</span> societies should encourage healthy and active ageing by promoting lifelong exercise, regular check-ups, and social activities, since keeping older people healthy reduces long-term costs and improves their quality of life. <span class="hl">Another point worth mentioning is</span> that workplaces can adapt by offering flexible roles and part-time positions, allowing experienced older workers to keep contributing instead of retiring completely. <span class="hl">This can be explained by the fact that</span> retaining skilled seniors helps offset the shrinking workforce and passes valuable experience on to younger colleagues. <span class="hl">To sum up,</span> while an ageing population is a serious challenge, thoughtful investment in healthcare, pensions, and flexible employment can help societies turn it into a manageable transition rather than a crisis.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến dân số già hóa, tôi tin rằng các xã hội cần lên kế hoạch trước một cách cẩn thận, vì số lượng người cao tuổi đang tăng nhanh ở nhiều quốc gia trong khi dân số trong độ tuổi lao động lại đang giảm. Một trong những lý do chính khiến việc chuẩn bị quan trọng là dân số cao tuổi lớn hơn tạo áp lực nặng nề lên hệ thống y tế và lương hưu. Điều này là vì người cao tuổi nhìn chung cần nhiều chăm sóc y tế và hỗ trợ tài chính hơn, nên các chính phủ phải củng cố bệnh viện, đào tạo thêm nhân viên y tế và làm cho các quỹ lương hưu bền vững từ sớm. Chẳng hạn, những quốc gia như Nhật Bản đã đầu tư vào các cơ sở chăm sóc người già và dịch vụ chăm sóc tại nhà để đáp ứng nhu cầu ngày càng tăng. Hơn nữa, các xã hội nên khuyến khích việc già hóa khỏe mạnh và năng động bằng cách thúc đẩy tập thể dục suốt đời, khám sức khỏe định kỳ và các hoạt động xã hội, vì giữ cho người cao tuổi khỏe mạnh sẽ giảm chi phí lâu dài và cải thiện chất lượng cuộc sống của họ. Một điểm khác đáng nhắc đến là nơi làm việc có thể thích ứng bằng cách cung cấp các vai trò linh hoạt và vị trí bán thời gian, cho phép những người lao động lớn tuổi giàu kinh nghiệm tiếp tục đóng góp thay vì nghỉ hưu hoàn toàn. Điều này có thể giải thích bởi việc giữ lại những người cao tuổi có kỹ năng giúp bù đắp cho lực lượng lao động đang thu hẹp và truyền lại kinh nghiệm quý báu cho các đồng nghiệp trẻ hơn. Tóm lại, mặc dù dân số già hóa là một thách thức nghiêm trọng, việc đầu tư khôn ngoan vào y tế, lương hưu và việc làm linh hoạt có thể giúp các xã hội biến nó thành một quá trình chuyển đổi có thể kiểm soát thay vì một cuộc khủng hoảng.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">pension system</span></td><td><span class="say">(pen-sờn xi-x-tầm)</span><br><span class="ipa">/ˈpenʃn ˈsɪstəm/</span></td><td class="pos">n phr.</td><td class="vi">hệ thống lương hưu</td></tr>
+            <tr><td><span class="en">elderly care</span></td><td><span class="say">(en-đơ-li ke-ơ)</span><br><span class="ipa">/ˈeldəli keə/</span></td><td class="pos">n phr.</td><td class="vi">chăm sóc người cao tuổi</td></tr>
+            <tr><td><span class="en">to offset</span></td><td><span class="say">(tu óp-xét)</span><br><span class="ipa">/tu ˈɒfset/</span></td><td class="pos">v</td><td class="vi">bù đắp, cân bằng lại</td></tr>
+            <tr><td><span class="en">workforce</span></td><td><span class="say">(quơ-c-pho-x)</span><br><span class="ipa">/ˈwɜːkfɔːs/</span></td><td class="pos">n</td><td class="vi">lực lượng lao động</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (áp lực y tế &amp; lương hưu), câu 5 = Point 2 (già hóa khỏe mạnh), câu 6-7 = Point 3 (việc làm linh hoạt), câu 8 = Kết. Bài mẫu ~1.5–2 phút khi đọc với tốc độ vừa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TỰ CHẤM -->
+  <div class="card">
+    <h2>3. Tự chấm theo 4 tiêu chí VSTEP</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>Tiêu chí</th><th>Thang 1–5</th><th>Cách tự đánh giá</th></tr>
+        <tr><td class="en">Grammar</td><td class="num">1–5</td><td class="vi">1–2: nhiều lỗi ngữ pháp cơ bản làm khó hiểu; 3: lỗi nhỏ nhưng không cản trở; 4–5: câu đa dạng (mệnh đề quan hệ, so sánh, câu điều kiện), gần như không lỗi.</td></tr>
+        <tr><td class="en">Vocabulary</td><td class="num">1–5</td><td class="vi">1–2: từ vựng lặp lại, đơn giản; 3: đủ dùng nhưng chưa linh hoạt; 4–5: dùng đúng từ vựng của nhiều chủ đề đã học trong 150 ngày, cụm từ chức năng đa dạng, tự nhiên.</td></tr>
+        <tr><td class="en">Pronunciation</td><td class="num">1–5</td><td class="vi">1–2: khó nghe, sai trọng âm nhiều; 3: hiểu được nhưng còn ngập ngừng, sai âm cuối; 4–5: rõ ràng, đúng trọng âm câu/từ, ngữ điệu tự nhiên.</td></tr>
+        <tr><td class="en">Fluency &amp; Coherence</td><td class="num">1–5</td><td class="vi">1–2: ngắt quãng nhiều, mất mạch ý; 3: nói được liên tục nhưng còn "ừm", lặp ý; 4–5: chuyển ý mượt giữa các phần Part 1/2/3, không cần dừng lâu.</td></tr>
+      </table>
+      <p class="vi">👉 Nghe lại bản ghi âm cả 3 câu vừa làm, tự cho điểm từng tiêu chí, rồi ghi ra <b>3 điểm cụ thể cần cải thiện</b> trước khi bước vào kỳ thi thật.</p>
+    </div>
+  </div>
+
+  <!-- 4. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tổng kết Giai đoạn 7 &amp; toàn bộ hành trình 150 ngày</h3>
+    <ul>
+      <li>Nhìn lại cả Giai đoạn 7 (Ngày 128–149): bạn đã luyện các chủ đề nâng cao về sức khỏe, môi trường, xã hội và tương lai công việc. Bạn có thể <b>nói liền mạch ít nhất 3 câu</b> cho phần lớn các chủ đề đó mà không cần nhìn tài liệu không?</li>
+      <li>Với Part 1, đã nhớ vững công thức <b>Point → Explain → Example</b> (2–4 câu, không trả lời cụt Yes/No) chưa?</li>
+      <li>Với đề Part 2 dạng "Choosing…", có nhớ đúng <b>cấu trúc 4 bước</b> (Choose → Reason 1 → Reason 2 → Reject) không?</li>
+      <li>Với đề Part 3, có triển khai đủ <b>mind map 3 nhánh</b> và Point → Explain → Example cho từng nhánh không?</li>
+      <li>Có canh được thời gian chuẩn: Part 1 ~20–30 giây, Part 2 ~2 phút, Part 3 ~1.5–2 phút không?</li>
+      <li><b>Spaced repetition trọn đời:</b> đừng dừng lại ở Ngày 150 — hãy quay vòng ôn lại các file Ôn tập (Ngày 100, 128, 150) mỗi tuần một lần, và chọn ngẫu nhiên 2-3 file chủ đề khác để ôn nhanh 10 phút mỗi ngày.</li>
+      <li>Ghi ra danh sách <b>5–10 chủ đề bạn thấy yếu nhất</b> trong suốt cả 150 ngày (không chỉ các chủ đề gần nhất của Ngày 128–149) để ưu tiên luyện lại trước kỳ thi thật.</li>
+      <li>Trước ngày thi, hãy luyện tập theo đúng format thi thử: nói liên tục cả 3 phần không dừng giữa chừng, để làm quen với áp lực thời gian thực tế.</li>
+      <li>Hãy tự thưởng cho bản thân vì đã kiên trì đủ <b>150 ngày</b> — bạn đã đi qua trọn vẹn 7 giai đoạn và sẵn sàng tự tin bước vào kỳ thi VSTEP nói thật!</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 150 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    🎉🎓 Chúc mừng bạn đã hoàn thành Ngày 150 và trọn vẹn Giai đoạn 7 — khép lại hành trình 150 ngày luyện nói VSTEP! Hãy tiếp tục ôn tập định kỳ, giữ vững phong độ và tự tin chinh phục kỳ thi thật. Chúc bạn đạt điểm số mơ ước! 💪🚀
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

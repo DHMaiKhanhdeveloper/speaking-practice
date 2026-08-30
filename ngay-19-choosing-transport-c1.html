@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1 — Part 2: Choosing a means of transport</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#22d3ee;
+    --c1:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#4c1d9555,transparent)}
+  header .tag{display:inline-block;background:var(--c1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card.c1card>h2{border-left-color:var(--c1)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .c1hl{color:#c4b5fd;font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .chips.c1chips span{border-color:var(--c1)}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .tip.c1tip{border-color:var(--c1)}
+  .tip.c1tip h3{color:var(--c1)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">PART 2 · NÂNG CAO C1</span>
+  <h1>🚇 Choosing a means of transport — Chọn phương tiện đi lại</h1>
+  <p>Bản C1 · Solution Discussion · Mục tiêu: nói ~2 phút với sắc thái nhượng bộ, hedging &amp; phản biện tinh tế</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHÁC BIỆT C1 -->
+  <div class="tip c1tip">
+    <h3>⭐ File này khác gì bản thường?</h3>
+    <ul>
+      <li>Bài mẫu dùng <b>cụm nhượng bộ tầng cao</b> (Admittedly… does have its merits; Granted…, yet…) thay vì chỉ "X is good, but Y".</li>
+      <li>Có câu <b>"điểm quyết định" (decisive trade-off)</b> ở phần chốt — dấu hiệu C1 giám khảo tìm kiếm.</li>
+      <li>Từ vựng nâng lên tầng C1 (collocation, phrasal verb chính xác), tránh lối nói công thức B2.</li>
+    </ul>
+  </div>
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng C1 (mục 1)</div>
+        <div><b>15'</b><br>Đọc đề + công thức + bài mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự nói 2 phút &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 1 lần</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card c1card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề — tầng C1 (học 17 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">a means of transport</span></td><td><span class="say">(ơ min-z ơv trần-x-pọt)</span><br><span class="ipa">/ə miːnz əv ˈtrænspɔːt/</span></td><td class="pos">n phr.</td><td class="vi">phương tiện đi lại</td><td>Choosing the right means of transport depends on your daily needs.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to opt for</span></td><td><span class="say">(tu óp-t pho)</span><br><span class="ipa">/tu ɒpt fɔː/</span></td><td class="pos">phr.v</td><td class="vi">chọn (lựa chọn có cân nhắc)</td><td>Many city dwellers now opt for public transport over driving.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">cost-effective</span></td><td><span class="say">(cốt i-phéc-tiv)</span><br><span class="ipa">/ˌkɒst ɪˈfektɪv/</span></td><td class="pos">adj</td><td class="vi">hiệu quả về chi phí</td><td>A monthly pass is far more cost-effective than fuelling a car.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">a monthly pass</span></td><td><span class="say">(ơ mân-th-li pát-x)</span><br><span class="ipa">/ə ˈmʌnθli pɑːs/</span></td><td class="pos">n phr.</td><td class="vi">vé tháng</td><td>With a monthly pass, I can ride the metro as often as I like.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to free up (money/time)</span></td><td><span class="say">(tu phri ắp)</span><br><span class="ipa">/tu friː ʌp/</span></td><td class="pos">phr.v</td><td class="vi">giải phóng, dành ra (tiền/thời gian)</td><td>Not owning a car frees up a big chunk of my income.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">rush-hour congestion</span></td><td><span class="say">(rắt-sh ao-ơ cần-jét-chần)</span><br><span class="ipa">/rʌʃ aʊə kənˈdʒestʃən/</span></td><td class="pos">n phr.</td><td class="vi">tắc đường giờ cao điểm</td><td>Rush-hour congestion can double my journey time.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">gridlock</span></td><td><span class="say">(grít-lóc)</span><br><span class="ipa">/ˈɡrɪdlɒk/</span></td><td class="pos">n</td><td class="vi">kẹt xe cứng, tê liệt giao thông</td><td>The whole city centre was in complete gridlock this morning.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">unrivalled</span></td><td><span class="say">(ân-rai-vồ-đ)</span><br><span class="ipa">/ʌnˈraɪvld/</span></td><td class="pos">adj</td><td class="vi">vô song, không đối thủ</td><td>A private car offers unrivalled comfort in bad weather.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">flexibility</span></td><td><span class="say">(phléc-xơ-bi-lơ-ti)</span><br><span class="ipa">/ˌfleksəˈbɪləti/</span></td><td class="pos">n</td><td class="vi">sự linh hoạt</td><td>Driving gives you the flexibility to travel whenever you want.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to justify (an expense)</span></td><td><span class="say">(tu jất-x-ti-phai)</span><br><span class="ipa">/tu ˈdʒʌstɪfaɪ/</span></td><td class="pos">v</td><td class="vi">biện minh, cho là hợp lý</td><td>The high running costs are hard to justify for daily use.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">nimble</span></td><td><span class="say">(nim-bồ)</span><br><span class="ipa">/ˈnɪmbl/</span></td><td class="pos">adj</td><td class="vi">nhanh nhẹn, linh hoạt</td><td>A motorbike is nimble enough to slip through narrow lanes.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">to weave through traffic</span></td><td><span class="say">(tu uýv thru trá-phíc)</span><br><span class="ipa">/tu wiːv θruː ˈtræfɪk/</span></td><td class="pos">v phr.</td><td class="vi">luồn lách qua dòng xe</td><td>Riders often weave through traffic to save time.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">exposed to the elements</span></td><td><span class="say">(íc-x-pâu-zd tu đi el-ơ-mần-ts)</span><br><span class="ipa">/ɪkˈspəʊzd tu ði ˈelɪmənts/</span></td><td class="pos">adj phr.</td><td class="vi">phơi ra trước mưa nắng, thời tiết</td><td>On a motorbike you're completely exposed to the elements.</td></tr>
+        <tr><td class="num">14</td><td><span class="en">peace of mind</span></td><td><span class="say">(pi-x ơv main-đ)</span><br><span class="ipa">/piːs əv maɪnd/</span></td><td class="pos">n phr.</td><td class="vi">sự an tâm, yên tâm</td><td>Taking the bus gives me real peace of mind in the rain.</td></tr>
+        <tr><td class="num">15</td><td><span class="en">to edge out</span></td><td><span class="say">(tu ét-jơ ao-t)</span><br><span class="ipa">/tu edʒ aʊt/</span></td><td class="pos">phr.v</td><td class="vi">nhỉnh hơn, thắng sát nút</td><td>For me, convenience just edges out cost.</td></tr>
+        <tr><td class="num">16</td><td><span class="en">a carbon footprint</span></td><td><span class="say">(ơ ca-bần phút-prin-t)</span><br><span class="ipa">/ə ˈkɑːbən ˈfʊtprɪnt/</span></td><td class="pos">n phr.</td><td class="vi">lượng khí thải carbon</td><td>Public transport significantly reduces your carbon footprint.</td></tr>
+        <tr><td class="num">17</td><td><span class="en">affordability</span></td><td><span class="say">(ơ-pho-đơ-bi-lơ-ti)</span><br><span class="ipa">/əˌfɔːdəˈbɪləti/</span></td><td class="pos">n</td><td class="vi">khả năng chi trả</td><td>Affordability is the deciding factor for most students.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. ĐỀ + CÔNG THỨC -->
+  <div class="card c1card">
+    <h2>2. Đề bài &amp; công thức Part 2 (khung C1)</h2>
+    <div class="body">
+      <p class="vi"><b>📝 Đề mẫu:</b> You need to travel to work or school every day. There are three options. Which would you choose?</p>
+      <div class="chips">
+        <span>a private car<i>ô tô riêng</i></span>
+        <span>public transport (bus / metro)<i>phương tiện công cộng</i></span>
+        <span>a motorbike<i>xe máy</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Choose</b>Nêu lựa chọn ngay (dè dặt tinh tế)</span>
+        <span><b>Reason 1</b>Lý do 1 + ví dụ</span>
+        <span><b>Reason 2</b>Lý do 2 + ví dụ</span>
+        <span><b>Reject</b>Nhượng bộ trước → phản biện 2 lựa chọn kia</span>
+      </div>
+      <p class="vi" style="margin-top:10px"><b>Cụm khung sườn tầng C1 — trộn xen kẽ, đừng dùng hết một lượt:</b></p>
+      <div class="chips c1chips">
+        <span>I'd be inclined to opt for…<i>Tôi có xu hướng chọn…</i></span>
+        <span>What ultimately tips the balance is…<i>Điều quyết định khiến tôi nghiêng về là…</i></span>
+        <span>Admittedly, … does have its merits, but…<i>Phải thừa nhận,… cũng có điểm tốt, nhưng…</i></span>
+        <span>Granted, …, yet…<i>Công nhận là…, nhưng…</i></span>
+        <span>it's hard to justify…<i>khó mà biện minh cho…</i></span>
+        <span>At the end of the day, what matters most is…<i>Suy cho cùng, điều quan trọng nhất là…</i></span>
+        <span>… edges out the other two<i>… nhỉnh hơn hai lựa chọn kia</i></span>
+      </div>
+      <p class="vi">👉 Nói liền mạch ~2 phút. Điểm C1: <b>thừa nhận ưu điểm của phương án bị loại</b> rồi mới phản biện, và chốt bằng <b>điểm đánh đổi quyết định</b>.</p>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card c1card">
+    <h2>3. Bài nói mẫu C1 (~2 phút) + câu hỏi phụ</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Đề: Which means of transport would you choose for your daily commute — a private car, public transport, or a motorbike?<i>Bạn sẽ chọn phương tiện nào để đi lại hằng ngày — ô tô riêng, phương tiện công cộng, hay xe máy?</i></p>
+        <p class="ans">Well, of the three options on the table, <span class="c1hl">I'd be inclined to opt for</span> public transport, though I'll admit the decision isn't entirely clear-cut. <span class="c1hl">What ultimately tips the balance for me is</span> cost-effectiveness — a monthly pass works out far cheaper than fuelling and maintaining a car, which <span class="hl">frees up a substantial chunk of my income</span> for other priorities. On top of that, commuting by bus or metro spares me the daily stress of <span class="hl">rush-hour congestion</span>; I can simply sit back and catch up on reading rather than gripping a steering wheel in <span class="hl">gridlock</span>. <span class="c1hl">Admittedly, a private car does have its merits</span> — it offers <span class="hl">unrivalled</span> comfort and flexibility, especially in bad weather. <span class="c1hl">Yet</span> the sheer expense, coupled with the headache of finding parking downtown, <span class="c1hl">makes it hard to justify</span> for everyday use. As for a motorbike, <span class="c1hl">granted it's nimble and can weave through traffic with ease, yet</span> you're completely <span class="hl">exposed to the elements</span> and, frankly, rather vulnerable given how chaotic the roads can get. <span class="c1hl">At the end of the day, what matters most to me is</span> striking a sensible balance between affordability and <span class="hl">peace of mind</span> — and that's precisely why public transport <span class="c1hl">edges out the other two</span>.</p>
+        <p class="trans"><b>Dịch:</b> À, trong ba lựa chọn, tôi có xu hướng chọn phương tiện công cộng, dù thú thật là quyết định này không hoàn toàn dễ dàng. Điều cuối cùng khiến tôi nghiêng về nó là tính hiệu quả chi phí — một vé tháng rẻ hơn nhiều so với tiền xăng và bảo dưỡng ô tô, giúp tôi dành ra một khoản đáng kể cho những ưu tiên khác. Ngoài ra, đi xe buýt hay tàu điện giúp tôi thoát khỏi căng thẳng tắc đường giờ cao điểm; tôi có thể ngồi thư giãn đọc sách thay vì bám vô-lăng giữa dòng xe kẹt cứng. Phải thừa nhận rằng ô tô riêng cũng có điểm mạnh — nó mang lại sự thoải mái và linh hoạt vô song, nhất là khi thời tiết xấu. Nhưng chi phí quá lớn, cộng thêm nỗi đau đầu tìm chỗ đỗ ở trung tâm, khiến nó khó mà hợp lý cho việc dùng hằng ngày. Còn về xe máy, công nhận là nó nhanh nhẹn và luồn lách dễ dàng, nhưng bạn hoàn toàn phơi mình trước mưa nắng và, thật lòng mà nói, khá nguy hiểm khi đường sá hỗn loạn như vậy. Suy cho cùng, điều quan trọng nhất với tôi là cân bằng hợp lý giữa khả năng chi trả và sự an tâm — và đó chính là lý do phương tiện công cộng nhỉnh hơn hai lựa chọn kia.</p>
+        <div class="vocab"><b>📒 Từ vựng C1 trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">the decision isn't clear-cut</span></td><td><span class="say">(đơ đi-xi-sần iz-nt cli-ơ cắt)</span><br><span class="ipa">/klɪə kʌt/</span></td><td class="pos">phr.</td><td class="vi">quyết định không rõ ràng, khó dứt khoát</td></tr>
+            <tr><td><span class="en">works out cheaper</span></td><td><span class="say">(quơ-ks ao-t chi-pơ)</span><br><span class="ipa">/wɜːks aʊt ˈtʃiːpə/</span></td><td class="pos">phr.v</td><td class="vi">tính ra thì rẻ hơn</td></tr>
+            <tr><td><span class="en">the sheer expense</span></td><td><span class="say">(đơ shi-ơ íc-x-pen-x)</span><br><span class="ipa">/ðə ʃɪə ɪkˈspens/</span></td><td class="pos">n phr.</td><td class="vi">chi phí quá lớn (nhấn mạnh)</td></tr>
+            <tr><td><span class="en">coupled with</span></td><td><span class="say">(cắp-pồ-đ uy-th)</span><br><span class="ipa">/ˈkʌpld wɪð/</span></td><td class="pos">phr.</td><td class="vi">kết hợp với, cộng thêm</td></tr>
+            <tr><td><span class="en">to strike a balance between</span></td><td><span class="say">(tu strai-k ơ ba-lừn-x bi-tuyn)</span><br><span class="ipa">/straɪk ə ˈbæləns bɪˈtwiːn/</span></td><td class="pos">v phr.</td><td class="vi">cân bằng hợp lý giữa</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo C1: đừng chỉ chê phương án bị loại — hãy <b>thừa nhận ưu điểm của nó trước</b> ("does have its merits") rồi mới phản biện, và chốt bằng <b>điểm đánh đổi quyết định</b> ("what matters most is…").</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q1. Do you think private cars should be restricted in city centres?<i>Bạn có nghĩ nên hạn chế ô tô cá nhân ở trung tâm thành phố không?</i></p>
+        <p class="ans"><span class="c1hl">To a large extent, yes.</span> <span class="c1hl">Granted, an outright ban would be impractical and unpopular, yet</span> some form of restriction — say, congestion charging — could <span class="hl">go a long way towards</span> easing gridlock and cutting emissions. At the end of the day, most city centres simply weren't built to accommodate an endless stream of private vehicles.</p>
+        <p class="trans"><b>Dịch:</b> Ở mức độ lớn thì có. Công nhận là cấm hoàn toàn sẽ thiếu thực tế và gây phản ứng, nhưng một hình thức hạn chế nào đó — chẳng hạn thu phí tắc đường — có thể góp phần đáng kể vào việc giảm kẹt xe và cắt khí thải. Suy cho cùng, phần lớn trung tâm thành phố vốn không được xây để chứa dòng xe cá nhân bất tận.</p>
+        <div class="vocab"><b>📒 Từ vựng C1 trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">an outright ban</span></td><td><span class="say">(ơ-n ao-t-rai-t ben)</span><br><span class="ipa">/ˈaʊtraɪt bæn/</span></td><td class="pos">n phr.</td><td class="vi">lệnh cấm hoàn toàn</td></tr>
+            <tr><td><span class="en">congestion charging</span></td><td><span class="say">(cần-jét-chần cha-jing)</span><br><span class="ipa">/kənˈdʒestʃən ˈtʃɑːdʒɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">thu phí tắc đường</td></tr>
+            <tr><td><span class="en">go a long way towards</span></td><td><span class="say">(gâu ơ long uê tơ-uốt-x)</span><br><span class="ipa">/ɡəʊ ə lɒŋ weɪ təˈwɔːdz/</span></td><td class="pos">phr.</td><td class="vi">góp phần đáng kể vào</td></tr>
+            <tr><td><span class="en">to cut emissions</span></td><td><span class="say">(tu cắt i-mí-sừn-z)</span><br><span class="ipa">/kʌt ɪˈmɪʃnz/</span></td><td class="pos">v phr.</td><td class="vi">cắt giảm khí thải</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. How could public transport be made more appealing?<i>Làm thế nào để phương tiện công cộng hấp dẫn hơn?</i></p>
+        <p class="ans">Well, the key, I'd argue, <span class="hl">lies in reliability and comfort</span>. If buses and trains ran punctually and weren't <span class="hl">packed to the rafters</span> during peak hours, far more commuters would be willing to leave their cars at home. On top of that, cleaner, air-conditioned carriages and a <span class="hl">well-integrated network</span> would make the switch far more <span class="hl">tempting</span>.</p>
+        <p class="trans"><b>Dịch:</b> À, tôi cho rằng mấu chốt nằm ở độ tin cậy và sự thoải mái. Nếu xe buýt và tàu chạy đúng giờ và không chật cứng vào giờ cao điểm, sẽ có nhiều người đi làm sẵn sàng để xe ở nhà hơn. Ngoài ra, những toa xe sạch sẽ, có điều hòa và một mạng lưới kết nối tốt sẽ khiến việc chuyển đổi trở nên hấp dẫn hơn nhiều.</p>
+        <div class="vocab"><b>📒 Từ vựng C1 trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to lie in (something)</span></td><td><span class="say">(tu lai in)</span><br><span class="ipa">/laɪ ɪn/</span></td><td class="pos">v phr.</td><td class="vi">nằm ở, mấu chốt ở</td></tr>
+            <tr><td><span class="en">to run punctually</span></td><td><span class="say">(tu rân pân-chu-ơ-li)</span><br><span class="ipa">/rʌn ˈpʌŋktʃuəli/</span></td><td class="pos">v phr.</td><td class="vi">chạy đúng giờ</td></tr>
+            <tr><td><span class="en">packed to the rafters</span></td><td><span class="say">(pác-t tu đơ ráf-tơ-z)</span><br><span class="ipa">/pækt tu ðə ˈrɑːftəz/</span></td><td class="pos">idiom</td><td class="vi">chật cứng, đông nghẹt</td></tr>
+            <tr><td><span class="en">a well-integrated network</span></td><td><span class="say">(ơ oeo in-tơ-grây-tịt nét-uơk)</span><br><span class="ipa">/wel ˈɪntɪɡreɪtɪd ˈnetwɜːk/</span></td><td class="pos">n phr.</td><td class="vi">mạng lưới kết nối đồng bộ</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="vocab" style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)">
+        <b>📒 Cụm C1 "đắt" cần thuộc (ôn lại):</b>
+        <table class="vtab">
+          <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+          <tr><td><span class="en">I'd be inclined to opt for</span></td><td><span class="say">(ai-đ bi in-clai-nd tu óp-t pho)</span><br><span class="ipa">/aɪd bi ɪnˈklaɪnd tu ɒpt fɔː/</span></td><td class="pos">phr.</td><td class="vi">tôi có xu hướng chọn</td></tr>
+          <tr><td><span class="en">what ultimately tips the balance is</span></td><td><span class="say">(uót ăn-tơ-mịt-li típs đơ ba-lừn-x iz)</span><br><span class="ipa">/wɒt ˈʌltɪmətli tɪps ðə ˈbæləns ɪz/</span></td><td class="pos">phr.</td><td class="vi">điều quyết định khiến tôi nghiêng về là</td></tr>
+          <tr><td><span class="en">Admittedly, … does have its merits</span></td><td><span class="say">(ợt-mí-tịt-li dâz hév its mơ-rịts)</span><br><span class="ipa">/ədˈmɪtɪdli dʌz hæv ɪts ˈmerɪts/</span></td><td class="pos">phr.</td><td class="vi">phải thừa nhận,… cũng có điểm tốt</td></tr>
+          <tr><td><span class="en">it's hard to justify</span></td><td><span class="say">(íts hát tu jất-x-ti-phai)</span><br><span class="ipa">/ɪts hɑːd tu ˈdʒʌstɪfaɪ/</span></td><td class="pos">phr.</td><td class="vi">khó mà biện minh cho</td></tr>
+          <tr><td><span class="en">at the end of the day, what matters most is</span></td><td><span class="say">(ét đi en-đ ợp đơ đê uót ma-tơz mâu-st iz)</span><br><span class="ipa">/ət ði end əv ðə deɪ wɒt ˈmætəz məʊst ɪz/</span></td><td class="pos">phr.</td><td class="vi">suy cho cùng, điều quan trọng nhất là</td></tr>
+          <tr><td><span class="en">to edge out the other two</span></td><td><span class="say">(tu ét-jơ ao-t đi a-đơ tu)</span><br><span class="ipa">/edʒ aʊt ði ˈʌðə tuː/</span></td><td class="pos">phr.</td><td class="vi">nhỉnh hơn hai lựa chọn kia</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần để quen nhịp và các cụm nhượng bộ C1.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút theo khung <b>Choose → Reason 1 → Reason 2 → Reject</b> — ghi âm.</li>
+        <li>Ép mình dùng <b>ít nhất 2 cụm C1</b> ở mục 2 (VD "Admittedly… does have its merits" + "what matters most is…").</li>
+        <li>Thử <u>chọn phương án khác</u> (ô tô hoặc xe máy) và bảo vệ nó — vẫn phải có 1 câu nhượng bộ.</li>
+        <li>Bonus: trả lời 2 câu hỏi phụ bằng thông tin thật của bạn (30 giây mỗi câu).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip c1tip">
+    <h3>✅ Checklist tự chấm chuẩn C1 (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>chọn dứt khoát</b> ngay câu đầu (dùng cụm dè dặt "I'd be inclined to…") không?</li>
+      <li>Có đủ <b>2 lý do kèm ví dụ</b> cụ thể không?</li>
+      <li>Phần Reject có <b>thừa nhận ưu điểm</b> của phương án bị loại trước khi phản biện không? (Admittedly / Granted…, yet…)</li>
+      <li>Câu chốt có nêu <b>điểm đánh đổi quyết định</b> (what matters most is…) chứ không chỉ lặp lại lựa chọn?</li>
+      <li>Nói đủ <b>~2 phút</b>, liền mạch, không dừng giữa chừng chứ?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Đây là bản <b>nâng cao C1</b> của chủ đề transport. So sánh với
+    <a href="ngay-19-choosing-transport.html">bản thường (Ngày 19)</a> ·
+    Quay lại <a href="part2-dang-de-tong-hop.html">tổng hợp dạng đề Part 2</a>. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

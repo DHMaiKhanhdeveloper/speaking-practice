@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 54 — The Importance of Teamwork</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 54 · PART 3</span>
+  <h1>🤝 The Importance of Teamwork — Tầm quan trọng của làm việc nhóm</h1>
+  <p>Tuần 8 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the importance of teamwork in life and work."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>achieving goals faster through division of labor</span>
+        <span><b>Nhánh 2</b>learning from others' skills &amp; perspectives</span>
+        <span><b>Nhánh 3</b>building stronger relationships &amp; trust</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to collaborate</span></td><td><span class="say">(tu cơ-láp-bơ-rêt)</span><br><span class="ipa">/tə kəˈlæbəreɪt/</span></td><td class="pos">v</td><td class="vi">hợp tác, cộng tác</td><td>Team members need to collaborate closely to finish the project on time.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to delegate tasks</span></td><td><span class="say">(tu đe-lơ-gết tát-x-k)</span><br><span class="ipa">/tə ˈdelɪɡeɪt tɑːsks/</span></td><td class="pos">v phr.</td><td class="vi">phân công nhiệm vụ</td><td>A good leader knows how to delegate tasks based on each member's strengths.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">diverse perspectives</span></td><td><span class="say">(đai-vơ-x pờ-x-péc-tiv-x)</span><br><span class="ipa">/daɪˈvɜːs pəˈspektɪvz/</span></td><td class="pos">n phr.</td><td class="vi">những góc nhìn đa dạng</td><td>Working in a team exposes you to diverse perspectives you might not consider alone.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to divide labor</span></td><td><span class="say">(tu đi-vai-đ lê-bờ)</span><br><span class="ipa">/tə dɪˈvaɪd ˈleɪbə/</span></td><td class="pos">v phr.</td><td class="vi">phân chia công việc</td><td>By dividing labor efficiently, the team completed the report in half the time.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">mutual trust</span></td><td><span class="say">(miu-chu-ồ chờ-x-t)</span><br><span class="ipa">/ˈmjuːtʃuəl trʌst/</span></td><td class="pos">n phr.</td><td class="vi">sự tin tưởng lẫn nhau</td><td>Mutual trust among colleagues makes cooperation much smoother.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to achieve a common goal</span></td><td><span class="say">(tu ơ-chiv ơ com-mờn gâu-l)</span><br><span class="ipa">/tə əˈtʃiːv ə ˈkɒmən ɡəʊl/</span></td><td class="pos">v phr.</td><td class="vi">đạt được mục tiêu chung</td><td>Everyone worked overtime to achieve a common goal before the deadline.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to communicate effectively</span></td><td><span class="say">(tu cơ-miu-ni-kết ơ-phéc-tiv-li)</span><br><span class="ipa">/tə kəˈmjuːnɪkeɪt ɪˈfektɪvli/</span></td><td class="pos">v phr.</td><td class="vi">giao tiếp hiệu quả</td><td>Team members must communicate effectively to avoid misunderstandings.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">synergy</span></td><td><span class="say">(xi-nờ-gi)</span><br><span class="ipa">/ˈsɪnədʒi/</span></td><td class="pos">n</td><td class="vi">hiệu ứng cộng hưởng</td><td>When people combine their skills, the synergy often produces better results than working alone.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to resolve conflict</span></td><td><span class="say">(tu ri-zon-v con-phlict)</span><br><span class="ipa">/tə rɪˈzɒlv ˈkɒnflɪkt/</span></td><td class="pos">v phr.</td><td class="vi">giải quyết mâu thuẫn</td><td>A skilled team can resolve conflict quickly without damaging relationships.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">accountability</span></td><td><span class="say">(ơ-cao-tơ-bi-lơ-ti)</span><br><span class="ipa">/əˌkaʊntəˈbɪləti/</span></td><td class="pos">n</td><td class="vi">tinh thần trách nhiệm</td><td>Accountability increases when every member knows their role clearly.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to brainstorm</span></td><td><span class="say">(tu brên-x-tom)</span><br><span class="ipa">/tə ˈbreɪnstɔːm/</span></td><td class="pos">v</td><td class="vi">động não, cùng suy nghĩ ý tưởng</td><td>The group met to brainstorm ideas before starting the project.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">leadership</span></td><td><span class="say">(li-đờ-síp)</span><br><span class="ipa">/ˈliːdəʃɪp/</span></td><td class="pos">n</td><td class="vi">khả năng lãnh đạo</td><td>Strong leadership can keep a team motivated even under pressure.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the importance of teamwork.<i>Bài mẫu — Hãy nói về tầm quan trọng của làm việc nhóm.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> success in both life and work, I believe teamwork plays an absolutely essential role that individuals working alone simply cannot replicate. <span class="hl">One of the main reasons</span> teamwork matters so much is that it allows people <span class="hl">to achieve a common goal</span> much faster by dividing labor efficiently. <span class="hl">This is because</span> when tasks are split according to each person's strengths, the whole group can <span class="hl">delegate tasks</span> and finish projects in a fraction of the time it would take one person. <span class="hl">For instance,</span> in my previous job, our team completed a marketing campaign in just one week by splitting the research, design, and writing among different members. <span class="hl">Moreover,</span> teamwork gives people the chance to learn from others' skills and <span class="hl">diverse perspectives</span>, which helps everyone grow professionally. <span class="hl">As a result,</span> a person who might struggle with a certain task alone can pick up new techniques simply by collaborating with more experienced teammates. <span class="hl">Another point worth mentioning is</span> that teamwork helps build stronger relationships and <span class="hl">mutual trust</span> among colleagues. <span class="hl">This can be explained by the fact that</span> when people cooperate regularly and learn <span class="hl">to communicate effectively</span>, they develop a sense of connection and accountability that improves overall morale. <span class="hl">To sum up,</span> teamwork is important because it speeds up progress toward shared goals, exposes people to new perspectives, and strengthens relationships, all of which make both work and life far more productive and fulfilling.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến thành công trong cả cuộc sống lẫn công việc, tôi tin rằng làm việc nhóm đóng vai trò vô cùng quan trọng mà một cá nhân làm việc đơn lẻ đơn giản là không thể sao chép được. Một trong những lý do chính khiến làm việc nhóm quan trọng đến vậy là nó giúp mọi người đạt được mục tiêu chung nhanh hơn nhiều nhờ việc phân chia công việc hiệu quả. Điều này là vì khi công việc được chia theo thế mạnh của từng người, cả nhóm có thể phân công nhiệm vụ và hoàn thành dự án trong thời gian ngắn hơn nhiều so với một người làm một mình. Chẳng hạn, ở công việc trước đây của tôi, nhóm của chúng tôi hoàn thành một chiến dịch marketing chỉ trong một tuần bằng cách chia việc nghiên cứu, thiết kế và viết bài cho các thành viên khác nhau. Hơn nữa, làm việc nhóm cho mọi người cơ hội học hỏi kỹ năng và những góc nhìn đa dạng từ người khác, điều này giúp mỗi người phát triển hơn về mặt chuyên môn. Kết quả là, một người có thể gặp khó khăn với một nhiệm vụ nào đó khi làm một mình lại có thể học được kỹ thuật mới đơn giản bằng cách hợp tác với đồng đội có kinh nghiệm hơn. Một điểm khác đáng nhắc đến là làm việc nhóm giúp xây dựng các mối quan hệ bền chặt hơn và sự tin tưởng lẫn nhau giữa các đồng nghiệp. Điều này có thể giải thích bởi việc khi mọi người hợp tác thường xuyên và học cách giao tiếp hiệu quả, họ phát triển cảm giác kết nối và tinh thần trách nhiệm giúp cải thiện tinh thần chung. Tóm lại, làm việc nhóm quan trọng vì nó đẩy nhanh tiến độ hướng tới mục tiêu chung, giúp mọi người tiếp cận góc nhìn mới, và củng cố các mối quan hệ, tất cả những điều này khiến cả công việc lẫn cuộc sống trở nên hiệu quả và trọn vẹn hơn nhiều.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to replicate</span></td><td><span class="say">(tu re-plơ-kết)</span><br><span class="ipa">/tə ˈreplɪkeɪt/</span></td><td class="pos">v</td><td class="vi">sao chép, lặp lại</td></tr>
+            <tr><td><span class="en">a fraction of the time</span></td><td><span class="say">(ơ phrác-sừn ơv thơ tai-m)</span><br><span class="ipa">/ə ˈfrækʃn əv ðə taɪm/</span></td><td class="pos">n phr.</td><td class="vi">một phần nhỏ thời gian</td></tr>
+            <tr><td><span class="en">to pick up (a skill)</span></td><td><span class="say">(tu pích ắp)</span><br><span class="ipa">/tə pɪk ʌp/</span></td><td class="pos">v phr.</td><td class="vi">học được, tiếp thu</td></tr>
+            <tr><td><span class="en">morale</span></td><td><span class="say">(mơ-ra-l)</span><br><span class="ipa">/məˈrɑːl/</span></td><td class="pos">n</td><td class="vi">tinh thần (làm việc)</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (achieving goals faster), câu 5-6 = Point 2 (learning from others), câu 7-8 = Point 3 (relationships &amp; trust), câu 9 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do you prefer working alone or in a team?<i>Bạn thích làm việc một mình hay theo nhóm hơn?</i></p>
+        <p class="ans">Honestly, <span class="hl">it depends on the type of task</span>. For work that requires deep focus, like writing a report, I prefer working alone. But for tasks that involve creativity or problem-solving, I much prefer working in a team because bouncing ideas off others usually leads to better solutions.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, điều đó phụ thuộc vào loại công việc. Đối với công việc đòi hỏi sự tập trung sâu, như viết báo cáo, tôi thích làm một mình hơn. Nhưng đối với những công việc liên quan đến sáng tạo hoặc giải quyết vấn đề, tôi thích làm việc nhóm hơn nhiều vì trao đổi ý tưởng qua lại với người khác thường dẫn đến những giải pháp tốt hơn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">deep focus</span></td><td><span class="say">(đi-p phâu-cợt-x)</span><br><span class="ipa">/diːp ˈfəʊkəs/</span></td><td class="pos">n phr.</td><td class="vi">sự tập trung sâu</td></tr>
+            <tr><td><span class="en">problem-solving</span></td><td><span class="say">(prob-lờm-xon-vinh)</span><br><span class="ipa">/ˈprɒbləm ˈsɒlvɪŋ/</span></td><td class="pos">n</td><td class="vi">giải quyết vấn đề</td></tr>
+            <tr><td><span class="en">to bounce ideas off someone</span></td><td><span class="say">(tu bao-n-x ai-đi-ợ-x of)</span><br><span class="ipa">/tə baʊns aɪˈdɪəz ɒf/</span></td><td class="pos">v phr.</td><td class="vi">trao đổi ý tưởng với ai đó</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: Can you describe a time teamwork helped you succeed?<i>Bạn có thể kể một lần làm việc nhóm giúp bạn thành công không?</i></p>
+        <p class="ans">Sure — during my final year at university, my group had to <span class="hl">complete a big project under a tight deadline</span>. By dividing the work and supporting each other, we managed to submit it on time and even received one of the highest grades in the class. Without teamwork, I don't think I could have finished it alone.</p>
+        <p class="trans"><b>Dịch:</b> Chắc chắn rồi — vào năm cuối đại học, nhóm của tôi phải hoàn thành một dự án lớn trong thời hạn gấp rút. Bằng cách chia việc và hỗ trợ lẫn nhau, chúng tôi đã kịp nộp bài đúng hạn và thậm chí đạt một trong những điểm số cao nhất lớp. Nếu không có làm việc nhóm, tôi nghĩ mình không thể hoàn thành nó một mình.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">a tight deadline</span></td><td><span class="say">(ơ tai-t đét-lai-n)</span><br><span class="ipa">/ə taɪt ˈdedlaɪn/</span></td><td class="pos">n phr.</td><td class="vi">thời hạn gấp rút</td></tr>
+            <tr><td><span class="en">to submit</span></td><td><span class="say">(tu xớp-mít)</span><br><span class="ipa">/tə səbˈmɪt/</span></td><td class="pos">v</td><td class="vi">nộp (bài)</td></tr>
+            <tr><td><span class="en">to support each other</span></td><td><span class="say">(tu xơ-pot itch ắ-thờ)</span><br><span class="ipa">/tə səˈpɔːt iːtʃ ˈʌðə/</span></td><td class="pos">v phr.</td><td class="vi">hỗ trợ lẫn nhau</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "How…?" (ví dụ: "How does teamwork help you deal with difficult problems at work?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 54 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Chủ đề tiếp theo: Working from home. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

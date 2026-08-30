@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng dẫn Shadowing — Kỹ thuật luyện nói tiếng Anh</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#a78bfa;
+    --danger:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#3b1e5f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:32px;color:#fff}
+  header p{margin:2px 0;color:var(--muted);font-size:15px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:20px;border-left:4px solid var(--accent);color:#fff}
+  .card .body{padding:18px}
+  h3{color:var(--accent2);margin-top:0;font-size:18px}
+  p{margin:12px 0}
+  .highlight{color:var(--accent2);font-weight:600}
+  .warn-box{background:#0b1324;border:1px solid var(--warn);border-left:4px solid var(--warn);padding:14px;border-radius:8px;margin:14px 0}
+  .warn-box strong{color:var(--warn)}
+  .success-box{background:#0b1324;border:1px solid var(--accent2);border-left:4px solid var(--accent2);padding:14px;border-radius:8px;margin:14px 0}
+  .success-box strong{color:var(--accent2)}
+  .step{background:var(--card2);padding:14px;border-radius:8px;margin:10px 0;border-left:4px solid var(--accent)}
+  .step .num{color:var(--accent);font-weight:700;font-size:16px;display:inline-block;min-width:30px}
+  ul{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .compare-item{background:var(--card2);padding:12px;border-radius:8px;border-left:4px solid var(--warn)}
+  .compare-item.good{border-left-color:var(--accent2)}
+  .compare-item strong{display:block;margin-bottom:6px}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:10px;text-align:left}
+  .tbl th{background:var(--card2);font-weight:600}
+  .phase{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .phase-item{background:var(--card2);padding:12px;border-radius:8px;text-align:center;border:2px solid var(--line)}
+  .phase-item .name{color:var(--accent);font-weight:600;font-size:13px}
+  .phase-item .icon{font-size:24px;margin:6px 0}
+  .phase-item .desc{font-size:12px;color:var(--muted)}
+  .timeline{position:relative;padding:20px 0}
+  .timeline-item{position:relative;padding-left:40px;margin:20px 0}
+  .timeline-item::before{content:'';position:absolute;left:0;top:0;width:24px;height:24px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0b1324;font-weight:700;font-size:12px}
+  .timeline-item:nth-child(1)::before{content:'1';background:var(--accent)}
+  .timeline-item:nth-child(2)::before{content:'2';background:var(--accent2)}
+  .timeline-item:nth-child(3)::before{content:'3';background:var(--p1)}
+  .timeline-item:nth-child(4)::before{content:'4';background:var(--warn)}
+  .code-box{background:#0b1324;border:1px solid var(--line);padding:12px;border-radius:8px;font-family:monospace;font-size:13px;overflow-x:auto;margin:10px 0;color:var(--accent)}
+  .emoji{font-size:22px;margin-right:6px}
+  a{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">KỸ THUẬT LUYỆN NÓI</span>
+  <h1>🎙️ Shadowing — Nói theo để thành thạo</h1>
+  <p>Hướng dẫn chi tiết cách luyện shadowing hiệu quả cho người học tiếng Anh</p>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. SHADOWING LÀ GÌ -->
+  <div class="card">
+    <h2>1️⃣ Shadowing là gì?</h2>
+    <div class="body">
+      <p><strong>Shadowing</strong> (nói theo) là kỹ thuật <span class="highlight">nghe một đoạn tiếng Anh rồi nói lại đồng thời (hoặc sát sao) ngay khi người khác đang nói</span>.</p>
+
+      <div class="success-box">
+        <strong>💡 Ý tưởng:</strong> Giống như bạn là "bóng" của người nói — họ nói, bạn nói theo, cùng nhịp, cùng âm thanh, cùng cảm xúc.
+      </div>
+
+      <p><strong>Tức là:</strong></p>
+      <ul>
+        <li>👂 Nghe người bản xứ nói tiếng Anh</li>
+        <li>🗣️ Cùng lúc, bạn nói lại những gì họ nói (hoặc chậm hơn 1–2 từ)</li>
+        <li>⚡ Không dịch, không dừng để suy nghĩ — chỉ nói liên tục theo</li>
+      </ul>
+
+      <p><strong>Khác với các cách luyện khác:</strong></p>
+      <table class="tbl">
+        <tr>
+          <th>Cách luyện</th>
+          <th>Tiến trình</th>
+          <th>Lợi ích</th>
+          <th>Hạn chế</th>
+        </tr>
+        <tr>
+          <td><strong>Shadowing</strong></td>
+          <td>Nghe → Nói theo (cùng lúc)</td>
+          <td>Phát âm, intonation, rhythm tự nhiên</td>
+          <td>Cần tập trung cao độ</td>
+        </tr>
+        <tr>
+          <td><strong>Repeating</strong></td>
+          <td>Nghe → Dừng → Nói lại</td>
+          <td>Có thời gian chuẩn bị, dễ hơn</td>
+          <td>Không luyện rhythm, intonation</td>
+        </tr>
+        <tr>
+          <td><strong>Paraphrasing</strong></td>
+          <td>Nghe → Hiểu → Nói lại bằng cách khác</td>
+          <td>Luyện hiểu + chủ động lựa chọn từ</td>
+          <td>Không luyện phát âm chính xác</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. TẠI SAO SHADOWING HIỆU QUẢ -->
+  <div class="card">
+    <h2>2️⃣ Tại sao Shadowing lại hiệu quả?</h2>
+    <div class="body">
+      <h3>🧠 Lý do khoa học:</h3>
+      <ul>
+        <li><strong>Luyện não ghi nhớ + nói cùng lúc:</strong> Bộ não phải xử lý song song → tăng khả năng phản xạ nhanh</li>
+        <li><strong>Tự động hóa (Automaticity):</strong> Khi lặp đi lặp lại, cơ miệng, dây thanh quen với cách phát âm của tiếng Anh</li>
+        <li><strong>Rhythm &amp; Intonation:</strong> Tiếng Anh không đều từng từ — nó có nhịp, cao độ. Shadowing giúp cơ thể bạn cảm nhận cái "nhạc" của tiếng Anh</li>
+        <li><strong>Phát âm tự nhiên:</strong> Thay vì đọc từng chữ cái, bạn nói theo người bản xứ → phát âm sát gần hơn</li>
+      </ul>
+
+      <h3>🎯 Lợi ích thực tế:</h3>
+      <ul>
+        <li><strong>Cải thiện nghe hiểu:</strong> Phải nghe kỹ để bắt kịp nên tập trung tối đa</li>
+        <li><strong>Phát âm mượt hơn:</strong> Cơ miệng + dây thanh quen với cách phát âm Anh–Mỹ hoặc Anh–Anh</li>
+        <li><strong>Nói tự nhiên hơn:</strong> Không "dịch" từ tiếng Việt rồi nói — trực tiếp nói tiếng Anh</li>
+        <li><strong>Tự tin nói nhanh:</strong> Khi quen với tốc độ gốc, nói chậm sẽ dễ dàng hơn</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. CÁC CẤP ĐỘ SHADOWING -->
+  <div class="card">
+    <h2>3️⃣ 4 cấp độ Shadowing (từ dễ đến khó)</h2>
+    <div class="body">
+      <div class="phase">
+        <div class="phase-item">
+          <div class="icon">👁️</div>
+          <div class="name">Cấp 1: Sight</div>
+          <div class="desc">Đọc theo script khi nghe (dễ nhất)</div>
+        </div>
+        <div class="phase-item">
+          <div class="icon">🎧</div>
+          <div class="name">Cấp 2: Pure</div>
+          <div class="desc">Chỉ nghe, không có script</div>
+        </div>
+        <div class="phase-item">
+          <div class="icon">🚀</div>
+          <div class="name">Cấp 3: Speed</div>
+          <div class="desc">Tốc độ bình thường (1x)</div>
+        </div>
+        <div class="phase-item">
+          <div class="icon">⚡</div>
+          <div class="name">Cấp 4: Master</div>
+          <div class="desc">Nói cùng lúc + hiểu ý</div>
+        </div>
+      </div>
+
+      <h3>📋 Chi tiết từng cấp độ:</h3>
+
+      <div class="step">
+        <span class="num">1</span> <strong>Cấp 1: Sight Shadowing (Nói theo khi nhìn script)</strong><br>
+        <ul>
+          <li>Mở file HTML hoặc script, nhìn chữ in đậm</li>
+          <li>Nghe audio, vừa nhìn vừa nói theo</li>
+          <li>Tốc độ: <strong>0.7x hoặc 0.85x</strong></li>
+          <li><strong>Thời gian:</strong> 5–7 phút/ngày, 3–5 lần lặp</li>
+          <li>Mục đích: Làm quen với phát âm + từ vựng</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <span class="num">2</span> <strong>Cấp 2: Pure Shadowing (Chỉ nghe, không script)</strong><br>
+        <ul>
+          <li>Tắt hoặc ẩn script, chỉ nghe</li>
+          <li>Nói theo những gì bạn nghe được</li>
+          <li>Tốc độ: <strong>0.85x</strong> (còn chậm)</li>
+          <li><strong>Thời gian:</strong> 3–5 phút/ngày, 2–3 lần</li>
+          <li>Mục đích: Khó hơn, yêu cầu nghe kỹ</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <span class="num">3</span> <strong>Cấp 3: Speed Shadowing (Tốc độ thường)</strong><br>
+        <ul>
+          <li>Chỉ nghe, tốc độ <strong>1x</strong> (tốc độ bình thường)</li>
+          <li>Khó — có thể lỡ từ, không bắt kịp</li>
+          <li>Luyện khi bạn đã quen tốc độ chậm</li>
+          <li>Mục đích: Luyện phản xạ nhanh</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <span class="num">4</span> <strong>Cấp 4: Master Shadowing (Nói + hiểu)</strong><br>
+        <ul>
+          <li>Nói theo VÀ đồng thời hiểu ý (không dịch)</li>
+          <li>Cấp độ này là "mastery" — người học giỏi mới đạt</li>
+          <li>Bạn có thể tái sử dụng cấu trúc câu + từ vựng sau đó</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. LỘ TRÌNH LUYỆN SHADOWING -->
+  <div class="card">
+    <h2>4️⃣ Lộ trình luyện Shadowing (4–8 tuần)</h2>
+    <div class="body">
+      <h3>🗓️ Tuần 1–2: Sight Shadowing</h3>
+      <p><strong>Mục tiêu:</strong> Quen với cách phát âm, rhythm</p>
+      <ul>
+        <li>Chọn 1 đoạn (30–60 giây)</li>
+        <li>Mở script, nghe tốc độ <strong>0.7x</strong></li>
+        <li>Nói theo 5 lần (không cần ghi âm)</li>
+        <li>Ngày tiếp theo: tăng tốc độ lên 0.85x, luyện 3 lần</li>
+      </ul>
+
+      <h3>🗓️ Tuần 3–4: Pure Shadowing (chậm)</h3>
+      <p><strong>Mục tiêu:</strong> Nghe kỹ, nói chính xác hơn</p>
+      <ul>
+        <li>Tắt script hoặc che nó</li>
+        <li>Nghe tốc độ 0.85x, nói theo</li>
+        <li>Luyện 3–4 lần, ghi âm lần cuối để so sánh</li>
+        <li>Mỗi 2 ngày chuyển sang đoạn mới</li>
+      </ul>
+
+      <h3>🗓️ Tuần 5–6: Speed Shadowing</h3>
+      <p><strong>Mục tiêu:</strong> Luyện phản xạ nhanh</p>
+      <ul>
+        <li>Tốc độ 1x, chỉ nghe</li>
+        <li>Có thể lỡ từ, không sao — tiếp tục nói những gì bạn bắt được</li>
+        <li>Luyện 2 lần/ngày, khó nên không cần quá lâu</li>
+      </ul>
+
+      <h3>🗓️ Tuần 7–8: Tổng hợp + Master</h3>
+      <ul>
+        <li>Xen kẽ: nghe lại Sight → Pure → Speed</li>
+        <li>Chọn đoạn yêu thích nhất, luyện kỹ để "master" nó</li>
+        <li>Chuẩn bị tái sử dụng vào speaking thật (interviews, presentations)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CÁC BƯỚC LỰA CHỌN NỘI DUNG -->
+  <div class="card">
+    <h2>5️⃣ Chọn nội dung shadowing đúng cách</h2>
+    <div class="body">
+      <div class="success-box">
+        <strong>✅ Chọn:</strong>
+        <ul style="margin:6px 0">
+          <li>Đoạn <strong>30–90 giây</strong> (không quá dài)</li>
+          <li>Giọng <strong>rõ, phát âm chuẩn</strong> (TED Talks, BBC, YouTube channels về learning)</li>
+          <li>Chủ đề <strong>bạn quan tâm</strong> (dễ tập trung hơn)</li>
+          <li>Tốc độ <strong>tự nhiên</strong> (không chỉnh giảm quá đã sẵn)</li>
+          <li><strong>Có script</strong> để dùng cho Sight Shadowing</li>
+        </ul>
+      </div>
+
+      <div class="warn-box">
+        <strong>❌ Tránh:</strong>
+        <ul style="margin:6px 0">
+          <li>Quá dài (>2 phút) — khó tập trung</li>
+          <li>Giọng nước ngoài (không phải native speaker)</li>
+          <li>Phát âm lạc đẹp/quái (kém khuôn mẫu)</li>
+          <li>Chủ đề bạn không hiểu — sẽ mệt mỏi</li>
+          <li>Không có script (Pure Shadowing cần nên khó làm ngay)</li>
+        </ul>
+      </div>
+
+      <h3>💡 Đoạn hay cho Shadowing:</h3>
+      <ul>
+        <li>Các câu trả lời mẫu trong <strong>VSTEP speaking files</strong> của bạn (có script + phát âm chuẩn)</li>
+        <li><strong>TED Talks Lessons</strong> (có subtitle + script)</li>
+        <li><strong>English speeches</strong> từ bạn ngưỡng mộ (có video + transcript)</li>
+        <li><strong>Podcast tiếng Anh</strong> cho người học (như "English Learning for Curious Minds")</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. KỸ THUẬT LUYỆN HIỆU QUẢ -->
+  <div class="card">
+    <h2>6️⃣ 10 kỹ thuật luyện Shadowing hiệu quả</h2>
+    <div class="body">
+      <table class="tbl">
+        <tr>
+          <th>#</th>
+          <th>Kỹ thuật</th>
+          <th>Cách làm</th>
+        </tr>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><strong>Chunking</strong> (chia cụm)</td>
+          <td>Chia câu dài thành 2–3 cụm nhỏ, luyện từng cụm trước</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><strong>Slow-down</strong> (giảm tốc)</td>
+          <td>Bắt đầu 0.7x → 0.85x → 1x (từ dễ đến khó)</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td><strong>Lag technique</strong> (chậm 1–2 từ)</td>
+          <td>Không nói đồng thời, mà nói chậm hơn 1–2 từ (dễ hơn pure shadowing)</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td><strong>Ghi âm</strong> (Recording)</td>
+          <td>Ghi lại lần luyện cuối, so sánh với audio gốc</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td><strong>Shadow + dịch</strong></td>
+          <td>Luyện shadowing xong, kể lại nội dung bằng cách nói của bạn</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td><strong>Focus on stress</strong></td>
+          <td>Chú ý từ nào được nhấn, từ nào nhẹ — nói theo cách đó</td>
+        </tr>
+        <tr>
+          <td><strong>7</strong></td>
+          <td><strong>Pause &amp; repeat</strong></td>
+          <td>Tạm dừng 3–5 giây, nói lại những gì vừa nghe</td>
+        </tr>
+        <tr>
+          <td><strong>8</strong></td>
+          <td><strong>Mouth exercises</strong></td>
+          <td>Trước luyện, làm 30 giây warm-up miệng (mở vối, khe môi, đọc thường)</td>
+        </tr>
+        <tr>
+          <td><strong>9</strong></td>
+          <td><strong>Loop lặp</strong></td>
+          <td>Lặp cùng đoạn 3–5 lần liên tiếp (chiều thứ nhất khó, lần sau mượt)</td>
+        </tr>
+        <tr>
+          <td><strong>10</strong></td>
+          <td><strong>Hôm sau luyện lại</strong></td>
+          <td>Ngày hôm sau, luyện lại đoạn cũ (spaced repetition)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 7. NHỮNG SAI LẦM THƯỜNG GẶP -->
+  <div class="card">
+    <h2>7️⃣ Những sai lầm cần tránh</h2>
+    <div class="body">
+      <div class="compare">
+        <div class="compare-item">
+          <strong>❌ SAI</strong>
+          <p>Luyện 30 phút liên tục (mệt, tập trung giảm)</p>
+        </div>
+        <div class="compare-item good">
+          <strong>✅ ĐÚNG</strong>
+          <p>Luyện 5–10 phút/lần, 3–4 lần/ngày (thời gian ngắn, chất lượng cao)</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-item">
+          <strong>❌ SAI</strong>
+          <p>Chọn đoạn dài, khó (1–2 phút toàn từ lạ)</p>
+        </div>
+        <div class="compare-item good">
+          <strong>✅ ĐÚNG</strong>
+          <p>Bắt đầu 30–45 giây, hiểu từ 70–80%, dần tăng độ khó</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-item">
+          <strong>❌ SAI</strong>
+          <p>Luyện 1 đoạn 1 lần rồi chuyển sang</p>
+        </div>
+        <div class="compare-item good">
+          <strong>✅ ĐÚNG</strong>
+          <p>Luyện 1 đoạn 5 lần liên tiếp (hoặc qua 3 ngày), cơ miệng quen dần</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-item">
+          <strong>❌ SAI</strong>
+          <p>Dịch từng từ trong đầu (cản trở phát âm tự nhiên)</p>
+        </div>
+        <div class="compare-item good">
+          <strong>✅ ĐÚNG</strong>
+          <p>Nói liên tục theo, hiểu ý chung (không dịch chi tiết)</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-item">
+          <strong>❌ SAI</strong>
+          <p>Không có script hay từ điển (khi gặp từ lạ bế tắc)</p>
+        </div>
+        <div class="compare-item good">
+          <strong>✅ ĐÚNG</strong>
+          <p>Chuẩn bị trước: xem script, tra từ khó (tốc độ luyện nhanh hơn)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. LỘ TRÌNH CHI TIẾT 1 TUẦN -->
+  <div class="card">
+    <h2>8️⃣ Lộ trình Shadowing 1 tuần cụ thể</h2>
+    <div class="body">
+      <h3>Ví dụ: Luyện câu trả lời Q1 "What do you like to do in your free time?"</h3>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <strong>Thứ Hai (Ngày 1):</strong>
+          <ul>
+            <li>Sáng: Đọc script, xem từ khó (focus on, automation testing, keep up with)</li>
+            <li>Trưa: Nghe tốc độ <strong>0.7x</strong>, nói theo 3 lần (có script)</li>
+            <li>Tối: Nghe lại 1 lần để ôn</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Thứ Ba (Ngày 2):</strong>
+          <ul>
+            <li>Sáng: Nghe 0.7x, nói theo 2 lần (có script)</li>
+            <li>Trưa: Tăng lên <strong>0.85x</strong>, nói theo 2 lần (có script)</li>
+            <li>Tối: Nghe 0.85x, nói theo 1 lần (ẩn script)</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Thứ Tư (Ngày 3):</strong>
+          <ul>
+            <li>Sáng: Nghe 0.85x, nói theo (chỉ nghe, không script) — 2 lần</li>
+            <li>Trưa: Chia câu thành 3 cụm, luyện từng cụm riêng lẻ</li>
+            <li>Tối: Ghi âm lần nói của bạn, so sánh với audio gốc</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Thứ Năm–Chủ Nhật (Ngày 4–7):</strong>
+          <ul>
+            <li>Cặp ngày lẻ: Nghe lại với tốc độ <strong>1x</strong> (thường), nói theo 1–2 lần (nếu bắt kịp)</li>
+            <li>Cặp ngày chẵn: Luyện thêm đoạn Q1 "Pure Shadowing" không script</li>
+            <li>Chủ Nhật: Tổng hợp — nghe cả câu hỏi + câu trả lời (loopQA), nói lại</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <strong>📊 Kết quả sau 1 tuần:</strong> Bạn sẽ nói câu Q1 mượt hơn, phát âm sát gần, tốc độ nhanh hơn mà không cần dịch.
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. CÁCH KIỂM TRA TIẾN BỘ -->
+  <div class="card">
+    <h2>9️⃣ Cách kiểm tra tiến bộ Shadowing</h2>
+    <div class="body">
+      <h3>✅ Dấu hiệu luyện tốt:</h3>
+      <ul>
+        <li><strong>Ghi âm so sánh:</strong> Nghe ghi âm tuần 1 vs tuần 3 — phát âm mượt hơn, ít ngập ngừng hơn</li>
+        <li><strong>Tốc độ tăng:</strong> Từ 0.7x → 0.85x → 1x (nói được theo tốc độ bình thường)</li>
+        <li><strong>Có thể nói không script:</strong> Pure Shadowing mà vẫn nói được (nghe kỹ → tự động xử lý)</li>
+        <li><strong>Tái sử dụng từ vựng:</strong> Bạn dùng lại cụm "keep up with", "focus on", "automation testing" trong nói chuyện thật</li>
+        <li><strong>Confidence:</strong> Nói tự nhiên hơn, không "dịch" từ tiếng Việt</li>
+      </ul>
+
+      <h3>📝 Bảng kiểm tra hàng tuần:</h3>
+      <table class="tbl">
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Tuần 1</th>
+          <th>Tuần 3</th>
+          <th>Tuần 5</th>
+          <th>Tuần 8</th>
+        </tr>
+        <tr>
+          <td><strong>Phát âm</strong></td>
+          <td>Còn lỗi</td>
+          <td>Tốt hơn</td>
+          <td>Khá chuẩn</td>
+          <td>Rất chuẩn</td>
+        </tr>
+        <tr>
+          <td><strong>Tốc độ xử lý</strong></td>
+          <td>Cần 0.7x</td>
+          <td>Cần 0.85x</td>
+          <td>Bắt được 1x</td>
+          <td>Tự động hóa</td>
+        </tr>
+        <tr>
+          <td><strong>Bắt kịp từng từ</strong></td>
+          <td>70%</td>
+          <td>85%</td>
+          <td>95%</td>
+          <td>100%</td>
+        </tr>
+        <tr>
+          <td><strong>Cần script</strong></td>
+          <td>Có</td>
+          <td>Cần vài lần</td>
+          <td>Không cần</td>
+          <td>Hoàn toàn không</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 10. TIPS NÂNG CAO -->
+  <div class="card">
+    <h2>🔟 Tips nâng cao Shadowing</h2>
+    <div class="body">
+      <h3>🎯 Khi bạn đã quen (sau 4–6 tuần):</h3>
+      <ul>
+        <li><strong>Video Shadowing:</strong> Xem video khi nghe (focus vào môi, gương mặt người nói) → mô phỏng cách họ phát âm + cảm xúc</li>
+        <li><strong>Shadowing + Noting:</strong> Ghi chú nhanh từ vựng hay, cấu trúc ngữ pháp đặc biệt</li>
+        <li><strong>Reverse Shadowing:</strong> Bạn nói trước, audio kịp theo sau (luyện phát âm + tốc độ)</li>
+        <li><strong>Shadowing + Phản xạ:</strong> Ngay sau shadowing, tự nói lại không script (check xem nhớ được bao nhiêu)</li>
+        <li><strong>Nâng tầm:</strong> Chọn đoạn phức tạp hơn (TED Talks, bài phát biểu, podcast chuyên sâu)</li>
+      </ul>
+
+      <h3>💪 Shadowing kế tiếp với Speaking thực:</h3>
+      <ul>
+        <li>Sau khi shadowing mượt một đoạn, dùng các cụm + từ vựng vào khi trả lời câu hỏi thật (interview, presentation)</li>
+        <li>Ví dụ: Sau shadowing Q1, trả lời Q2–Q6 của mình dùng lại từ "keep up with", "focus on", rhythm của câu gốc</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. FAQ -->
+  <div class="card">
+    <h2>❓ Các câu hỏi thường gặp</h2>
+    <div class="body">
+      <h3>Q: Shadowing có đắt giờ không? Mấy lâu thì nên thấy kết quả?</h3>
+      <p><strong>A:</strong> Không quá đắt — chỉ 5–10 phút/ngày là đủ. <strong>Kết quả:</strong> sau 2–3 tuần bạn sẽ thấy phát âm mượt hơn, sau 4–6 tuần có thể nói tốc độ bình thường.</p>
+
+      <h3>Q: Nếu mình lỡ từ, không bắt kịp thì sao?</h3>
+      <p><strong>A:</strong> <strong>Bình thường</strong> — đó là dấu hiệu bạn cần luyện thêm. Hãy:</p>
+      <ul>
+        <li>Giảm tốc độ xuống 0.7x</li>
+        <li>Chia câu thành cụm nhỏ, luyện từng cụm</li>
+        <li>Lặp lại 3–5 lần liên tiếp, cơ miệng sẽ quen dần</li>
+      </ul>
+
+      <h3>Q: Có nên luyện shadowing khi mệt, đầu óc không tập trung không?</h3>
+      <p><strong>A:</strong> <strong>Không nên</strong> — Shadowing cần tập trung cao độ. Nếu bạn mệt, luyện Repeating (dễ hơn) thay vì Shadowing.</p>
+
+      <h3>Q: Tôi nên luyện shadowing mỗi ngày hay có thể 3–4 ngày/tuần?</h3>
+      <p><strong>A:</strong> <strong>3–4 ngày/tuần là tối thiểu</strong> để bộ cơ miệng quen. Nếu luyện liên tiếp 7 ngày thì tốt hơn, nhưng chất lượng quan trọng hơn lượng.</p>
+
+      <h3>Q: Luyện shadoming 2 tuần mà vẫn chậm, là bị gì?</h3>
+      <p><strong>A:</strong> Có thể bạn:</p>
+      <ul>
+        <li>Chọn đoạn quá khó / quá dài → chuyển sang đoạn dễ hơn</li>
+        <li>Chưa giảm tốc độ đủ (0.7x) → giảm hơn nữa</li>
+        <li>Dịch từng từ trong đầu → cố gắng hiểu chung, không dịch</li>
+        <li>Tập trung chưa cao → chỉ luyện 5 phút, không quá dài</li>
+      </ul>
+
+      <h3>Q: Nên chọn accent nào để shadowing? American hay British?</h3>
+      <p><strong>A:</strong> Chọn cái bạn <strong>thích hoặc cần</strong>. Nếu không chắc, hãy học American (rộng rãi, dễ tìm tài liệu). Sau đó có thể học British để mở rộng tai.</p>
+    </div>
+  </div>
+
+  <!-- 12. TÓM TẮT -->
+  <div class="card" style="background:linear-gradient(135deg,#0b1324,#1e293b)">
+    <h2>📌 Tóm tắt Shadowing</h2>
+    <div class="body">
+      <div class="success-box">
+        <strong>🎯 Mục tiêu:</strong> Nghe → Nói theo → Tự động hóa cách phát âm, intonation, rhythm tiếng Anh
+      </div>
+
+      <div class="success-box">
+        <strong>⏰ Thời gian luyện:</strong> 5–10 phút/ngày, 3–7 ngày/tuần
+      </div>
+
+      <div class="success-box">
+        <strong>4 cấp độ:</strong> Sight (có script) → Pure (chỉ nghe) → Speed (1x) → Master (nói + hiểu)
+      </div>
+
+      <div class="success-box">
+        <strong>✅ Lợi ích:</strong> Phát âm mượt, nói tự nhiên, nghe hiểu tốt, phản xạ nhanh
+      </div>
+
+      <div class="success-box">
+        <strong>🚀 Bắt đầu:</strong> Chọn đoạn 30–45 giây, tốc độ 0.7x, luyện 5 lần, tăng dần độ khó
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    📚 Hướng dẫn này dành cho học viên VSTEP Speaking<br>
+    Áp dụng kỹ thuật này vào các câu trả lời mẫu trong từng ngày học<br>
+    Chúc bạn luyện tập hiệu quả! 💪🎯
+  </footer>
+
+</div>
+
+</body>
+</html>

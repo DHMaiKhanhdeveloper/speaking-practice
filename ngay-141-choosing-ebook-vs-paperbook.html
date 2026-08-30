@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 141 — Choosing an E-book or a Paper Book</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#0f4c3d55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 141 · PART 2</span>
+  <h1>📱 Choosing an E-book or a Paper Book — Chọn sách điện tử hay sách giấy</h1>
+  <p>Tuần 23 · Solution Discussion · Mục tiêu: nói liền mạch ~2 phút, chọn 1 trong 3 lựa chọn và bảo vệ ý kiến</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc đề + công thức + bài mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự nói 2 phút &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 1 lần</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 10 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">an e-book</span></td><td><span class="say">(i-búc)</span><br><span class="ipa">/ˈiːbʊk/</span></td><td class="pos">n</td><td class="vi">sách điện tử</td><td>I can store hundreds of e-books on a single device.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">a paper book</span></td><td><span class="say">(pây-pơ búc)</span><br><span class="ipa">/ˈpeɪpə bʊk/</span></td><td class="pos">n</td><td class="vi">sách giấy</td><td>There's something special about holding a real paper book.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">an e-reader</span></td><td><span class="say">(i-ri-đơ)</span><br><span class="ipa">/ˈiːriːdə(r)/</span></td><td class="pos">n</td><td class="vi">máy đọc sách điện tử</td><td>An e-reader is light enough to carry in one hand.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">portable</span></td><td><span class="say">(po-tơ-bồ)</span><br><span class="ipa">/ˈpɔːtəbl/</span></td><td class="pos">adj</td><td class="vi">dễ mang theo, gọn nhẹ</td><td>A tablet is far more portable than a pile of thick novels.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">eye strain</span></td><td><span class="say">(ai xtrên)</span><br><span class="ipa">/aɪ streɪn/</span></td><td class="pos">n</td><td class="vi">mỏi mắt</td><td>Reading on a bright screen for hours can cause eye strain.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to highlight a passage</span></td><td><span class="say">(hai-lai-t ơ pé-sịt)</span><br><span class="ipa">/ˈhaɪlaɪt ə ˈpæsɪdʒ/</span></td><td class="pos">v phr.</td><td class="vi">tô đậm / đánh dấu một đoạn</td><td>On an e-book I can highlight a passage and find it again instantly.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to flip through pages</span></td><td><span class="say">(phlíp thru pây-chi-z)</span><br><span class="ipa">/flɪp θruː ˈpeɪdʒɪz/</span></td><td class="pos">v phr.</td><td class="vi">lật giở các trang</td><td>I love the feeling of flipping through the pages of a new book.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">adjustable font size</span></td><td><span class="say">(ơ-jấx-tơ-bồ phont xai-z)</span><br><span class="ipa">/əˈdʒʌstəbl fɒnt saɪz/</span></td><td class="pos">n phr.</td><td class="vi">cỡ chữ điều chỉnh được</td><td>Adjustable font size makes e-books easier for older readers.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">a screen glare</span></td><td><span class="say">(xcrin gle-ơ)</span><br><span class="ipa">/skriːn ɡleə(r)/</span></td><td class="pos">n</td><td class="vi">độ chói của màn hình</td><td>Screen glare makes it hard to read a tablet in bright sunlight.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to build a collection</span></td><td><span class="say">(bin-đờ ơ cơ-léc-sần)</span><br><span class="ipa">/bɪld ə kəˈlekʃn/</span></td><td class="pos">v phr.</td><td class="vi">xây dựng một bộ sưu tập</td><td>Many readers enjoy building a collection of books on their shelves.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. ĐỀ + CÔNG THỨC -->
+  <div class="card">
+    <h2>2. Đề bài &amp; công thức Part 2</h2>
+    <div class="body">
+      <p class="vi"><b>📝 Đề mẫu:</b> You want to start reading more this year and need to decide what format to read in. There are three options you could choose. Which one would you go for?</p>
+      <div class="chips">
+        <span>An e-book on a phone or tablet<i>sách điện tử trên điện thoại/máy tính bảng</i></span>
+        <span>A dedicated e-reader<i>máy đọc sách chuyên dụng</i></span>
+        <span>A printed paper book<i>sách giấy in</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Choose</b>Nêu lựa chọn ngay</span>
+        <span><b>Reason 1</b>Lý do 1 + ví dụ</span>
+        <span><b>Reason 2</b>Lý do 2 + ví dụ</span>
+        <span><b>Reject</b>Loại 2 lựa chọn kia</span>
+      </div>
+      <div class="chips">
+        <span>Personally, I'd go for…<i>Cá nhân tôi sẽ chọn…</i></span>
+        <span>The main reason I would choose… is that…<i>Lý do chính tôi chọn… là vì…</i></span>
+        <span>Compared to…<i>So với…</i></span>
+        <span>Another advantage is…<i>Một ưu điểm khác là…</i></span>
+        <span>Unlike…, this option…<i>Không giống như…, lựa chọn này…</i></span>
+        <span>That's why I'd choose…<i>Đó là lý do tôi chọn…</i></span>
+      </div>
+      <p class="vi">👉 Nói liền mạch ~2 phút theo đúng 4 bước trên. Chọn dứt khoát ngay từ đầu, rồi đưa 2 lý do kèm ví dụ, cuối cùng giải thích vì sao không chọn 2 lựa chọn còn lại.</p>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + câu hỏi phụ</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Đề: Which format would you choose to read more this year — an e-book on a phone or tablet, a dedicated e-reader, or a printed paper book?<i>Bạn sẽ chọn định dạng nào để đọc nhiều hơn trong năm nay — sách điện tử trên điện thoại/máy tính bảng, máy đọc sách chuyên dụng, hay sách giấy in?</i></p>
+        <p class="ans">Well, out of the three options, <span class="hl">personally, I'd go for a dedicated e-reader</span>. <span class="hl">The main reason I would choose this option is that</span> it is extremely portable, so I can carry a whole library in my bag and read anywhere without lugging around heavy paper books. <span class="hl">Another advantage is</span> that a good e-reader uses a special screen that causes very little eye strain, and it lets me change the font size and highlight a passage whenever I want. <span class="hl">Compared to</span> reading an e-book on a phone or tablet, an e-reader is much better for my eyes, because a phone has a bright screen and constant notifications that keep interrupting my reading. As for a printed paper book, I do love flipping through the pages and the smell of paper, but books are bulky, they take up a lot of shelf space, and I can only carry one or two at a time. <span class="hl">Unlike those two options</span>, a dedicated e-reader gives me the comfort of real reading with the convenience of thousands of books in one light device. <span class="hl">That's why I'd choose</span> a dedicated e-reader rather than an e-book on a phone or a printed paper book.</p>
+        <p class="trans"><b>Dịch:</b> À, trong ba lựa chọn, cá nhân tôi sẽ chọn máy đọc sách chuyên dụng. Lý do chính tôi chọn phương án này là vì nó cực kỳ gọn nhẹ, nên tôi có thể mang cả một thư viện trong túi và đọc ở bất cứ đâu mà không phải vác theo những cuốn sách giấy nặng nề. Một ưu điểm khác là một chiếc máy đọc sách tốt dùng loại màn hình đặc biệt ít gây mỏi mắt, và nó cho phép tôi thay đổi cỡ chữ cũng như đánh dấu một đoạn bất cứ khi nào tôi muốn. So với việc đọc sách điện tử trên điện thoại hay máy tính bảng, máy đọc sách tốt hơn nhiều cho mắt của tôi, vì điện thoại có màn hình sáng chói và thông báo liên tục cứ làm gián đoạn việc đọc. Còn về sách giấy in, tôi rất thích lật giở các trang và mùi của giấy, nhưng sách cồng kềnh, chiếm nhiều chỗ trên kệ, và tôi chỉ có thể mang theo một hai cuốn mỗi lần. Không giống như hai lựa chọn kia, máy đọc sách chuyên dụng cho tôi cảm giác đọc thật cùng sự tiện lợi của hàng nghìn cuốn sách trong một thiết bị nhẹ. Đó là lý do tôi chọn máy đọc sách chuyên dụng thay vì đọc sách điện tử trên điện thoại hay sách giấy in.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">an e-reader</span></td><td><span class="say">(i-ri-đơ)</span><br><span class="ipa">/ˈiːriːdə(r)/</span></td><td class="pos">n</td><td class="vi">máy đọc sách điện tử</td></tr>
+            <tr><td><span class="en">portable</span></td><td><span class="say">(po-tơ-bồ)</span><br><span class="ipa">/ˈpɔːtəbl/</span></td><td class="pos">adj</td><td class="vi">dễ mang theo, gọn nhẹ</td></tr>
+            <tr><td><span class="en">eye strain</span></td><td><span class="say">(ai xtrên)</span><br><span class="ipa">/aɪ streɪn/</span></td><td class="pos">n</td><td class="vi">mỏi mắt</td></tr>
+            <tr><td><span class="en">to highlight a passage</span></td><td><span class="say">(hai-lai-t ơ pé-sịt)</span><br><span class="ipa">/ˈhaɪlaɪt ə ˈpæsɪdʒ/</span></td><td class="pos">v phr.</td><td class="vi">tô đậm / đánh dấu một đoạn</td></tr>
+            <tr><td><span class="en">to flip through pages</span></td><td><span class="say">(phlíp thru pây-chi-z)</span><br><span class="ipa">/flɪp θruː ˈpeɪdʒɪz/</span></td><td class="pos">v phr.</td><td class="vi">lật giở các trang</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: mở đầu bằng "Personally, I'd go for…" để chọn ngay, và đóng lại bằng "That's why I'd choose… rather than…" cho tròn ý.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q1. Do you think paper books will disappear in the future?<i>Bạn có nghĩ sách giấy sẽ biến mất trong tương lai không?</i></p>
+        <p class="ans">Honestly, I don't think so. E-books are convenient and portable, but many people still love flipping through the pages of a real book and building a collection on their shelves. I believe the two formats will simply <span class="hl">exist side by side</span> for a long time.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật thì tôi không nghĩ vậy. Sách điện tử tiện lợi và gọn nhẹ, nhưng nhiều người vẫn thích lật giở các trang của một cuốn sách thật và xây dựng bộ sưu tập trên kệ của họ. Tôi tin hai định dạng sẽ đơn giản là cùng tồn tại song song trong một thời gian dài.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to flip through pages</span></td><td><span class="say">(phlíp thru pây-chi-z)</span><br><span class="ipa">/flɪp θruː ˈpeɪdʒɪz/</span></td><td class="pos">v phr.</td><td class="vi">lật giở các trang</td></tr>
+            <tr><td><span class="en">to build a collection</span></td><td><span class="say">(bin-đờ ơ cơ-léc-sần)</span><br><span class="ipa">/bɪld ə kəˈlekʃn/</span></td><td class="pos">v phr.</td><td class="vi">xây dựng một bộ sưu tập</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. What kind of book do you personally prefer to read?<i>Bạn thích đọc loại sách nào?</i></p>
+        <p class="ans">It really depends on the situation. When I travel, I prefer an e-book because it's so portable, but at home I still enjoy a paper book because there's no screen glare and no eye strain. <span class="hl">In the end, it comes down to</span> comfort and where I'm reading.</p>
+        <p class="trans"><b>Dịch:</b> Điều đó thực sự tùy tình huống. Khi đi du lịch, tôi thích sách điện tử vì nó rất gọn nhẹ, nhưng ở nhà tôi vẫn thích sách giấy vì không có độ chói màn hình và không bị mỏi mắt. Cuối cùng, tất cả phụ thuộc vào sự thoải mái và nơi tôi đọc.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">a screen glare</span></td><td><span class="say">(xcrin gle-ơ)</span><br><span class="ipa">/skriːn ɡleə(r)/</span></td><td class="pos">n</td><td class="vi">độ chói của màn hình</td></tr>
+            <tr><td><span class="en">eye strain</span></td><td><span class="say">(ai xtrên)</span><br><span class="ipa">/aɪ streɪn/</span></td><td class="pos">n</td><td class="vi">mỏi mắt</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần để quen nhịp và cụm từ nối.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút theo đúng công thức <b>Choose → Reason 1 → Reason 2 → Reject</b> — ghi âm.</li>
+        <li>Thử <u>chọn một lựa chọn khác</u> (vd sách điện tử trên điện thoại hoặc sách giấy in) và bảo vệ nó — ép dùng ít nhất 4 từ ở mục 1.</li>
+        <li>Bonus: trả lời 2 câu hỏi phụ bằng thông tin thật của bạn (nói 30 giây mỗi câu).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>chọn dứt khoát</b> ngay câu đầu (Personally, I'd go for…) không?</li>
+      <li>Có đủ <b>2 lý do kèm ví dụ</b> cụ thể không?</li>
+      <li>Có <b>loại 2 phương án kia</b> bằng "Compared to…/ Unlike…/ rather than…" không?</li>
+      <li>Nói có đủ <b>~2 phút</b> và liền mạch, không dừng giữa chừng chứ?</li>
+      <li>Chọn <b>đoạn yếu nhất</b> và nói lại 1 lần cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 141 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 142 — Choosing a Way to Relax After a Stressful Day (Chọn cách thư giãn sau ngày căng thẳng). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

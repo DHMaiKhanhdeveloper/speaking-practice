@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 61 — Ôn tập tổng hợp & Thi thử</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#7c5a1055,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 61 · ÔN TẬP</span>
+  <h1>🔁 Ôn tập tổng hợp — 20 chủ đề mới</h1>
+  <p>Tổng ôn Ngày 42–60 · Pets, Fashion, Neighborhood, Movies, Cooking, các đề "Choosing…", Teamwork, WFH, Art &amp; Music, Work-life balance, Advertising, Culture, Weekend + 1 đề thi thử tổng hợp</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Ôn từ vựng trọng tâm (mục 1) — đọc lại bảng &amp; nghe phát âm</div>
+        <div><b>20'</b><br>Bốc ngẫu nhiên 3 nhóm chủ đề: luyện nhanh 1 câu hỏi Part 1 + 1 đề Part 2 + 1 đề Part 3 (mục 2)</div>
+        <div><b>15'</b><br>Tự ghi âm phần trả lời rồi nghe lại, gạch chân lỗi</div>
+        <div><b>10'</b><br>Tự chấm theo 4 tiêu chí VSTEP (mục 3)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG TRỌNG TÂM -->
+  <div class="card">
+    <h2>1. Từ vựng trọng tâm — tổng hợp 20 chủ đề</h2>
+    <div class="body">
+      <p class="vi">Từ Ngày 42 đến Ngày 60, bạn đã học 20 chủ đề mới: <b>Pets and Animals, Clothes and Fashion, Neighbors and Neighborhood, Movies and TV Shows, Cooking at Home vs Eating Out</b>, các đề Part 2 <b>Choosing a Pet / a Gift for Parents / an Online Course / a Smartphone / a Restaurant for a Celebration / a Sport to Join / a Book to Read</b>, và các đề Part 3 <b>Teamwork, Working From Home, Art &amp; Music, Balancing Work and Life, Advertising, Preserving Traditional Culture, Weekend Activities</b>. Bảng dưới đây chọn lọc ~15 cụm từ hữu ích nhất, đại diện cho tất cả các nhóm chủ đề trên.</p>
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Chủ đề</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to keep a pet</span></td><td><span class="say">(tu kip ơ pét)</span><br><span class="ipa">/tə kiːp ə pet/</span></td><td class="pos">Pets</td><td class="vi">nuôi thú cưng</td><td>Keeping a pet can teach children responsibility.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to be in fashion</span></td><td><span class="say">(tu bi in phe-sừn)</span><br><span class="ipa">/tə bi ɪn ˈfæʃn/</span></td><td class="pos">Fashion</td><td class="vi">hợp thời trang</td><td>Loose-fitting clothes are back in fashion this year.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">a close-knit community</span></td><td><span class="say">(ơ cờ-lâuz nít cơ-miu-nơ-ti)</span><br><span class="ipa">/ə kləʊs nɪt kəˈmjuːnəti/</span></td><td class="pos">Neighborhood</td><td class="vi">cộng đồng gắn kết chặt chẽ</td><td>I grew up in a close-knit community where everyone knew each other.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">a plot twist</span></td><td><span class="say">(ơ plót tuýt-x)</span><br><span class="ipa">/ə plɒt twɪst/</span></td><td class="pos">Movies</td><td class="vi">tình tiết bất ngờ</td><td>The film kept me hooked because of its unexpected plot twist.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to dine out</span></td><td><span class="say">(tu đai-n aot)</span><br><span class="ipa">/tə daɪn aʊt/</span></td><td class="pos">Cooking</td><td class="vi">đi ăn ngoài</td><td>We usually dine out on special occasions.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">low-maintenance</span></td><td><span class="say">(lâu mên-tơ-nừn-s)</span><br><span class="ipa">/ˌləʊ ˈmeɪntənəns/</span></td><td class="pos">Choosing a Pet</td><td class="vi">dễ chăm, ít tốn công</td><td>Cats are relatively low-maintenance compared to dogs.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">a thoughtful gift</span></td><td><span class="say">(ơ thọt-phồ ghíp-t)</span><br><span class="ipa">/ə ˈθɔːtfl ɡɪft/</span></td><td class="pos">Gift for Parents</td><td class="vi">món quà chu đáo, ý nghĩa</td><td>A handwritten card makes any gift feel more thoughtful.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to enroll in a course</span></td><td><span class="say">(tu in-rôl in ơ co-x)</span><br><span class="ipa">/tə ɪnˈrəʊl ɪn ə kɔːs/</span></td><td class="pos">Online Course</td><td class="vi">đăng ký khóa học</td><td>I decided to enroll in an online course to learn coding.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">value for money</span></td><td><span class="say">(vẻ-liu pho mă-ni)</span><br><span class="ipa">/ˈvæljuː fə ˈmʌni/</span></td><td class="pos">Smartphone</td><td class="vi">đáng đồng tiền bát gạo</td><td>This phone offers great value for money.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to book a table in advance</span></td><td><span class="say">(tu búc ơ tê-bồ in ợt-van-x)</span><br><span class="ipa">/tə bʊk ə ˈteɪbl ɪn ədˈvɑːns/</span></td><td class="pos">Restaurant</td><td class="vi">đặt bàn trước</td><td>It's best to book a table in advance for a celebration.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to stay in shape</span></td><td><span class="say">(tu x-tây in sêp)</span><br><span class="ipa">/tə steɪ ɪn ʃeɪp/</span></td><td class="pos">Sport</td><td class="vi">giữ dáng, giữ thể lực</td><td>Joining a sports club helps me stay in shape.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">a page-turner</span></td><td><span class="say">(ơ pêch tơ-nợ)</span><br><span class="ipa">/ə ˈpeɪdʒ ˌtɜːnə/</span></td><td class="pos">Book</td><td class="vi">cuốn sách hấp dẫn, đọc mê mải</td><td>The novel is such a page-turner that I finished it in two days.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">to work collaboratively</span></td><td><span class="say">(tu uơ-k cơ-láp-ợ-rợ-tiv-li)</span><br><span class="ipa">/tə wɜːk kəˈlæbərətɪvli/</span></td><td class="pos">Teamwork</td><td class="vi">làm việc phối hợp, cộng tác</td><td>Employees who work collaboratively often solve problems faster.</td></tr>
+        <tr><td class="num">14</td><td><span class="en">work-life balance</span></td><td><span class="say">(uơ-k lai-p ba-lừn-s)</span><br><span class="ipa">/ˈwɜːk laɪf ˈbæləns/</span></td><td class="pos">WFH / Balance</td><td class="vi">cân bằng công việc – cuộc sống</td><td>Working from home can make it harder to maintain work-life balance.</td></tr>
+        <tr><td class="num">15</td><td><span class="en">to preserve traditional values</span></td><td><span class="say">(tu prơ-zơ-v trợ-đi-sừ-nồ vẻ-liu-x)</span><br><span class="ipa">/tə prɪˈzɜːv trəˈdɪʃənl ˈvæljuːz/</span></td><td class="pos">Culture</td><td class="vi">gìn giữ giá trị truyền thống</td><td>Festivals help preserve traditional values for younger generations.</td></tr>
+      </table>
+      <p class="vi">👉 Ngoài ra, đừng quên các cụm liên quan đến <b>Art &amp; Music</b> (a form of self-expression), <b>Advertising</b> (to influence consumer behaviour) và <b>Weekend Activities</b> (to unwind/to recharge) — đã học chi tiết ở các ngày tương ứng.</p>
+    </div>
+  </div>
+
+  <!-- 2. MINI TEST -->
+  <div class="card">
+    <h2>2. Mini Test — bốc ngẫu nhiên Part 1 / Part 2 / Part 3</h2>
+    <div class="body">
+      <p class="vi"><b>📌 Cách làm:</b> Chuẩn bị nhẩm ý trong 1 phút cho mỗi câu, sau đó nói to và ghi âm. Chỉ xem đáp án mẫu <i>sau khi</i> đã tự trả lời.</p>
+
+      <div class="q">
+        <p class="ques">Part 1: Do you have any pets, or would you like to have one?<i>Bạn có nuôi thú cưng không, hay bạn có muốn nuôi một con không?</i></p>
+        <p class="ans">I don't currently have a pet, but I'd love to <span class="hl">keep a</span> dog someday. Growing up, my family always had a cat, and I really enjoyed <span class="hl">taking care of</span> it. Pets make a house feel warmer, and I think having one would help me relax after a long day at work.</p>
+        <p class="trans"><b>Dịch:</b> Hiện tại tôi không nuôi thú cưng nào, nhưng tôi rất muốn nuôi một chú chó vào một ngày nào đó. Khi lớn lên, gia đình tôi luôn nuôi một con mèo, và tôi thực sự thích chăm sóc nó. Thú cưng khiến ngôi nhà cảm thấy ấm áp hơn, và tôi nghĩ việc nuôi một con sẽ giúp tôi thư giãn sau một ngày làm việc dài.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to keep a dog</span></td><td><span class="say">(tu kip ơ đóg)</span><br><span class="ipa">/tə kiːp ə dɒɡ/</span></td><td class="pos">v phr.</td><td class="vi">nuôi chó</td></tr>
+            <tr><td><span class="en">to take care of</span></td><td><span class="say">(tu tếk ke-ợ ov)</span><br><span class="ipa">/tə teɪk keər əv/</span></td><td class="pos">v phr.</td><td class="vi">chăm sóc</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Part 2: Describe a smartphone you would like to buy. You should say: what its features are, why you would choose it, and explain how it would help you.<i>Mô tả một chiếc điện thoại thông minh bạn muốn mua. Bạn nên nói: tính năng của nó là gì, vì sao bạn chọn nó, và giải thích nó sẽ giúp ích cho bạn như thế nào.</i></p>
+        <p class="ans"><span class="hl">If I had to pick one</span>, I would choose a mid-range smartphone with a great camera and long battery life. <span class="hl">The main reason</span> I'd go for this model is that it offers excellent <span class="hl">value for money</span> — it has almost the same performance as flagship phones but costs much less. <span class="hl">What's more</span>, its camera would let me take high-quality photos for my travel blog, and the long battery life means I wouldn't have to charge it constantly during busy days. <span class="hl">Compared to</span> more expensive flagship models, this phone gives me everything I actually need without paying extra for features I'd rarely use. <span class="hl">That's why I'd choose</span> this smartphone over the others.</p>
+        <p class="trans"><b>Dịch:</b> Nếu phải chọn một, tôi sẽ chọn một chiếc điện thoại thông minh tầm trung với camera tốt và thời lượng pin lâu. Lý do chính tôi chọn mẫu này là vì nó mang lại giá trị đáng đồng tiền — hiệu năng gần như tương đương điện thoại cao cấp nhưng giá thấp hơn nhiều. Hơn nữa, camera của nó sẽ giúp tôi chụp ảnh chất lượng cao cho blog du lịch của mình, và pin lâu nghĩa là tôi không phải sạc liên tục vào những ngày bận rộn. So với các mẫu cao cấp đắt tiền hơn, chiếc điện thoại này mang lại mọi thứ tôi thực sự cần mà không phải trả thêm cho những tính năng tôi hiếm khi dùng. Đó là lý do tôi chọn chiếc điện thoại này thay vì những chiếc khác.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">value for money</span></td><td><span class="say">(vẻ-liu pho mă-ni)</span><br><span class="ipa">/ˈvæljuː fə ˈmʌni/</span></td><td class="pos">n phr.</td><td class="vi">đáng đồng tiền bát gạo</td></tr>
+            <tr><td><span class="en">a flagship model</span></td><td><span class="say">(ơ phláeg-síp mó-đồ)</span><br><span class="ipa">/ə ˈflæɡʃɪp ˈmɒdl/</span></td><td class="pos">n phr.</td><td class="vi">mẫu cao cấp nhất</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Part 3: How can people achieve a good balance between work and life?<i>Làm thế nào con người có thể đạt được sự cân bằng tốt giữa công việc và cuộc sống?</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> achieving a good work-life balance, I believe it starts with setting clear boundaries between working hours and personal time. <span class="hl">One of the main reasons</span> people struggle with this is that technology allows work to follow them home, so emails and messages keep coming even after office hours. <span class="hl">For instance,</span> someone who checks work emails late at night rarely gets proper rest, which affects both their health and productivity. <span class="hl">Another point worth mentioning is</span> that employers also play a role — companies that encourage reasonable working hours and flexible schedules help employees recharge and stay motivated. <span class="hl">Moreover,</span> individuals should make time for hobbies, exercise, and family, since these activities relieve stress and prevent burnout. <span class="hl">To sum up,</span> a good balance requires effort from both employees and employers, and without it, people risk long-term exhaustion despite short-term productivity gains.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến việc đạt được sự cân bằng công việc - cuộc sống tốt, tôi tin điều đó bắt đầu từ việc thiết lập ranh giới rõ ràng giữa giờ làm việc và thời gian cá nhân. Một trong những lý do chính khiến mọi người gặp khó khăn với điều này là công nghệ cho phép công việc đi theo họ về nhà, nên email và tin nhắn vẫn tiếp tục đến ngay cả sau giờ làm. Chẳng hạn, một người kiểm tra email công việc vào đêm khuya hiếm khi được nghỉ ngơi đúng nghĩa, điều này ảnh hưởng đến cả sức khỏe lẫn năng suất của họ. Một điểm khác đáng nhắc đến là người sử dụng lao động cũng đóng vai trò quan trọng — các công ty khuyến khích giờ làm hợp lý và lịch trình linh hoạt giúp nhân viên hồi phục năng lượng và giữ động lực. Hơn nữa, mỗi cá nhân nên dành thời gian cho sở thích, tập thể dục và gia đình, vì những hoạt động này giúp giảm căng thẳng và ngăn ngừa kiệt sức. Tóm lại, một sự cân bằng tốt đòi hỏi nỗ lực từ cả nhân viên lẫn người sử dụng lao động, và nếu thiếu nó, con người có nguy cơ kiệt sức lâu dài dù năng suất ngắn hạn có thể tăng.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to set boundaries</span></td><td><span class="say">(tu xét bao-đờ-ri-x)</span><br><span class="ipa">/tə set ˈbaʊndriz/</span></td><td class="pos">v phr.</td><td class="vi">thiết lập ranh giới</td></tr>
+            <tr><td><span class="en">to recharge</span></td><td><span class="say">(tu ri-chạ-ch)</span><br><span class="ipa">/tə riːˈtʃɑːdʒ/</span></td><td class="pos">v</td><td class="vi">hồi phục năng lượng</td></tr>
+            <tr><td><span class="en">burnout</span></td><td><span class="say">(bơ-nao-t)</span><br><span class="ipa">/ˈbɜːnaʊt/</span></td><td class="pos">n</td><td class="vi">tình trạng kiệt sức</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-3 = Point 1 (boundaries &amp; technology), câu 4 = Point 2 (vai trò công ty), câu 5 = Point 3 (vai trò cá nhân), câu 6 = Kết. Bài mẫu ~1.5 phút khi đọc với tốc độ vừa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TỰ CHẤM -->
+  <div class="card">
+    <h2>3. Tự chấm theo 4 tiêu chí VSTEP</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>Tiêu chí</th><th>Thang 1–5</th><th>Cách tự đánh giá</th></tr>
+        <tr><td class="en">Grammar</td><td class="num">1–5</td><td class="vi">1–2: nhiều lỗi ngữ pháp cơ bản làm khó hiểu; 3: lỗi nhỏ nhưng không cản trở; 4–5: câu đa dạng (mệnh đề quan hệ, so sánh, câu điều kiện), gần như không lỗi.</td></tr>
+        <tr><td class="en">Vocabulary</td><td class="num">1–5</td><td class="vi">1–2: từ vựng lặp lại, đơn giản; 3: đủ dùng nhưng chưa linh hoạt; 4–5: dùng đúng từ vựng của cả 20 chủ đề, cụm từ chức năng đa dạng, tự nhiên.</td></tr>
+        <tr><td class="en">Pronunciation</td><td class="num">1–5</td><td class="vi">1–2: khó nghe, sai trọng âm nhiều; 3: hiểu được nhưng còn ngập ngừng, sai âm cuối; 4–5: rõ ràng, đúng trọng âm câu/từ, ngữ điệu tự nhiên.</td></tr>
+        <tr><td class="en">Fluency &amp; Coherence</td><td class="num">1–5</td><td class="vi">1–2: ngắt quãng nhiều, mất mạch ý; 3: nói được liên tục nhưng còn "ừm", lặp ý; 4–5: chuyển ý mượt giữa các phần Part 1/2/3, không cần dừng lâu.</td></tr>
+      </table>
+      <p class="vi">👉 Nghe lại bản ghi âm cả 3 câu vừa làm, tự cho điểm từng tiêu chí, rồi ghi ra <b>3 điểm cụ thể cần cải thiện</b> trước khi bước sang giai đoạn học tiếp theo.</p>
+    </div>
+  </div>
+
+  <!-- 4. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tổng ôn 20 chủ đề (Ngày 42–60) &amp; mẹo ôn tập ngắt quãng</h3>
+    <ul>
+      <li>Với mỗi chủ đề trong 20 chủ đề, bạn có thể <b>nói liền mạch ít nhất 3 câu</b> mà không cần nhìn tài liệu không?</li>
+      <li>Đã nhớ và dùng đúng <b>10–15 cụm từ trọng tâm</b> ở mục 1 trong bài nói của mình chưa?</li>
+      <li>Với đề Part 2 dạng "Choosing…", có nhớ đúng <b>cấu trúc 4 bước</b> (Choose → Reason 1 → Reason 2 → Reject) không?</li>
+      <li>Với đề Part 3, có triển khai đủ <b>Point → Explain → Example</b> cho từng ý không?</li>
+      <li>Có canh được thời gian: Part 1 ~20–30 giây, Part 2 ~2 phút, Part 3 ~1.5–2 phút không?</li>
+      <li><b>Spaced repetition:</b> ôn lại bảng từ vựng của Ngày 61 sau 1 ngày, sau 3 ngày, rồi sau 7 ngày — mỗi lần chỉ mất 5–10 phút nhưng giúp từ vựng "dính" lâu hơn nhiều so với học dồn một lần.</li>
+      <li>Ghi chú lại 3–5 chủ đề bạn thấy <b>yếu nhất</b> trong 20 chủ đề để ưu tiên ôn lại trước khi thi thật.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 61 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    🎉 Chúc mừng bạn đã hoàn thành trọn vẹn 61 ngày đầu tiên! Hành trình chưa dừng lại đâu — mai là Ngày 62 — Reading Habits, mở đầu Giai đoạn 6 với 39 chủ đề mới hướng tới cột mốc 100 ngày. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

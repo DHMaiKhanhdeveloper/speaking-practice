@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 65 — Volunteering</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#0f4c3d55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 65 · PART 1</span>
+  <h1>🤝 Volunteering — Hoạt động tình nguyện</h1>
+  <p>Tuần 10 · Social Interaction · Mục tiêu: trả lời tự nhiên 6 câu hỏi về hoạt động tình nguyện</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc câu hỏi + câu mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự trả lời 6 câu &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 2 câu yếu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 14 mục)</h2>
+    <div class="body">
+      <button id="loopAllVocab1" class="replabel" type="button" style="background:#22c55e">🔁 Lặp toàn bộ 14 từ vựng (Anh + nghĩa)</button>
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">volunteer</span></td><td><span class="say">(vo lần ti ơ)</span><br><span class="ipa">/ˌvɒlənˈtɪə/</span></td><td class="pos">n / v</td><td class="vi">tình nguyện viên / làm tình nguyện</td><td>She decided to volunteer at a local shelter.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">volunteer work</span></td><td><span class="say">(vo lần ti ơ guơk)</span><br><span class="ipa">/ˌvɒlənˈtɪə wɜːk/</span></td><td class="pos">n phr.</td><td class="vi">công việc tình nguyện</td><td>I did some volunteer work last summer.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">charity</span></td><td><span class="say">(cheo rơ ti)</span><br><span class="ipa">/ˈtʃærəti/</span></td><td class="pos">n</td><td class="vi">tổ chức từ thiện</td><td>We donated some clothes to a local charity.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">to raise money/funds</span></td><td><span class="say">(rết mân ni/phăn ds)</span><br><span class="ipa">/reɪz ˈmʌni/, /reɪz fʌndz/</span></td><td class="pos">v phr.</td><td class="vi">gây quỹ</td><td>The event raised funds for flood victims.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">community service</span></td><td><span class="say">(cơ miu nơ ti xơ vít)</span><br><span class="ipa">/kəˈmjuːnəti ˈsɜːvɪs/</span></td><td class="pos">n phr.</td><td class="vi">hoạt động phục vụ cộng đồng</td><td>Students are required to complete some community service.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to give back to society</span></td><td><span class="say">(ghi véc tu xơ xai ơ ti)</span><br><span class="ipa">/ɡɪv bæk tə səˈsaɪəti/</span></td><td class="pos">v phr.</td><td class="vi">đóng góp lại cho xã hội</td><td>I want to give back to society once I have a stable job.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">underprivileged</span></td><td><span class="say">(ăn đơ pri vơ lích)</span><br><span class="ipa">/ˌʌndəˈprɪvəlɪdʒd/</span></td><td class="pos">adj</td><td class="vi">kém may mắn, thiệt thòi</td><td>The charity supports underprivileged children in rural areas.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to make a difference</span></td><td><span class="say">(mếch ơ đi phơ rần)</span><br><span class="ipa">/meɪk ə ˈdɪfrəns/</span></td><td class="pos">v phr.</td><td class="vi">tạo ra sự khác biệt (tích cực)</td><td>Even small actions can make a difference.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">rewarding</span></td><td><span class="say">(rơ guo ding)</span><br><span class="ipa">/rɪˈwɔːdɪŋ/</span></td><td class="pos">adj</td><td class="vi">đem lại nhiều ý nghĩa/giá trị</td><td>Volunteering can be a really rewarding experience.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">non-profit organization</span></td><td><span class="say">(non pro phít o gơ nai zây sừn)</span><br><span class="ipa">/ˌnɒn ˈprɒfɪt ˌɔːɡənaɪˈzeɪʃn/</span></td><td class="pos">n phr.</td><td class="vi">tổ chức phi lợi nhuận</td><td>I work part-time for a non-profit organization.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">to lend a hand</span></td><td><span class="say">(len đơ hen)</span><br><span class="ipa">/lend ə hænd/</span></td><td class="pos">v phr.</td><td class="vi">giúp đỡ, ra tay giúp</td><td>Neighbors often lend a hand during difficult times.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">campaign</span></td><td><span class="say">(kem pên)</span><br><span class="ipa">/kæmˈpeɪn/</span></td><td class="pos">n</td><td class="vi">chiến dịch</td><td>We joined a campaign to clean up the river.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">selfless</span></td><td><span class="say">(xen lít)</span><br><span class="ipa">/ˈselfləs/</span></td><td class="pos">adj</td><td class="vi">vị tha, không vụ lợi</td><td>Volunteers are usually very selfless people.</td></tr>
+        <tr><td class="num">14</td><td><span class="en">sense of fulfillment</span></td><td><span class="say">(xen sờv phun phin mần)</span><br><span class="ipa">/sens əv fʊlˈfɪlmənt/</span></td><td class="pos">n phr.</td><td class="vi">cảm giác mãn nguyện</td><td>Helping others gives me a real sense of fulfillment.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. CỤM CHỨC NĂNG -->
+  <div class="card">
+    <h2>2. Cụm "câu giờ" &amp; nêu ý kiến (dùng đi dùng lại)</h2>
+    <div class="body">
+      <div class="chips">
+        <span>Well, to be fair,…<i>À, công bằng mà nói,…</i></span>
+        <span>Frankly speaking,…<i>Nói thẳng ra thì,…</i></span>
+        <span>I'd like to think…<i>Tôi muốn nghĩ rằng…</i></span>
+        <span>Besides,…<i>Bên cạnh đó,…</i></span>
+        <span>In particular,…<i>Đặc biệt là,…</i></span>
+        <span>A good example would be…<i>Một ví dụ điển hình là…</i></span>
+        <span>…, I believe.<i>…, tôi tin là vậy.</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Point</b>Trả lời thẳng câu hỏi</span>
+        <span><b>Explain</b>Giải thích / lý do</span>
+        <span><b>Example</b>Ví dụ cụ thể</span>
+      </div>
+      <p class="vi">👉 Mọi câu trả lời nên đi theo công thức trên, dài 2–4 câu. Đừng trả lời "Yes/No" rồi dừng.</p>
+    </div>
+  </div>
+
+  <!-- 3. CÂU HỎI + MẪU -->
+  <div class="card">
+    <h2>3. Câu hỏi thường gặp + câu trả lời mẫu</h2>
+    <div class="body">
+      <button id="loopAllQA" class="replabel" type="button" style="background:#22c55e">🔁 Lặp toàn bộ 6 câu hỏi + trả lời mẫu</button>
+
+      <div class="q">
+        <p class="ques">Q1. Have you ever done any volunteer work?<i>Bạn đã bao giờ làm công việc tình nguyện chưa?</i></p>
+        <p class="ans">Yes, I have. Last year, I joined a <span class="hl">volunteer</span> group that helped clean up a local beach. It was tiring, but it felt really <span class="hl">rewarding</span> to see the difference we made in just one day.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, tôi đã từng làm. Năm ngoái, tôi tham gia một nhóm tình nguyện dọn dẹp một bãi biển địa phương. Việc đó khá mệt, nhưng cảm giác rất ý nghĩa khi thấy sự khác biệt chúng tôi tạo ra chỉ trong một ngày.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">volunteer</span></td><td><span class="say">(vo lần ti ơ)</span><br><span class="ipa">/ˌvɒlənˈtɪə/</span></td><td class="pos">n / v</td><td class="vi">tình nguyện viên / làm tình nguyện</td></tr>
+            <tr><td><span class="en">rewarding</span></td><td><span class="say">(rơ guo ding)</span><br><span class="ipa">/rɪˈwɔːdɪŋ/</span></td><td class="pos">adj</td><td class="vi">đem lại nhiều ý nghĩa</td></tr>
+            <tr><td><span class="en">to make a difference</span></td><td><span class="say">(mếch ơ đi phơ rần)</span><br><span class="ipa">/meɪk ə ˈdɪfrəns/</span></td><td class="pos">v phr.</td><td class="vi">tạo ra sự khác biệt</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: kể một hoạt động cụ thể (ở đâu, làm gì, cảm giác) thay vì chỉ nói "Yes, I have".</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. What kinds of volunteer activities are popular in your country?<i>Ở nước bạn, những hoạt động tình nguyện nào phổ biến?</i></p>
+        <p class="ans">There are quite a few. Many young people join <span class="hl">charity</span> events to <span class="hl">raise funds for underprivileged children</span>, while others take part in community service like planting trees or teaching in rural areas.</p>
+        <p class="trans"><b>Dịch:</b> Có khá nhiều loại hoạt động. Nhiều bạn trẻ tham gia các sự kiện từ thiện để gây quỹ cho trẻ em kém may mắn, trong khi những người khác tham gia phục vụ cộng đồng như trồng cây hoặc dạy học ở vùng nông thôn.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">charity</span></td><td><span class="say">(cheo rơ ti)</span><br><span class="ipa">/ˈtʃærəti/</span></td><td class="pos">n</td><td class="vi">tổ chức từ thiện</td></tr>
+            <tr><td><span class="en">underprivileged</span></td><td><span class="say">(ăn đơ pri vơ lích)</span><br><span class="ipa">/ˌʌndəˈprɪvəlɪdʒd/</span></td><td class="pos">adj</td><td class="vi">kém may mắn</td></tr>
+            <tr><td><span class="en">community service</span></td><td><span class="say">(cơ miu nơ ti xơ vít)</span><br><span class="ipa">/kəˈmjuːnəti ˈsɜːvɪs/</span></td><td class="pos">n phr.</td><td class="vi">phục vụ cộng đồng</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q3. Why do you think people choose to volunteer?<i>Bạn nghĩ tại sao mọi người lại chọn làm tình nguyện?</i></p>
+        <p class="ans">I think most people volunteer because they want to <span class="hl">give back to society</span> and help those in need. For others, it's also a way to gain new experience, meet like-minded people, and feel a <span class="hl">sense of fulfillment</span>.</p>
+        <p class="trans"><b>Dịch:</b> Tôi nghĩ hầu hết mọi người làm tình nguyện vì họ muốn đóng góp lại cho xã hội và giúp đỡ những người cần giúp đỡ. Với những người khác, đó cũng là cách để có thêm kinh nghiệm mới, gặp gỡ những người có cùng chí hướng, và cảm nhận sự mãn nguyện.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to give back to society</span></td><td><span class="say">(ghi véc tu xơ xai ơ ti)</span><br><span class="ipa">/ɡɪv bæk tə səˈsaɪəti/</span></td><td class="pos">v phr.</td><td class="vi">đóng góp lại cho xã hội</td></tr>
+            <tr><td><span class="en">sense of fulfillment</span></td><td><span class="say">(xen sờv phun phin mần)</span><br><span class="ipa">/sens əv fʊlˈfɪlmənt/</span></td><td class="pos">n phr.</td><td class="vi">cảm giác mãn nguyện</td></tr>
+            <tr><td><span class="en">like-minded</span></td><td><span class="say">(lai main đít)</span><br><span class="ipa">/ˌlaɪkˈmaɪndɪd/</span></td><td class="pos">adj</td><td class="vi">cùng chí hướng</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: đưa ra 2 lý do khác nhau (vì người khác / vì bản thân) để câu trả lời đầy đủ hơn.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q4. Would you like to volunteer abroad someday?<i>Bạn có muốn đi tình nguyện ở nước ngoài vào một lúc nào đó không?</i></p>
+        <p class="ans">Yes, definitely. I've always wanted to join an <span class="hl">international volunteer campaign</span>, maybe teaching English or helping build schools in a developing country. It would be a great way to <span class="hl">lend a hand</span> while also learning about a new culture.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, chắc chắn rồi. Tôi luôn muốn tham gia một chiến dịch tình nguyện quốc tế, có thể là dạy tiếng Anh hoặc giúp xây trường học ở một nước đang phát triển. Đó sẽ là cách tuyệt vời để giúp đỡ trong khi cũng tìm hiểu về một nền văn hóa mới.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">campaign</span></td><td><span class="say">(kem pên)</span><br><span class="ipa">/kæmˈpeɪn/</span></td><td class="pos">n</td><td class="vi">chiến dịch</td></tr>
+            <tr><td><span class="en">to lend a hand</span></td><td><span class="say">(len đơ hen)</span><br><span class="ipa">/lend ə hænd/</span></td><td class="pos">v phr.</td><td class="vi">giúp đỡ, ra tay giúp</td></tr>
+            <tr><td><span class="en">developing country</span></td><td><span class="say">(đi vê lơ ping căn tri)</span><br><span class="ipa">/dɪˈveləpɪŋ ˈkʌntri/</span></td><td class="pos">n phr.</td><td class="vi">nước đang phát triển</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q5. Do you think schools should require students to do volunteer work?<i>Bạn có nghĩ trường học nên bắt buộc học sinh làm tình nguyện không?</i></p>
+        <p class="ans">I think it's a good idea, to some extent. Requiring a small amount of volunteer work could teach students to be <span class="hl">more selfless and responsible</span>. However, it shouldn't be too demanding, or it might <span class="hl">feel like a burden</span> rather than something meaningful.</p>
+        <p class="trans"><b>Dịch:</b> Tôi nghĩ đó là một ý hay, ở một mức độ nào đó. Việc yêu cầu một lượng nhỏ công việc tình nguyện có thể dạy học sinh trở nên vị tha và có trách nhiệm hơn. Tuy nhiên, không nên đòi hỏi quá nhiều, nếu không nó sẽ giống như một gánh nặng hơn là điều gì đó ý nghĩa.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">selfless</span></td><td><span class="say">(xen lít)</span><br><span class="ipa">/ˈselfləs/</span></td><td class="pos">adj</td><td class="vi">vị tha</td></tr>
+            <tr><td><span class="en">burden</span></td><td><span class="say">(bơ đừn)</span><br><span class="ipa">/ˈbɜːdn/</span></td><td class="pos">n</td><td class="vi">gánh nặng</td></tr>
+            <tr><td><span class="en">to some extent</span></td><td><span class="say">(tu xăm ếch xten)</span><br><span class="ipa">/tə sʌm ɪkˈstent/</span></td><td class="pos">adv phr.</td><td class="vi">ở một mức độ nào đó</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q6. What was the most memorable volunteering experience you've had (or would like to have)?<i>Trải nghiệm tình nguyện đáng nhớ nhất bạn từng có (hoặc muốn có) là gì?</i></p>
+        <p class="ans">The most memorable one for me was <span class="hl">volunteering at an orphanage</span> during Tet holiday. We organized games and gave out small gifts to the children, and seeing their smiles made me realize how such a small act can <span class="hl">truly make a difference</span>.</p>
+        <p class="trans"><b>Dịch:</b> Trải nghiệm đáng nhớ nhất với tôi là làm tình nguyện tại một trại trẻ mồ côi vào dịp Tết. Chúng tôi tổ chức trò chơi và tặng những món quà nhỏ cho các em, và nhìn thấy nụ cười của các em khiến tôi nhận ra một hành động nhỏ như vậy có thể thực sự tạo nên sự khác biệt.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">orphanage</span></td><td><span class="say">(o phơ nít)</span><br><span class="ipa">/ˈɔːfənɪdʒ/</span></td><td class="pos">n</td><td class="vi">trại trẻ mồ côi</td></tr>
+            <tr><td><span class="en">to make a difference</span></td><td><span class="say">(mếch ơ đi phơ rần)</span><br><span class="ipa">/meɪk ə ˈdɪfrəns/</span></td><td class="pos">v phr.</td><td class="vi">tạo ra sự khác biệt</td></tr>
+            <tr><td><span class="en">to organize</span></td><td><span class="say">(o gơ nai)</span><br><span class="ipa">/ˈɔːɡənaɪz/</span></td><td class="pos">v</td><td class="vi">tổ chức</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: kể một câu chuyện cụ thể (thời gian, địa điểm, cảm xúc) sẽ giúp câu trả lời sinh động và đáng nhớ hơn.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to từng câu mẫu 1 lần để quen cách nói.</li>
+        <li><b>Tắt câu mẫu</b>, tự trả lời lại cả 6 câu bằng <u>thông tin thật của bạn</u> — ghi âm.</li>
+        <li>Mỗi câu nói 2–4 câu, ép dùng ít nhất 3 từ vựng ở mục 1.</li>
+        <li>Bonus: tự nghĩ thêm 1 câu — <i>"Describe a charity you admire and why."</i> (nói 30 giây).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. NGHE LẠI -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có dùng đủ công thức <b>Point → Explain → Example</b> không?</li>
+      <li>Có câu nào bị cụt (chỉ Yes/No) không? → nói lại cho dài hơn.</li>
+      <li>Phát âm đúng âm cuối <b>-s</b> (charities, campaigns) và <b>-ed</b> chưa?</li>
+      <li>Có ngập ngừng quá lâu không? → dùng cụm "câu giờ" ở mục 2.</li>
+      <li>Chọn <b>2 câu yếu nhất</b> và nói lại 1 lần nữa cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 65 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 66 — Birthdays and Celebrations. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Nút lặp TOÀN BỘ mục 3 (6 câu hỏi + trả lời mẫu), đọc nối tiếp: Q1,A1,Q2,A2,... */
+(function(){
+  const btn = document.getElementById('loopAllQA');
+  if(!btn) return;
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const texts = [];
+    document.querySelectorAll('.card .q').forEach(q=>{
+      const ques = q.querySelector('.ques');
+      const ans = q.querySelector('.ans');
+      if(ques){
+        const raw = (ques.firstChild && ques.firstChild.nodeType===3) ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+        texts.push(raw.replace(/^Q\d+\.\s*/,'').trim());
+      }
+      if(ans) texts.push(ans.textContent.trim());
+    });
+    loopEnglishSeq(texts, btn);
+  });
+})();
+
+/* Nút lặp TOÀN BỘ mục 1 (từ vựng), đọc từ tiếng Anh rồi nghĩa tiếng Việt */
+(function(){
+  const btn = document.getElementById('loopAllVocab1');
+  if(!btn) return;
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const pairs = [];
+    document.querySelectorAll('table.main tr').forEach(tr=>{
+      if(tr.querySelector('th')) return;
+      const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+      if(en && vi) pairs.push({en: en.textContent.trim(), vi: vi.textContent.trim()});
+    });
+    loopPairs(pairs, btn);
+  });
+})();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

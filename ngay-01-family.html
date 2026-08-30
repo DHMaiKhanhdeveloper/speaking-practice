@@ -40,6 +40,9 @@
   .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
   .q .vocab b{color:var(--accent)}
   .q .vocab em{color:var(--muted);font-style:normal}
+  .stress-line{font-size:15.5px;line-height:2.1;background:#0b1324;border:1px dashed var(--warn);border-radius:8px;padding:12px 14px;margin:10px 0 0;color:var(--ink)}
+  .stress-line .str{color:var(--warn);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .stress-line .lbl{display:block;color:var(--warn);font-weight:700;margin-bottom:6px;font-size:13px}
   table.vtab{margin-top:8px;font-size:13px}
   table.vtab th{font-size:12px;padding:6px 8px}
   table.vtab td{padding:6px 8px}
@@ -80,6 +83,9 @@
   .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
   .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+  body.hide-en .en, body.hide-en .ans, body.hide-en .ques{filter:blur(6px);transition:filter .15s}
+  body.hide-en .en:hover, body.hide-en .ans:hover, body.hide-en .ques:hover{filter:blur(0)}
+  #hideEnBtn.on{background:#f472b6;color:#0b1324;font-weight:700}
 </style>
 </head>
 <body>
@@ -96,6 +102,8 @@
   <button data-loop="5">×5</button>
   <button data-loop="0" class="on">∞</button>
   <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <button id="hideEnBtn" type="button">🙈 Che tiếng Anh</button>
 </div>
 <header>
   <span class="tag">NGÀY 1 · PART 1</span>
@@ -172,60 +180,71 @@
 
       <div class="q">
         <p class="ques">Q1. Can you tell me a little about your family?<i>Bạn có thể kể đôi chút về gia đình mình không?</i></p>
-        <p class="ans">Sure. <span class="hl">I come from a close-knit family of four</span> — my parents, my younger brother and me. We're not a big family, but <span class="hl">we get along really well</span> and we usually have dinner together every evening, which I really enjoy.</p>
-        <p class="trans"><b>Dịch:</b> Vâng. Tôi sinh ra trong một gia đình gắn bó gồm bốn người — bố mẹ tôi, em trai tôi và tôi. Gia đình tôi không lớn, nhưng chúng tôi rất hòa thuận và thường ăn tối cùng nhau mỗi tối, điều mà tôi rất thích.</p>
+        <p class="ans">Sure. <span class="hl">I come from a family of four</span>: my parents, my brother, and myself. <span class="hl">I was raised in a loving and close-knit family</span>. I always look forward to the weekends because <span class="hl">we usually have dinner together</span>, which I really enjoy.</p>
+        <p class="trans"><b>Dịch:</b> Vâng. Tôi sinh ra trong một gia đình bốn người: bố mẹ tôi, anh trai tôi, và tôi. Tôi được nuôi dạy trong một gia đình yêu thương và gắn bó. Tôi luôn mong chờ đến cuối tuần vì chúng tôi thường ăn tối cùng nhau, điều mà tôi rất thích.</p>
         <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
           <table class="vtab">
             <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
             <tr><td><span class="en">a family of four</span></td><td><span class="say">(ơ fa-mơ-li ờv fo)</span><br><span class="ipa">/ə ˈfæməli əv fɔː/</span></td><td class="pos">n phr.</td><td class="vi">gia đình 4 người</td></tr>
+            <tr><td><span class="en">to be raised in</span></td><td><span class="say">(tu bi rêizd in)</span><br><span class="ipa">/tə bi reɪzd ɪn/</span></td><td class="pos">v phr.</td><td class="vi">được nuôi dạy trong</td></tr>
+            <tr><td><span class="en">loving</span></td><td><span class="say">(lơ-vinh)</span><br><span class="ipa">/ˈlʌvɪŋ/</span></td><td class="pos">adj</td><td class="vi">yêu thương</td></tr>
             <tr><td><span class="en">close-knit</span></td><td><span class="say">(khờ lố nịt)</span><br><span class="ipa">/ˌkləʊs ˈnɪt/</span></td><td class="pos">adj</td><td class="vi">gắn bó</td></tr>
-            <tr><td><span class="en">get along well</span></td><td><span class="say">(ghét ơ long oeo)</span><br><span class="ipa">/ɡet əˈlɒŋ wel/</span></td><td class="pos">phr.v</td><td class="vi">hòa thuận</td></tr>
+            <tr><td><span class="en">look forward to</span></td><td><span class="say">(lúc fo-ọt tu)</span><br><span class="ipa">/lʊk ˈfɔːwəd tə/</span></td><td class="pos">phr.v</td><td class="vi">mong chờ, mong đợi</td></tr>
             <tr><td><span class="en">have dinner together</span></td><td><span class="say">(heo đin-nơ tu-ghe-đơ)</span><br><span class="ipa">/hæv ˈdɪnə təˈɡeðə/</span></td><td class="pos">v phr.</td><td class="vi">ăn tối cùng nhau</td></tr>
           </table>
         </div>
-        <p class="note">Mẹo: mở đầu bằng số thành viên + tính từ mô tả (close-knit / small / big).</p>
+        <p class="note">Mẹo: mở đầu bằng số thành viên + tính từ mô tả (close-knit / loving / small / big).</p>
+        <p class="stress-line"><span class="lbl">🎯 Trọng âm khi shadowing (từ gạch chân = nhấn to, kéo dài, cao giọng; các từ nhỏ như a/of/and/to/in đọc nhẹ, lướt nhanh):</span>
+          <b class="str">Sure</b>. I <b class="str">come</b> from a <b class="str">fam</b>ily of <b class="str">four</b>: my <b class="str">par</b>ents, my <b class="str">broth</b>er, and my<b class="str">self</b>. I was <b class="str">raised</b> in a <b class="str">lov</b>ing and <b class="str">close</b>-<b class="str">knit</b> <b class="str">fam</b>ily. I <b class="str">al</b>ways <b class="str">look</b> <b class="str">for</b>ward to the <b class="str">week</b>ends because we <b class="str">u</b>sually have <b class="str">din</b>ner to<b class="str">geth</b>er, which I <b class="str">re</b>ally en<b class="str">joy</b>.</p>
       </div>
 
       <div class="q">
         <p class="ques">Q2. Who are you closest to in your family?<i>Bạn thân nhất với ai trong gia đình?</i></p>
-        <p class="ans">I'd say <span class="hl">I'm closest to my mother</span>. She's very supportive and easy to talk to, so <span class="hl">whenever I have a problem, I always go to her first</span>. For example, she helped me a lot when I was choosing my career.</p>
-        <p class="trans"><b>Dịch:</b> Tôi cho rằng tôi thân nhất với mẹ. Mẹ rất hay ủng hộ và dễ trò chuyện, nên mỗi khi gặp vấn đề, tôi luôn tìm đến mẹ đầu tiên. Ví dụ, mẹ đã giúp tôi rất nhiều khi tôi chọn nghề nghiệp.</p>
+        <p class="ans">I'd say <span class="hl">I'm closest to my mother</span>. <span class="hl">We talk about everything and share our secrets</span>. Whenever I have problems with my career, <span class="hl">she always supports and encourages me to keep going</span>.</p>
+        <p class="trans"><b>Dịch:</b> Tôi cho rằng tôi thân nhất với mẹ. Chúng tôi nói chuyện về mọi thứ và chia sẻ những bí mật của nhau. Bất cứ khi nào tôi gặp vấn đề trong sự nghiệp, mẹ luôn ủng hộ và động viên tôi tiếp tục cố gắng.</p>
         <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
           <table class="vtab">
             <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
             <tr><td><span class="en">closest to</span></td><td><span class="say">(clâu-sịt tu)</span><br><span class="ipa">/ˈkləʊsɪst tə/</span></td><td class="pos">adj</td><td class="vi">thân nhất với</td></tr>
-            <tr><td><span class="en">supportive</span></td><td><span class="say">(sơ pót tịv)</span><br><span class="ipa">/səˈpɔːtɪv/</span></td><td class="pos">adj</td><td class="vi">hay ủng hộ</td></tr>
-            <tr><td><span class="en">easy to talk to</span></td><td><span class="say">(i-di tu tóc tu)</span><br><span class="ipa">/ˈiːzi tə tɔːk tə/</span></td><td class="pos">adj phr.</td><td class="vi">dễ trò chuyện</td></tr>
-            <tr><td><span class="en">choose a career</span></td><td><span class="say">(chuz ơ cơ-ria)</span><br><span class="ipa">/tʃuːz ə kəˈrɪə/</span></td><td class="pos">v phr.</td><td class="vi">chọn nghề nghiệp</td></tr>
+            <tr><td><span class="en">talk about everything</span></td><td><span class="say">(tóc ơ-bau-tơ ê-vri-thing)</span><br><span class="ipa">/tɔːk əˈbaʊt ˈevriθɪŋ/</span></td><td class="pos">v phr.</td><td class="vi">nói chuyện về mọi thứ</td></tr>
+            <tr><td><span class="en">share secrets</span></td><td><span class="say">(she sí-crịts)</span><br><span class="ipa">/ʃeə ˈsiːkrɪts/</span></td><td class="pos">v phr.</td><td class="vi">chia sẻ bí mật</td></tr>
+            <tr><td><span class="en">whenever I have problems with</span></td><td><span class="say">(oen-ép-vơ ai heo prá-blừm-sờ-ít)</span><br><span class="ipa">/wenˈevə aɪ hæv ˈprɒbləmz wɪð/</span></td><td class="pos">phr.</td><td class="vi">bất cứ khi nào tôi gặp vấn đề với</td></tr>
+            <tr><td><span class="en">encourage sb to keep going</span></td><td><span class="say">(ìn khớ rịt tu kíp gâu-ing)</span><br><span class="ipa">/ɪnˈkʌrɪdʒ tə kiːp ˈɡəʊɪŋ/</span></td><td class="pos">v phr.</td><td class="vi">động viên ai tiếp tục cố gắng</td></tr>
           </table>
         </div>
       </div>
 
       <div class="q">
         <p class="ques">Q3. Who do you take after in your family?<i>Bạn giống ai trong gia đình?</i></p>
-        <p class="ans">To be honest, <span class="hl">I take after my father</span>, both in looks and personality. We're both quite calm and patient. People often say we have the same smile, which is funny.</p>
-        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi giống bố, cả về ngoại hình lẫn tính cách. Cả hai chúng tôi đều khá điềm tĩnh và kiên nhẫn. Mọi người thường nói chúng tôi có nụ cười giống nhau, khá buồn cười.</p>
+        <p class="ans">To be honest, <span class="hl">I take after my father</span> because we share a lot of physical features like a round face, nose, and eyes. We also have a similar personality; we are both quite calm and humorous. People say that we have an identical smile, which is funny. On top of that, we even have the same taste in music.</p>
+        <p class="trans"><b>Dịch:</b> Thành thật mà nói, tôi giống bố vì chúng tôi có nhiều nét giống nhau về ngoại hình như khuôn mặt tròn, mũi, và đôi mắt. Chúng tôi cũng có tính cách tương đồng; cả hai đều khá điềm tĩnh và hài hước. Mọi người nói rằng chúng tôi có nụ cười giống hệt nhau, khá buồn cười. Hơn nữa, chúng tôi còn có gu âm nhạc giống nhau.</p>
         <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
           <table class="vtab">
             <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
             <tr><td><span class="en">take after</span></td><td><span class="say">(têch áp-tơ)</span><br><span class="ipa">/teɪk ˈɑːftə/</span></td><td class="pos">phr.v</td><td class="vi">giống (ai)</td></tr>
-            <tr><td><span class="en">looks and personality</span></td><td><span class="say">(lúc-sừn pơ-sơ-na-li-ti)</span><br><span class="ipa">/lʊks ən ˌpɜːsəˈnæləti/</span></td><td class="pos">n</td><td class="vi">ngoại hình và tính cách</td></tr>
+            <tr><td><span class="en">physical features</span></td><td><span class="say">(phí-di-cồl phi-chơz)</span><br><span class="ipa">/ˈfɪzɪkl ˈfiːtʃəz/</span></td><td class="pos">n phr.</td><td class="vi">nét ngoại hình</td></tr>
+            <tr><td><span class="en">a round face</span></td><td><span class="say">(ơ raun phây-sờ)</span><br><span class="ipa">/ə raʊnd feɪs/</span></td><td class="pos">n phr.</td><td class="vi">khuôn mặt tròn</td></tr>
+            <tr><td><span class="en">similar personality</span></td><td><span class="say">(si-mi-lơ pơ-sơ-na-li-ti)</span><br><span class="ipa">/ˈsɪmələ ˌpɜːsəˈnæləti/</span></td><td class="pos">n phr.</td><td class="vi">tính cách tương đồng</td></tr>
             <tr><td><span class="en">calm</span></td><td><span class="say">(cam)</span><br><span class="ipa">/kɑːm/</span></td><td class="pos">adj</td><td class="vi">điềm tĩnh</td></tr>
-            <tr><td><span class="en">quite calm</span></td><td><span class="say">(qoai cam)</span><br><span class="ipa">/kwaɪt kɑːm/</span></td><td class="pos">adv+adj</td><td class="vi">khá điềm tĩnh</td></tr>
-            <tr><td><span class="en">patient</span></td><td><span class="say">(pây-sừnt)</span><br><span class="ipa">/ˈpeɪʃnt/</span></td><td class="pos">adj</td><td class="vi">kiên nhẫn</td></tr>
+            <tr><td><span class="en">humorous</span></td><td><span class="say">(hiu-mờ-rợs)</span><br><span class="ipa">/ˈhjuːmərəs/</span></td><td class="pos">adj</td><td class="vi">hài hước</td></tr>
+            <tr><td><span class="en">identical smile</span></td><td><span class="say">(ai-đen-ti-cồl xờ-mai-ồ)</span><br><span class="ipa">/aɪˈdentɪkl smaɪl/</span></td><td class="pos">n phr.</td><td class="vi">nụ cười giống hệt</td></tr>
+            <tr><td><span class="en">on top of that</span></td><td><span class="say">(on tóp ợv đát)</span><br><span class="ipa">/ɒn tɒp əv ðæt/</span></td><td class="pos">phr.</td><td class="vi">hơn nữa, thêm vào đó</td></tr>
+            <tr><td><span class="en">the same taste in music</span></td><td><span class="say">(đơ sêm têi-sờt in miu-zíc)</span><br><span class="ipa">/ðə seɪm teɪst ɪn ˈmjuːzɪk/</span></td><td class="pos">n phr.</td><td class="vi">cùng gu âm nhạc</td></tr>
           </table>
         </div>
       </div>
 
       <div class="q">
         <p class="ques">Q4. How do you usually spend time with your family?<i>Bạn thường dành thời gian với gia đình như thế nào?</i></p>
-        <p class="ans">Well, <span class="hl">we like to spend quality time together at the weekend</span>. We often cook a big meal or watch a movie. Sometimes we go out for a short trip. These small moments really <span class="hl">give me a sense of belonging</span>.</p>
-        <p class="trans"><b>Dịch:</b> À, chúng tôi thích dành thời gian chất lượng bên nhau vào cuối tuần. Chúng tôi thường nấu một bữa thịnh soạn hoặc xem phim. Đôi khi chúng tôi đi chơi xa ngắn ngày. Những khoảnh khắc nhỏ này thực sự mang lại cho tôi cảm giác gắn kết.</p>
+        <p class="ans">Well, <span class="hl">I spend quality time with my family at the weekend</span>. I help my mother cook and <span class="hl">wash the dishes</span>. We usually have dinner and <span class="hl">watch a movie together</span>. Sometimes we go out for a short trip. These small moments <span class="hl">give me a sense of belonging</span>.</p>
+        <p class="trans"><b>Dịch:</b> À, tôi dành thời gian chất lượng bên gia đình vào cuối tuần. Tôi giúp mẹ nấu ăn và rửa bát. Chúng tôi thường ăn tối và xem phim cùng nhau. Đôi khi chúng tôi đi chơi xa ngắn ngày. Những khoảnh khắc nhỏ này mang lại cho tôi cảm giác gắn kết.</p>
         <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
           <table class="vtab">
             <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
             <tr><td><span class="en">spend quality time</span></td><td><span class="say">(spen qua-lơ-ti taim)</span><br><span class="ipa">/spend ˈkwɒləti taɪm/</span></td><td class="pos">v phr.</td><td class="vi">dành thời gian chất lượng</td></tr>
             <tr><td><span class="en">at the weekend</span></td><td><span class="say">(át đơ uých-en)</span><br><span class="ipa">/ət ðə ˌwiːkˈend/</span></td><td class="pos">phr.</td><td class="vi">vào cuối tuần</td></tr>
+            <tr><td><span class="en">wash the dishes</span></td><td><span class="say">(oót đơ đí-shịz)</span><br><span class="ipa">/wɒʃ ðə ˈdɪʃɪz/</span></td><td class="pos">v phr.</td><td class="vi">rửa bát</td></tr>
+            <tr><td><span class="en">watch a movie together</span></td><td><span class="say">(oát-chơ ơ mu-vi tu-ghe-đơ)</span><br><span class="ipa">/wɒtʃ ə ˈmuːvi təˈɡeðə/</span></td><td class="pos">v phr.</td><td class="vi">xem phim cùng nhau</td></tr>
             <tr><td><span class="en">go out for a short trip</span></td><td><span class="say">(gâu aut fo ơ sọt-trip)</span><br><span class="ipa">/ɡəʊ aʊt fər ə ʃɔːt trɪp/</span></td><td class="pos">v phr.</td><td class="vi">đi chơi xa ngắn ngày</td></tr>
             <tr><td><span class="en">a sense of belonging</span></td><td><span class="say">(ơ sen-sờv bi-long-ing)</span><br><span class="ipa">/ə sens əv bɪˈlɒŋɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">cảm giác gắn kết</td></tr>
           </table>
@@ -234,8 +253,8 @@
 
       <div class="q">
         <p class="ques">Q5. Do you share housework in your family?<i>Gia đình bạn có chia sẻ việc nhà không?</i></p>
-        <p class="ans">Yes, definitely. <span class="hl">We share the household chores</span> so that no one feels overloaded. For instance, my mom cooks, my brother washes the dishes, and I'm in charge of cleaning. It works pretty well.</p>
-        <p class="trans"><b>Dịch:</b> Vâng, chắc chắn rồi. Chúng tôi chia sẻ việc nhà để không ai bị quá tải. Ví dụ, mẹ tôi nấu ăn, em trai tôi rửa bát, còn tôi phụ trách dọn dẹp. Cách đó khá hiệu quả.</p>
+        <p class="ans">Yes, definitely. <span class="hl">We share the household chores</span> so that no one feels overloaded. For example, my mother cooks, my brother washes the dishes and <span class="hl">I am in charge of sweeping the house and mopping the floor</span>. I think <span class="hl">sharing housework reduces the burden on my mom</span>, brings us closer and creates a happy atmosphere in our home.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, chắc chắn rồi. Chúng tôi chia sẻ việc nhà để không ai bị quá tải. Ví dụ, mẹ tôi nấu ăn, em trai tôi rửa bát, còn tôi phụ trách quét nhà và lau nhà. Tôi nghĩ việc chia sẻ việc nhà giúp giảm bớt gánh nặng cho mẹ, giúp chúng tôi gần gũi nhau hơn và tạo nên bầu không khí hạnh phúc trong nhà.</p>
         <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
           <table class="vtab">
             <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
@@ -243,6 +262,11 @@
             <tr><td><span class="en">feel overloaded</span></td><td><span class="say">(fiu âu-vơ-lâu-địt)</span><br><span class="ipa">/fiːl ˌəʊvəˈləʊdɪd/</span></td><td class="pos">v phr.</td><td class="vi">bị quá tải</td></tr>
             <tr><td><span class="en">wash the dishes</span></td><td><span class="say">(oót đơ đí-shịz)</span><br><span class="ipa">/wɒʃ ðə ˈdɪʃɪz/</span></td><td class="pos">v phr.</td><td class="vi">rửa bát</td></tr>
             <tr><td><span class="en">be in charge of</span></td><td><span class="say">(bi in cha-jơv)</span><br><span class="ipa">/bi ɪn tʃɑːdʒ əv/</span></td><td class="pos">phr.</td><td class="vi">phụ trách</td></tr>
+            <tr><td><span class="en">sweep the house</span></td><td><span class="say">(xui-íp đơ hau-sờ)</span><br><span class="ipa">/swiːp ðə haʊs/</span></td><td class="pos">v phr.</td><td class="vi">quét nhà</td></tr>
+            <tr><td><span class="en">mop the floor</span></td><td><span class="say">(móp đơ phlo)</span><br><span class="ipa">/mɒp ðə flɔː/</span></td><td class="pos">v phr.</td><td class="vi">lau nhà</td></tr>
+            <tr><td><span class="en">reduce the burden on sb</span></td><td><span class="say">(ri-điu-sờ đơ bợ-đần on)</span><br><span class="ipa">/rɪˈdjuːs ðə ˈbɜːdn ɒn/</span></td><td class="pos">v phr.</td><td class="vi">giảm bớt gánh nặng cho ai</td></tr>
+            <tr><td><span class="en">bring us closer</span></td><td><span class="say">(bring ợs clâu-sơ)</span><br><span class="ipa">/brɪŋ ʌs ˈkləʊsə/</span></td><td class="pos">v phr.</td><td class="vi">giúp gắn kết hơn</td></tr>
+            <tr><td><span class="en">create a happy atmosphere</span></td><td><span class="say">(cri-ết ơ háp-pi át-mợt-sfia)</span><br><span class="ipa">/kriˈeɪt ə ˈhæpi ˈætməsfɪə/</span></td><td class="pos">v phr.</td><td class="vi">tạo ra bầu không khí hạnh phúc</td></tr>
           </table>
         </div>
       </div>
@@ -631,6 +655,17 @@ document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
     btn.classList.add('on');
   });
 });
+
+/* Nút che/hiện tiếng Anh */
+(function(){
+  const btn = document.getElementById('hideEnBtn');
+  if(!btn) return;
+  btn.addEventListener('click', ()=>{
+    const on = document.body.classList.toggle('hide-en');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '🙉 Hiện tiếng Anh' : '🙈 Che tiếng Anh';
+  });
+})();
 
 // Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
 window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });

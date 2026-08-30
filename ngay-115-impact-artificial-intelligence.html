@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 115 — The Impact of Artificial Intelligence on Daily Life</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#155e7555,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 115 · PART 3</span>
+  <h1>🤖 The Impact of Artificial Intelligence on Daily Life — Tác động của trí tuệ nhân tạo đến đời sống</h1>
+  <p>Tuần 20 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the impact of artificial intelligence on daily life."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>making everyday tasks faster &amp; more convenient</span>
+        <span><b>Nhánh 2</b>transforming work, healthcare &amp; education</span>
+        <span><b>Nhánh 3</b>concerns about privacy, job loss &amp; over-reliance</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">artificial intelligence</span></td><td><span class="say">(a-ti-phi-sồ in-te-li-jần-x)</span><br><span class="ipa">/ˌɑːtɪˈfɪʃl ɪnˈtelɪdʒəns/</span></td><td class="pos">n phr.</td><td class="vi">trí tuệ nhân tạo</td><td>Artificial intelligence is now part of many products we use every day.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">to automate</span></td><td><span class="say">(tu ó-tô-mêi-t)</span><br><span class="ipa">/tə ˈɔːtəmeɪt/</span></td><td class="pos">v</td><td class="vi">tự động hóa</td><td>Many factories now use robots to automate repetitive tasks.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">a virtual assistant</span></td><td><span class="say">(ơ vơ-chu-ồ ơ-xit-tần-t)</span><br><span class="ipa">/ə ˈvɜːtʃuəl əˈsɪstənt/</span></td><td class="pos">n phr.</td><td class="vi">trợ lý ảo</td><td>I ask my virtual assistant to set reminders and play music.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">convenient</span></td><td><span class="say">(cần-vi-ni-ần-t)</span><br><span class="ipa">/kənˈviːniənt/</span></td><td class="pos">adj</td><td class="vi">tiện lợi</td><td>Online translation tools make travelling abroad much more convenient.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to boost productivity</span></td><td><span class="say">(tu bút-x-t prô-đắc-ti-vi-ti)</span><br><span class="ipa">/tə buːst ˌprɒdʌkˈtɪvəti/</span></td><td class="pos">v phr.</td><td class="vi">tăng năng suất</td><td>Smart software can boost productivity by handling routine paperwork.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">to diagnose (a disease)</span></td><td><span class="say">(tu đai-ợc-nâu-z)</span><br><span class="ipa">/tə ˈdaɪəɡnəʊz/</span></td><td class="pos">v</td><td class="vi">chẩn đoán (bệnh)</td><td>AI systems can help doctors diagnose diseases at an earlier stage.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">personalised</span></td><td><span class="say">(pơ-xần-ơ-lai-zt)</span><br><span class="ipa">/ˈpɜːsənəlaɪzd/</span></td><td class="pos">adj</td><td class="vi">được cá nhân hóa</td><td>Streaming apps give personalised suggestions based on what you watch.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to replace (jobs)</span></td><td><span class="say">(tu ri-plêi-x)</span><br><span class="ipa">/tə rɪˈpleɪs/</span></td><td class="pos">v</td><td class="vi">thay thế (công việc)</td><td>Some people fear that machines will replace human workers.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">privacy concerns</span></td><td><span class="say">(prai-vơ-xi cần-xơn-z)</span><br><span class="ipa">/ˈprɪvəsi kənˈsɜːnz/</span></td><td class="pos">n phr.</td><td class="vi">lo ngại về quyền riêng tư</td><td>Collecting so much personal data raises serious privacy concerns.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to rely on</span></td><td><span class="say">(tu ri-lai on)</span><br><span class="ipa">/tə rɪˈlaɪ ɒn/</span></td><td class="pos">phr.v</td><td class="vi">phụ thuộc vào, dựa vào</td><td>We increasingly rely on AI to make everyday decisions for us.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">over-reliance</span></td><td><span class="say">(âu-vơ ri-lai-ần-x)</span><br><span class="ipa">/ˌəʊvə rɪˈlaɪəns/</span></td><td class="pos">n</td><td class="vi">sự phụ thuộc quá mức</td><td>Over-reliance on technology may weaken our own thinking skills.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">a double-edged sword</span></td><td><span class="say">(ơ đắp-bồ ét-jd xót)</span><br><span class="ipa">/ə ˌdʌbl edʒd ˈsɔːd/</span></td><td class="pos">n phr.</td><td class="vi">con dao hai lưỡi</td><td>AI is a double-edged sword that brings both benefits and risks.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the impact of artificial intelligence on daily life.<i>Bài mẫu — Hãy nói về tác động của trí tuệ nhân tạo đến đời sống hằng ngày.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> artificial intelligence, I believe it has already changed our daily life in ways we barely notice anymore. <span class="hl">One of the main reasons is</span> that AI makes everyday tasks faster and far more convenient. <span class="hl">This is because</span> tools like virtual assistants, navigation apps, and smart translation can handle small jobs for us in seconds, saving a huge amount of time and effort. <span class="hl">For instance,</span> every morning I ask my phone to read the news, set reminders, and suggest the fastest route to work, and honestly I can hardly imagine going back to doing all of that by hand. <span class="hl">Moreover,</span> AI is transforming important fields such as work, healthcare, and education, since it can help doctors diagnose diseases earlier, allow companies to automate boring paperwork and boost productivity, and give students personalised lessons that match their own pace. <span class="hl">Another point worth mentioning is</span> that this rapid progress also brings real concerns about privacy, job loss, and over-reliance. <span class="hl">This can be explained by the fact that</span> these systems collect enormous amounts of personal data, may replace certain human jobs, and could weaken our thinking skills if we depend on them too much. <span class="hl">To sum up,</span> artificial intelligence is very much a double-edged sword: it makes life more convenient and reshapes major industries, but we still need to use it wisely so that the benefits clearly outweigh the risks.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến trí tuệ nhân tạo, tôi tin rằng nó đã thay đổi đời sống hằng ngày của chúng ta theo những cách mà ta gần như không còn để ý nữa. Một trong những lý do chính là AI khiến các công việc thường ngày trở nên nhanh hơn và tiện lợi hơn rất nhiều. Điều này là vì những công cụ như trợ lý ảo, ứng dụng chỉ đường và dịch thuật thông minh có thể xử lý các việc nhỏ giúp ta chỉ trong vài giây, tiết kiệm rất nhiều thời gian và công sức. Chẳng hạn, mỗi sáng tôi nhờ điện thoại đọc tin tức, đặt lời nhắc và gợi ý tuyến đường nhanh nhất đến chỗ làm, và thật lòng tôi khó tưởng tượng được việc quay lại làm tất cả những thứ đó bằng tay. Hơn nữa, AI đang làm thay đổi những lĩnh vực quan trọng như công việc, y tế và giáo dục, vì nó có thể giúp bác sĩ chẩn đoán bệnh sớm hơn, cho phép các công ty tự động hóa những công việc giấy tờ nhàm chán và tăng năng suất, cũng như mang lại cho học sinh những bài học được cá nhân hóa phù hợp với tốc độ của riêng các em. Một điểm khác đáng nhắc đến là sự tiến bộ nhanh chóng này cũng kéo theo những lo ngại thực sự về quyền riêng tư, mất việc làm và sự phụ thuộc quá mức. Điều này có thể giải thích bởi việc các hệ thống này thu thập lượng dữ liệu cá nhân khổng lồ, có thể thay thế một số công việc của con người, và có thể làm suy yếu khả năng tư duy của ta nếu ta phụ thuộc vào chúng quá nhiều. Tóm lại, trí tuệ nhân tạo thực sự là con dao hai lưỡi: nó khiến cuộc sống tiện lợi hơn và định hình lại các ngành lớn, nhưng ta vẫn cần sử dụng nó một cách khôn ngoan để lợi ích rõ ràng lớn hơn rủi ro.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">a virtual assistant</span></td><td><span class="say">(ơ vơ-chu-ồ ơ-xit-tần-t)</span><br><span class="ipa">/ə ˈvɜːtʃuəl əˈsɪstənt/</span></td><td class="pos">n phr.</td><td class="vi">trợ lý ảo</td></tr>
+            <tr><td><span class="en">to boost productivity</span></td><td><span class="say">(tu bút-x-t prô-đắc-ti-vi-ti)</span><br><span class="ipa">/tə buːst ˌprɒdʌkˈtɪvəti/</span></td><td class="pos">v phr.</td><td class="vi">tăng năng suất</td></tr>
+            <tr><td><span class="en">over-reliance</span></td><td><span class="say">(âu-vơ ri-lai-ần-x)</span><br><span class="ipa">/ˌəʊvə rɪˈlaɪəns/</span></td><td class="pos">n</td><td class="vi">sự phụ thuộc quá mức</td></tr>
+            <tr><td><span class="en">a double-edged sword</span></td><td><span class="say">(ơ đắp-bồ ét-jd xót)</span><br><span class="ipa">/ə ˌdʌbl edʒd ˈsɔːd/</span></td><td class="pos">n phr.</td><td class="vi">con dao hai lưỡi</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (tiện lợi, nhanh hơn), câu 5 = Point 2 (thay đổi công việc/y tế/giáo dục), câu 6-7 = Point 3 (lo ngại riêng tư/mất việc/phụ thuộc), câu 8 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do you think AI will take away many people's jobs in the future?<i>Bạn có nghĩ AI sẽ lấy đi công việc của nhiều người trong tương lai không?</i></p>
+        <p class="ans">To some extent, yes. AI is likely to <span class="hl">replace routine jobs</span> such as data entry or basic customer service, because machines can do them faster and cheaper. That said, I think it will also create new roles that require creativity and human judgement, so people just need to keep learning and adapt.</p>
+        <p class="trans"><b>Dịch:</b> Ở một mức độ nào đó thì đúng. AI có khả năng sẽ thay thế những công việc lặp đi lặp lại như nhập liệu hay chăm sóc khách hàng cơ bản, vì máy móc làm những việc đó nhanh hơn và rẻ hơn. Tuy vậy, tôi nghĩ nó cũng sẽ tạo ra những vai trò mới đòi hỏi sự sáng tạo và khả năng phán đoán của con người, nên mọi người chỉ cần tiếp tục học hỏi và thích nghi.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to replace routine jobs</span></td><td><span class="say">(tu ri-plêi-x ru-tin job-z)</span><br><span class="ipa">/tə rɪˈpleɪs ruːˈtiːn dʒɒbz/</span></td><td class="pos">v phr.</td><td class="vi">thay thế các công việc lặp lại</td></tr>
+            <tr><td><span class="en">human judgement</span></td><td><span class="say">(hiu-mần jắt-jmần-t)</span><br><span class="ipa">/ˈhjuːmən ˈdʒʌdʒmənt/</span></td><td class="pos">n phr.</td><td class="vi">khả năng phán đoán của con người</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: How can we use AI in a responsible way?<i>Chúng ta có thể sử dụng AI một cách có trách nhiệm như thế nào?</i></p>
+        <p class="ans">I think the key is <span class="hl">setting clear limits</span>. We should protect our personal data, double-check important information instead of blindly trusting the results, and avoid letting AI make decisions that really need a human touch. In short, we should treat it as a helpful tool rather than a replacement for our own thinking.</p>
+        <p class="trans"><b>Dịch:</b> Tôi nghĩ mấu chốt là đặt ra những giới hạn rõ ràng. Chúng ta nên bảo vệ dữ liệu cá nhân, kiểm tra lại những thông tin quan trọng thay vì tin tưởng mù quáng vào kết quả, và tránh để AI đưa ra những quyết định thực sự cần đến bàn tay con người. Nói ngắn gọn, ta nên xem nó như một công cụ hữu ích chứ không phải thứ thay thế cho tư duy của chính mình.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to set clear limits</span></td><td><span class="say">(tu xét cli-ơ li-mít-x)</span><br><span class="ipa">/tə set klɪə ˈlɪmɪts/</span></td><td class="pos">v phr.</td><td class="vi">đặt ra giới hạn rõ ràng</td></tr>
+            <tr><td><span class="en">to blindly trust</span></td><td><span class="say">(tu blai-n-li trắt-x-t)</span><br><span class="ipa">/tə ˈblaɪndli trʌst/</span></td><td class="pos">v phr.</td><td class="vi">tin tưởng một cách mù quáng</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "Why…?" (ví dụ: "Why do you think AI has spread so quickly in daily life?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 115 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 116 — The Importance of Financial Literacy (Tầm quan trọng của hiểu biết tài chính). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 146 — The Importance of Work Ethics</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#155e7555,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 146 · PART 3</span>
+  <h1>⚖️ The Importance of Work Ethics — Tầm quan trọng của đạo đức nghề nghiệp</h1>
+  <p>Tuần 24 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the importance of work ethics."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>building trust &amp; a good reputation with colleagues and clients</span>
+        <span><b>Nhánh 2</b>boosting productivity &amp; the quality of work</span>
+        <span><b>Nhánh 3</b>role of companies &amp; leaders in setting a good example</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">work ethics</span></td><td><span class="say">(quợc e-thíc-x)</span><br><span class="ipa">/wɜːk ˈeθɪks/</span></td><td class="pos">n phr.</td><td class="vi">đạo đức nghề nghiệp</td><td>Strong work ethics can set you apart from other candidates in a job interview.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">integrity</span></td><td><span class="say">(in-teg-rơ-ti)</span><br><span class="ipa">/ɪnˈteɡrəti/</span></td><td class="pos">n</td><td class="vi">sự chính trực, liêm chính</td><td>People with integrity do the right thing even when no one is watching.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to be reliable</span></td><td><span class="say">(tu bi ri-lai-ơ-bồ)</span><br><span class="ipa">/tə bi rɪˈlaɪəbl/</span></td><td class="pos">v phr.</td><td class="vi">đáng tin cậy</td><td>A reliable employee always meets deadlines and keeps their promises.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">accountability</span></td><td><span class="say">(ơ-cao-n-tơ-bi-lơ-ti)</span><br><span class="ipa">/əˌkaʊntəˈbɪləti/</span></td><td class="pos">n</td><td class="vi">tinh thần trách nhiệm, dám chịu trách nhiệm</td><td>Good leaders show accountability by admitting their own mistakes.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">to take responsibility (for)</span></td><td><span class="say">(tu tếch ri-x-pon-sơ-bi-lơ-ti)</span><br><span class="ipa">/tə teɪk rɪˌspɒnsəˈbɪləti/</span></td><td class="pos">v phr.</td><td class="vi">nhận trách nhiệm (về)</td><td>He took responsibility for the error instead of blaming his team.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">professionalism</span></td><td><span class="say">(prơ-phét-sờ-nồ-li-zầm)</span><br><span class="ipa">/prəˈfeʃənəlɪzəm/</span></td><td class="pos">n</td><td class="vi">tính chuyên nghiệp</td><td>She handled the angry customer with real professionalism.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">honesty</span></td><td><span class="say">(on-nít-x-ti)</span><br><span class="ipa">/ˈɒnɪsti/</span></td><td class="pos">n</td><td class="vi">sự trung thực</td><td>Honesty with your boss is always better than hiding a problem.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to meet deadlines</span></td><td><span class="say">(tu mít đét-lai-nz)</span><br><span class="ipa">/tə miːt ˈdedlaɪnz/</span></td><td class="pos">v phr.</td><td class="vi">hoàn thành đúng hạn</td><td>Being able to meet deadlines shows that you respect other people's time.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">reputation</span></td><td><span class="say">(re-piu-tê-sờn)</span><br><span class="ipa">/ˌrepjuˈteɪʃn/</span></td><td class="pos">n</td><td class="vi">danh tiếng, uy tín</td><td>It takes years to build a good reputation but only seconds to lose it.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">to cut corners</span></td><td><span class="say">(tu cắt co-nơz)</span><br><span class="ipa">/tə kʌt ˈkɔːnəz/</span></td><td class="pos">phr.v</td><td class="vi">làm ẩu, làm tắt để tiết kiệm công sức</td><td>If workers cut corners on safety, someone could get hurt.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">dedication</span></td><td><span class="say">(đe-đi-kê-sờn)</span><br><span class="ipa">/ˌdedɪˈkeɪʃn/</span></td><td class="pos">n</td><td class="vi">sự tận tâm, cống hiến</td><td>Her dedication to the job earned her a well-deserved promotion.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">to lead by example</span></td><td><span class="say">(tu lít bai ic-zam-pồ)</span><br><span class="ipa">/tə liːd baɪ ɪɡˈzɑːmpl/</span></td><td class="pos">v phr.</td><td class="vi">làm gương, nêu gương</td><td>A good manager leads by example rather than just giving orders.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the importance of work ethics.<i>Bài mẫu — Hãy nói về tầm quan trọng của đạo đức nghề nghiệp.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> success at work, I believe that strong work ethics matter just as much as talent or qualifications. <span class="hl">One of the main reasons is</span> that good work ethics help people build trust and a solid reputation with their colleagues and clients. <span class="hl">This is because</span> when someone is honest, reliable and always takes responsibility for their actions, others feel comfortable depending on them. <span class="hl">For instance,</span> a coworker of mine was promoted quickly, not because he was the smartest, but because everyone knew he would never cut corners or make excuses. <span class="hl">Moreover,</span> work ethics have a direct impact on productivity and the quality of work, since employees with dedication tend to meet deadlines, pay attention to detail, and take pride in what they do. <span class="hl">Another point worth mentioning is</span> that companies and leaders have a responsibility to set a good example, whether by rewarding integrity, treating staff fairly, or simply leading by example instead of just giving orders. <span class="hl">This can be explained by the fact that</span> when people see honesty and accountability being valued at the top, they are far more likely to behave the same way themselves. <span class="hl">To sum up,</span> work ethics are important because they build trust, improve the quality of work, and shape a healthy company culture, which is why I think they should be taken seriously in every profession.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến sự thành công trong công việc, tôi tin rằng đạo đức nghề nghiệp vững vàng cũng quan trọng không kém gì tài năng hay bằng cấp. Một trong những lý do chính là đạo đức nghề nghiệp tốt giúp con người xây dựng lòng tin và một danh tiếng vững chắc với đồng nghiệp và khách hàng. Điều này là vì khi một người trung thực, đáng tin cậy và luôn nhận trách nhiệm về hành động của mình, người khác sẽ cảm thấy yên tâm khi dựa vào họ. Chẳng hạn, một đồng nghiệp của tôi được thăng chức nhanh, không phải vì anh ấy thông minh nhất, mà vì ai cũng biết anh ấy sẽ không bao giờ làm ẩu hay viện cớ. Hơn nữa, đạo đức nghề nghiệp có tác động trực tiếp đến năng suất và chất lượng công việc, vì những nhân viên tận tâm thường hoàn thành đúng hạn, chú ý đến chi tiết và tự hào về những gì họ làm. Một điểm khác đáng nhắc đến là các công ty và người lãnh đạo có trách nhiệm làm gương, dù bằng cách khen thưởng sự chính trực, đối xử công bằng với nhân viên, hay đơn giản là nêu gương thay vì chỉ ra lệnh. Điều này có thể giải thích bởi việc khi mọi người thấy sự trung thực và tinh thần trách nhiệm được coi trọng ở cấp trên, họ sẽ có nhiều khả năng cư xử theo cách tương tự. Tóm lại, đạo đức nghề nghiệp quan trọng vì nó xây dựng lòng tin, cải thiện chất lượng công việc và định hình một văn hóa công ty lành mạnh, đó là lý do tôi nghĩ nó nên được xem trọng trong mọi ngành nghề.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to take responsibility</span></td><td><span class="say">(tu tếch ri-x-pon-sơ-bi-lơ-ti)</span><br><span class="ipa">/tə teɪk rɪˌspɒnsəˈbɪləti/</span></td><td class="pos">v phr.</td><td class="vi">nhận trách nhiệm</td></tr>
+            <tr><td><span class="en">to cut corners</span></td><td><span class="say">(tu cắt co-nơz)</span><br><span class="ipa">/tə kʌt ˈkɔːnəz/</span></td><td class="pos">phr.v</td><td class="vi">làm ẩu, làm tắt</td></tr>
+            <tr><td><span class="en">dedication</span></td><td><span class="say">(đe-đi-kê-sờn)</span><br><span class="ipa">/ˌdedɪˈkeɪʃn/</span></td><td class="pos">n</td><td class="vi">sự tận tâm, cống hiến</td></tr>
+            <tr><td><span class="en">to lead by example</span></td><td><span class="say">(tu lít bai ic-zam-pồ)</span><br><span class="ipa">/tə liːd baɪ ɪɡˈzɑːmpl/</span></td><td class="pos">v phr.</td><td class="vi">làm gương, nêu gương</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (xây dựng lòng tin &amp; danh tiếng), câu 5 = Point 2 (tăng năng suất &amp; chất lượng công việc), câu 6-7 = Point 3 (vai trò của công ty/lãnh đạo làm gương), câu 8 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: How can companies encourage good work ethics among employees?<i>Các công ty có thể làm gì để khuyến khích đạo đức nghề nghiệp tốt ở nhân viên?</i></p>
+        <p class="ans">Companies can start by <span class="hl">rewarding honesty and reliability</span> instead of only focusing on results at any cost. They should also set clear rules, treat everyone fairly, and make sure managers lead by example, because employees usually copy the behaviour they see from the people above them.</p>
+        <p class="trans"><b>Dịch:</b> Các công ty có thể bắt đầu bằng cách khen thưởng sự trung thực và đáng tin cậy thay vì chỉ tập trung vào kết quả bằng mọi giá. Họ cũng nên đặt ra quy tắc rõ ràng, đối xử công bằng với mọi người và đảm bảo các quản lý làm gương, vì nhân viên thường bắt chước hành vi mà họ thấy từ những người ở cấp trên.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to reward honesty</span></td><td><span class="say">(tu ri-quo-đ on-nít-x-ti)</span><br><span class="ipa">/tə rɪˈwɔːd ˈɒnɪsti/</span></td><td class="pos">v phr.</td><td class="vi">khen thưởng sự trung thực</td></tr>
+            <tr><td><span class="en">to lead by example</span></td><td><span class="say">(tu lít bai ic-zam-pồ)</span><br><span class="ipa">/tə liːd baɪ ɪɡˈzɑːmpl/</span></td><td class="pos">v phr.</td><td class="vi">làm gương, nêu gương</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: Do you think work ethics are becoming less important nowadays?<i>Bạn có nghĩ đạo đức nghề nghiệp đang trở nên kém quan trọng hơn ngày nay không?</i></p>
+        <p class="ans">Not at all — if anything, I'd say they matter even more. In a world where <span class="hl">information spreads so quickly</span>, a single dishonest action can ruin a company's reputation overnight. That said, some people are tempted to cut corners under pressure, so businesses really need to keep reminding everyone why integrity pays off in the long run.</p>
+        <p class="trans"><b>Dịch:</b> Hoàn toàn không — nếu có thì tôi cho rằng chúng còn quan trọng hơn. Trong một thế giới mà thông tin lan truyền quá nhanh, chỉ một hành động thiếu trung thực cũng có thể hủy hoại danh tiếng của một công ty chỉ sau một đêm. Tuy vậy, một số người bị cám dỗ làm ẩu khi chịu áp lực, nên các doanh nghiệp thực sự cần liên tục nhắc nhở mọi người rằng vì sao sự chính trực sẽ có lợi về lâu dài.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">to ruin a reputation</span></td><td><span class="say">(tu ru-in ơ re-piu-tê-sờn)</span><br><span class="ipa">/tə ˈruːɪn ə ˌrepjuˈteɪʃn/</span></td><td class="pos">v phr.</td><td class="vi">hủy hoại danh tiếng</td></tr>
+            <tr><td><span class="en">to pay off</span></td><td><span class="say">(tu pây óp)</span><br><span class="ipa">/tə peɪ ɒf/</span></td><td class="pos">phr.v</td><td class="vi">mang lại kết quả tốt, có lợi</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "Why…?" (ví dụ: "Why do some employees still cut corners at work?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 146 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 147 — The Role of Media in Shaping Public Opinion (Vai trò của truyền thông trong định hình dư luận). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

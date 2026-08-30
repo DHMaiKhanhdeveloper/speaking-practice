@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 72 — Choosing Between a House and an Apartment</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#3b2f6b55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 72 · PART 2</span>
+  <h1>🏡 Choosing Between a House and an Apartment — Chọn giữa nhà riêng và căn hộ</h1>
+  <p>Tuần 13 · Solution Discussion · Mục tiêu: nói liền mạch ~2 phút, chọn 1 trong 3 kiểu nhà ở và bảo vệ ý kiến</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng (mục 1)</div>
+        <div><b>15'</b><br>Đọc đề + công thức + bài mẫu (mục 2–3)</div>
+        <div><b>20'</b><br>Tự nói 2 phút &amp; <u>ghi âm</u></div>
+        <div><b>10'</b><br>Nghe lại, sửa, nói lại 1 lần</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TỪ VỰNG -->
+  <div class="card">
+    <h2>1. Từ vựng &amp; cụm từ chủ đề (học 10 mục)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">spacious</span></td><td><span class="say">(x-pây-sợt)</span><br><span class="ipa">/ˈspeɪʃəs/</span></td><td class="pos">adj</td><td class="vi">rộng rãi</td><td>The house in the suburbs has a spacious garden for the kids to play in.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">a mortgage</span></td><td><span class="say">(mo-ghịt)</span><br><span class="ipa">/ˈmɔːɡɪdʒ/</span></td><td class="pos">n</td><td class="vi">khoản vay thế chấp mua nhà</td><td>Buying a house usually means taking out a mortgage for many years.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">to commute</span></td><td><span class="say">(cơ-miu-t)</span><br><span class="ipa">/kəˈmjuːt/</span></td><td class="pos">v</td><td class="vi">đi lại giữa nhà và nơi làm việc</td><td>People who live in the suburbs often have to commute a long way to work.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">maintenance</span></td><td><span class="say">(mên-tơ-nần-x)</span><br><span class="ipa">/ˈmeɪntənəns/</span></td><td class="pos">n</td><td class="vi">việc bảo trì, bảo dưỡng</td><td>Owning a house comes with extra maintenance costs, like fixing the roof.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">privacy</span></td><td><span class="say">(prai-vơ-si)</span><br><span class="ipa">/ˈpraɪvəsi/</span></td><td class="pos">n</td><td class="vi">sự riêng tư</td><td>Living alone in an apartment gives you more privacy than sharing a house.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">monthly rent</span></td><td><span class="say">(mân-thli rên-t)</span><br><span class="ipa">/ˈmʌnθli rent/</span></td><td class="pos">n phr.</td><td class="vi">tiền thuê nhà hàng tháng</td><td>The monthly rent for a downtown apartment is usually higher than in the suburbs.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">within walking distance</span></td><td><span class="say">(uy-thin quo-king đis-tần-x)</span><br><span class="ipa">/wɪˈðɪn ˈwɔːkɪŋ ˈdɪstəns/</span></td><td class="pos">adj phr.</td><td class="vi">trong khoảng cách đi bộ</td><td>My office is within walking distance of my apartment downtown.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">to split the cost</span></td><td><span class="say">(tu x-plit dờ cot)</span><br><span class="ipa">/tə splɪt ðə kɒst/</span></td><td class="pos">v phr.</td><td class="vi">chia sẻ chi phí</td><td>Sharing a house with roommates lets you split the cost of rent and bills.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">a backyard</span></td><td><span class="say">(bec-ya-đ)</span><br><span class="ipa">/ˌbækˈjɑːd/</span></td><td class="pos">n</td><td class="vi">sân sau</td><td>A house in the suburbs usually has a backyard where you can relax.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">convenient</span></td><td><span class="say">(cần-vi-nhần-t)</span><br><span class="ipa">/kənˈviːniənt/</span></td><td class="pos">adj</td><td class="vi">tiện lợi</td><td>Living downtown is convenient because shops and restaurants are nearby.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. ĐỀ + CÔNG THỨC -->
+  <div class="card">
+    <h2>2. Đề bài &amp; công thức Part 2</h2>
+    <div class="body">
+      <p class="vi"><b>📝 Đề mẫu:</b> Imagine you are moving to a new city. There are three housing options you could choose. Which one would you choose?</p>
+      <div class="chips">
+        <span>a house in the suburbs<i>một căn nhà ở ngoại ô</i></span>
+        <span>an apartment downtown<i>một căn hộ ở trung tâm thành phố</i></span>
+        <span>a shared house with roommates<i>một căn nhà ở chung với bạn cùng phòng</i></span>
+      </div>
+      <div class="struct">
+        <span><b>Choose</b>Nêu lựa chọn ngay</span>
+        <span><b>Reason 1</b>Lý do 1 + ví dụ</span>
+        <span><b>Reason 2</b>Lý do 2 + ví dụ</span>
+        <span><b>Reject</b>Loại 2 lựa chọn kia</span>
+      </div>
+      <div class="chips">
+        <span>Personally, I'd go for…<i>Cá nhân tôi sẽ chọn…</i></span>
+        <span>The main reason I would choose… is that…<i>Lý do chính tôi chọn… là vì…</i></span>
+        <span>Compared to…<i>So với…</i></span>
+        <span>Another advantage is…<i>Một ưu điểm khác là…</i></span>
+        <span>Unlike…, this option…<i>Không giống như…, lựa chọn này…</i></span>
+        <span>That's why I'd choose…<i>Đó là lý do tôi chọn…</i></span>
+      </div>
+      <p class="vi">👉 Nói liền mạch ~2 phút theo đúng 4 bước trên. Chọn dứt khoát ngay từ đầu, rồi đưa 2 lý do kèm ví dụ, cuối cùng giải thích vì sao không chọn 2 lựa chọn còn lại.</p>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + câu hỏi phụ</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Đề: Which housing option would you choose — a house in the suburbs, an apartment downtown, or a shared house with roommates?<i>Bạn sẽ chọn kiểu nhà ở nào — nhà ở ngoại ô, căn hộ trung tâm, hay nhà ở chung với bạn cùng phòng?</i></p>
+        <p class="ans">Well, out of the three options, <span class="hl">personally, I'd go for an apartment downtown</span>. The main reason I would choose this option is that it's incredibly convenient — everything from my workplace to grocery stores and restaurants is within walking distance, so I don't waste hours commuting every day. Another advantage is that apartments usually require less maintenance than a house, since the building management takes care of repairs and cleaning of common areas, which saves me both time and money. Compared to a house in the suburbs, where you might enjoy a spacious backyard but spend an hour commuting each way, living downtown lets me use that extra time for work or hobbies. As for sharing a house with roommates, while it would let us split the cost of rent, I'd have to compromise on privacy and put up with other people's habits and schedules. Unlike that option, living alone downtown gives me full control over my own space. <span class="hl">That's why I'd choose a downtown apartment</span> rather than the other two — it fits my busy, independent lifestyle far better.</p>
+        <p class="trans"><b>Dịch:</b> À, trong ba lựa chọn, cá nhân tôi sẽ chọn một căn hộ ở trung tâm thành phố. Lý do chính tôi chọn phương án này là vì nó rất tiện lợi — mọi thứ từ nơi làm việc đến cửa hàng tạp hóa và nhà hàng đều nằm trong khoảng cách đi bộ, nên tôi không phải mất hàng giờ đi lại mỗi ngày. Một ưu điểm khác là căn hộ thường ít cần bảo trì hơn nhà riêng, vì ban quản lý tòa nhà lo việc sửa chữa và dọn dẹp khu vực chung, giúp tôi tiết kiệm cả thời gian lẫn tiền bạc. So với một căn nhà ở ngoại ô, nơi bạn có thể có một sân sau rộng rãi nhưng phải đi lại mất một tiếng mỗi chiều, sống ở trung tâm cho phép tôi dùng thời gian dư đó cho công việc hoặc sở thích. Còn về việc ở chung nhà với bạn cùng phòng, dù nó giúp chia sẻ chi phí tiền thuê, tôi sẽ phải đánh đổi sự riêng tư và chịu đựng thói quen, lịch sinh hoạt của người khác. Không giống như lựa chọn đó, sống một mình ở trung tâm cho tôi toàn quyền kiểm soát không gian của mình. Đó là lý do tôi chọn căn hộ trung tâm thay vì hai lựa chọn kia — nó phù hợp hơn nhiều với lối sống bận rộn và độc lập của tôi.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">within walking distance</span></td><td><span class="say">(uy-thin quo-king đis-tần-x)</span><br><span class="ipa">/wɪˈðɪn ˈwɔːkɪŋ ˈdɪstəns/</span></td><td class="pos">adj phr.</td><td class="vi">trong khoảng cách đi bộ</td></tr>
+            <tr><td><span class="en">to commute</span></td><td><span class="say">(cơ-miu-t)</span><br><span class="ipa">/kəˈmjuːt/</span></td><td class="pos">v</td><td class="vi">đi lại giữa nhà và nơi làm việc</td></tr>
+            <tr><td><span class="en">maintenance</span></td><td><span class="say">(mên-tơ-nần-x)</span><br><span class="ipa">/ˈmeɪntənəns/</span></td><td class="pos">n</td><td class="vi">việc bảo trì, bảo dưỡng</td></tr>
+            <tr><td><span class="en">to split the cost</span></td><td><span class="say">(tu x-plit dờ cot)</span><br><span class="ipa">/tə splɪt ðə kɒst/</span></td><td class="pos">v phr.</td><td class="vi">chia sẻ chi phí</td></tr>
+            <tr><td><span class="en">privacy</span></td><td><span class="say">(prai-vơ-si)</span><br><span class="ipa">/ˈpraɪvəsi/</span></td><td class="pos">n</td><td class="vi">sự riêng tư</td></tr>
+            <tr><td><span class="en">a backyard</span></td><td><span class="say">(bec-ya-đ)</span><br><span class="ipa">/ˌbækˈjɑːd/</span></td><td class="pos">n</td><td class="vi">sân sau</td></tr>
+          </table>
+        </div>
+        <p class="note">Mẹo: mở đầu bằng "Personally, I'd go for…" để chọn ngay, và đóng lại bằng "That's why I'd choose… rather than…" cho tròn ý.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q1. What do you think is the biggest drawback of living in a shared house with roommates?<i>Bạn nghĩ nhược điểm lớn nhất của việc ở chung nhà với bạn cùng phòng là gì?</i></p>
+        <p class="ans">I think the biggest drawback is <span class="hl">the lack of privacy</span> — you often have to share the kitchen and bathroom, and disagreements about cleaning or noise can easily cause tension. However, it does help people save money by splitting the monthly rent.</p>
+        <p class="trans"><b>Dịch:</b> Tôi nghĩ nhược điểm lớn nhất là thiếu sự riêng tư — bạn thường phải dùng chung bếp và phòng tắm, và những bất đồng về việc dọn dẹp hay tiếng ồn có thể dễ dàng gây ra căng thẳng. Tuy nhiên, nó thực sự giúp mọi người tiết kiệm tiền nhờ chia sẻ tiền thuê nhà hàng tháng.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">lack of privacy</span></td><td><span class="say">(lec ơv prai-vơ-si)</span><br><span class="ipa">/læk əv ˈpraɪvəsi/</span></td><td class="pos">n phr.</td><td class="vi">sự thiếu riêng tư</td></tr>
+            <tr><td><span class="en">tension</span></td><td><span class="say">(ten-sần)</span><br><span class="ipa">/ˈtenʃn/</span></td><td class="pos">n</td><td class="vi">sự căng thẳng, mâu thuẫn</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Q2. How important is location when choosing a place to live?<i>Vị trí quan trọng thế nào khi chọn nơi để sống?</i></p>
+        <p class="ans">Location is extremely important to me because it affects how convenient daily life is. For instance, living <span class="hl">within walking distance of public transport</span> or a supermarket can save a lot of time, so I always consider that before choosing where to live.</p>
+        <p class="trans"><b>Dịch:</b> Vị trí cực kỳ quan trọng với tôi vì nó ảnh hưởng đến sự tiện lợi trong cuộc sống hằng ngày. Ví dụ, sống trong khoảng cách đi bộ đến phương tiện giao thông công cộng hoặc siêu thị có thể tiết kiệm rất nhiều thời gian, nên tôi luôn cân nhắc điều đó trước khi chọn nơi ở.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">public transport</span></td><td><span class="say">(páp-lịc tren-x-po-t)</span><br><span class="ipa">/ˈpʌblɪk ˈtrænspɔːt/</span></td><td class="pos">n phr.</td><td class="vi">phương tiện giao thông công cộng</td></tr>
+            <tr><td><span class="en">convenient</span></td><td><span class="say">(cần-vi-nhần-t)</span><br><span class="ipa">/kənˈviːniənt/</span></td><td class="pos">adj</td><td class="vi">tiện lợi</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Phần luyện nói (20 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần để quen nhịp và cụm từ nối.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút theo đúng công thức <b>Choose → Reason 1 → Reason 2 → Reject</b> — ghi âm.</li>
+        <li>Thử <u>chọn một phương án khác</u> (vd nhà ở ngoại ô hoặc ở chung với bạn cùng phòng) và bảo vệ nó — ép dùng ít nhất 4 từ ở mục 1.</li>
+        <li>Bonus: trả lời 2 câu hỏi phụ bằng thông tin thật của bạn (nói 30 giây mỗi câu).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>chọn dứt khoát</b> ngay câu đầu (Personally, I'd go for…) không?</li>
+      <li>Có đủ <b>2 lý do kèm ví dụ</b> cụ thể không?</li>
+      <li>Có <b>loại 2 phương án kia</b> bằng "Compared to…/ Unlike…/ rather than…" không?</li>
+      <li>Nói có đủ <b>~2 phút</b> và liền mạch, không dừng giữa chừng chứ?</li>
+      <li>Chọn <b>đoạn yếu nhất</b> và nói lại 1 lần cho mượt.</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 72 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Mai là Ngày 73 — Choosing a Diet or Eating Plan (Chọn một chế độ ăn uống). Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>

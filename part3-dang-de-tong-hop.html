@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 3 — Tổng hợp Dạng đề &amp; Format (Topic Development)</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--p1)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--p1)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--p1);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+  .grp{margin:6px 0 14px}
+  .grp h3{margin:0 0 8px;color:#fff;font-size:15.5px}
+  .toplist{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+  .toplist li{background:#0b1324;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+  .toplist li a{font-weight:600}
+  .toplist li i{display:block;color:var(--muted);font-style:normal;font-size:12px;margin-top:1px}
+  .newtag{display:inline-block;background:var(--accent2);color:#0b1324;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">PART 3 · TOPIC DEVELOPMENT</span>
+  <h1>🗺️ Lộ trình Part 3 — Tổng hợp Dạng đề &amp; Format</h1>
+  <p>Tài liệu tra cứu nhanh: format chuẩn, template mind map, cụm từ khung sườn, chiến lược trả lời follow-up và <b>toàn bộ dạng đề Part 3</b> trong lộ trình 100 ngày, chia theo 6 nhóm chủ đề + vài đề mới để luyện thêm</p>
+</header>
+
+<div class="wrap">
+
+  <!-- CÁCH DÙNG -->
+  <div class="tip">
+    <h3>📌 Cách dùng file này</h3>
+    <ul>
+      <li>Mục 1–3: ôn lại <b>format</b> + <b>template mind map</b> + <b>cụm từ khung sườn</b> trước khi luyện bất kỳ đề nào.</li>
+      <li>Mục 4: học thêm <b>cụm nâng cao C1</b> (nhấn mạnh, phản biện, nhượng bộ tinh tế) để phát triển ý sâu hơn thay vì liệt kê.</li>
+      <li>Mục 5: ôn <b>chiến lược trả lời follow-up</b> — phần khác biệt lớn nhất giữa Part 2 và Part 3.</li>
+      <li>Mục 6: chọn 1 nhóm chủ đề → bấm vào <b>đề đã có bài luyện</b> để mở file chi tiết (từ vựng, bài mẫu, luyện nói).</li>
+      <li>Mỗi nhóm có thêm <span class="newtag">MỚI</span> 1 đề chưa có trong lộ trình — bấm 🔊/🔁 để nghe rồi tự lập mind map 1 phút, lồng cụm C1 ở mục 4, ghi âm 2 phút + tự đặt 2 câu follow-up.</li>
+    </ul>
+  </div>
+
+  <!-- 1. FORMAT -->
+  <div class="card">
+    <h2>1. Format Part 3 chuẩn VSTEP</h2>
+    <div class="body">
+      <table>
+        <tr><th>Yếu tố</th><th>Chi tiết</th></tr>
+        <tr><td><b>Cấu trúc đề</b></td><td>Giám khảo đưa 1 <b>chủ đề</b>, đôi khi kèm <b>sơ đồ gợi ý (mind map)</b> với 2–3 nhánh ý chính</td></tr>
+        <tr><td><b>Thời gian chuẩn bị</b></td><td>1 phút (ghi từ khóa mind map, không viết câu)</td></tr>
+        <tr><td><b>Thời gian nói</b></td><td>~2 phút phát triển chủ đề + 2–4 câu hỏi phụ (follow-up) từ giám khảo</td></tr>
+        <tr><td><b>Nhiệm vụ</b></td><td>Phát triển chủ đề với 2–3 luận điểm rõ ràng (Point–Explain–Example) — <i>không cần "chọn"</i> như Part 2</td></tr>
+        <tr><td><b>Trọng tâm chấm điểm</b></td><td>Phát triển ý sâu &amp; mạch lạc, dùng đa dạng cụm nối, trả lời đúng trọng tâm câu hỏi follow-up</td></tr>
+      </table>
+      <p class="vi">👉 Ôn kỹ hơn về format tại <a href="ngay-29-part3-format-template.html">Ngày 29 — Template &amp; Mind map</a> và <a href="ngay-30-part3-format-followup.html">Ngày 30 — Cụm phát triển ý &amp; Follow-up</a>.</p>
+    </div>
+  </div>
+
+  <!-- 2. TEMPLATE MIND MAP -->
+  <div class="card">
+    <h2>2. Template mind map — học thuộc để không bao giờ bí</h2>
+    <div class="body">
+      <div class="struct">
+        <span><b>Intro</b>Nhắc lại chủ đề bằng lời của bạn, giới thiệu sẽ nói 2–3 ý</span>
+        <span><b>Point 1</b>Nêu ý 1 → Explain → Example</span>
+        <span><b>Point 2</b>Nêu ý 2 → Explain → Example</span>
+        <span><b>Point 3</b>Nêu ý 3 → Explain → Example (nếu còn thời gian)</span>
+        <span><b>Kết</b>Tóm tắt ngắn gọn lại ý chính</span>
+      </div>
+      <p class="vi">Trong 1 phút chuẩn bị, chỉ ghi <b>từ khóa cho 2–3 nhánh chính</b> (không viết câu đầy đủ). Mỗi nhánh khi nói sẽ được triển khai thành Point–Explain–Example, giúp bạn nói đủ ~2 phút mà không bị lạc đề hay lặp ý.</p>
+    </div>
+  </div>
+
+  <!-- 3. CỤM TỪ KHUNG SƯỜN -->
+  <div class="card">
+    <h2>3. Cụm từ khung sườn cốt lõi (học thuộc 14 cụm này)</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Cụm từ</th><th>Phiên âm</th><th>Bước</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">When it comes to…,</span></td><td><span class="say">(uên ít câms tu)</span><br><span class="ipa">/wen ɪt kʌmz tuː/</span></td><td class="pos">Intro</td><td class="vi">Khi nói đến…,</td><td>When it comes to education, there are many factors to consider.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">Let me start by saying that…</span></td><td><span class="say">(lét mi sta bai sê-ing đát)</span><br><span class="ipa">/let mi stɑːt baɪ ˈseɪɪŋ ðæt/</span></td><td class="pos">Intro</td><td class="vi">Để tôi bắt đầu bằng việc nói rằng…</td><td>Let me start by saying that this topic affects everyone differently.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">One of the main reasons is…</span></td><td><span class="say">(oăn óv đơ mên ri-dừns iz)</span><br><span class="ipa">/wʌn əv ðə meɪn ˈriːznz ɪz/</span></td><td class="pos">Point</td><td class="vi">Một trong những lý do chính là…</td><td>One of the main reasons is that it saves valuable time.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">Another point worth mentioning is…</span></td><td><span class="say">(ơ-na-đơ point uợt men-sừ-ning iz)</span><br><span class="ipa">/əˈnʌðə pɔɪnt wɜːθ ˈmenʃənɪŋ ɪz/</span></td><td class="pos">Point</td><td class="vi">Một điểm khác đáng nhắc đến là…</td><td>Another point worth mentioning is that it boosts long-term motivation.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">This is because…</span></td><td><span class="say">(đis iz bi-kóz)</span><br><span class="ipa">/ðɪs ɪz bɪˈkɒz/</span></td><td class="pos">Explain</td><td class="vi">Điều này là vì…</td><td>This is because people naturally value what benefits them directly.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">This can be explained by the fact that…</span></td><td><span class="say">(đis kơn bi ik-splênd bai đơ phéct đát)</span><br><span class="ipa">/ðɪs kən biː ɪkˈspleɪnd baɪ ðə fækt ðæt/</span></td><td class="pos">Explain</td><td class="vi">Điều này có thể giải thích bởi việc…</td><td>This can be explained by the fact that habits shape long-term outcomes.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">For instance, / For example,…</span></td><td><span class="say">(fo in-stừns / fo ríg-zăm-pồ)</span><br><span class="ipa">/fɔːr ˈɪnstəns, fɔːr ɪɡˈzɑːmpl/</span></td><td class="pos">Ví dụ</td><td class="vi">Chẳng hạn như,…</td><td>For instance, many companies now offer flexible working hours.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">As a result, / Consequently,…</span></td><td><span class="say">(ez ơ ri-dzăn / kón-si-quần-li)</span><br><span class="ipa">/əz ə rɪˈzʌlt, ˈkɒnsɪkwəntli/</span></td><td class="pos">Kết quả</td><td class="vi">Kết quả là, / Do đó,…</td><td>As a result, productivity has increased significantly.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">Moreover, / Furthermore,…</span></td><td><span class="say">(mo-rô-vờ / phợ-thơ-mo)</span><br><span class="ipa">/mɔːˈrəʊvər, ˈfɜːðəmɔː/</span></td><td class="pos">Thêm ý</td><td class="vi">Hơn nữa, / Hơn thế nữa,…</td><td>Moreover, it also helps reduce unnecessary costs.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">Not only… but also…</span></td><td><span class="say">(nót ôn-li bát ol-sâu)</span><br><span class="ipa">/nɒt ˈəʊnli bʌt ˈɔːlsəʊ/</span></td><td class="pos">Nhấn mạnh</td><td class="vi">Không chỉ… mà còn…</td><td>Not only does it save money, but it also protects the environment.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">On the other hand, / That said,…</span></td><td><span class="say">(on đi a-đơ hen / đát xet)</span><br><span class="ipa">/ɒn ði ˈʌðə hænd, ðæt sed/</span></td><td class="pos">Đối lập</td><td class="vi">Mặt khác, / Dù vậy,…</td><td>On the other hand, some people still prefer traditional methods.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">In other words,…</span></td><td><span class="say">(in a-đơ uợt-x)</span><br><span class="ipa">/ɪn ˈʌðə wɜːdz/</span></td><td class="pos">Diễn giải</td><td class="vi">Nói cách khác,…</td><td>In other words, the benefits outweigh the drawbacks.</td></tr>
+        <tr><td class="num">13</td><td><span class="en">To sum up, / Overall,…</span></td><td><span class="say">(tu săm âp / âu-vờ-rol)</span><br><span class="ipa">/tə sʌm ʌp, ˌəʊvərˈɔːl/</span></td><td class="pos">Kết</td><td class="vi">Tóm lại, / Nhìn chung,…</td><td>To sum up, the advantages are clear for most people.</td></tr>
+        <tr><td class="num">14</td><td><span class="en">Ultimately,…</span></td><td><span class="say">(ăn-ti-mịt-li)</span><br><span class="ipa">/ˈʌltɪmətli/</span></td><td class="pos">Kết</td><td class="vi">Cuối cùng,…</td><td>Ultimately, the choice depends on personal circumstances.</td></tr>
+      </table>
+      <p class="vi">👉 Bấm 🔊 trên từng cụm/ví dụ để nghe. Xem đầy đủ hơn tại <a href="ngay-29-part3-format-template.html">Ngày 29</a> và <a href="ngay-30-part3-format-followup.html">Ngày 30</a>.</p>
+    </div>
+  </div>
+
+  <!-- 3.5 NÂNG CẤP C1 -->
+  <div class="card">
+    <h2>4. Nâng cấp lên C1 — cụm nhấn mạnh, phản biện &amp; nhượng bộ tinh tế</h2>
+    <div class="body">
+      <p class="vi">14 cụm ở mục 3 đủ để phát triển ý mạch lạc ở B2. Để chạm C1, giám khảo cần nghe được <b>chiều sâu lập luận</b>: biết nhượng bộ quan điểm trái chiều rồi bảo vệ lại, chỉ ra khía cạnh ít ai để ý. Học thêm 10 cụm dưới đây, <b>trộn xen kẽ</b> với mục 3.</p>
+      <table class="main">
+        <tr><th>#</th><th>Cụm từ</th><th>Phiên âm</th><th>Bước</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">It goes without saying that…</span></td><td><span class="say">(ít gâu-z quiđ-aut sê-ing đát)</span><br><span class="ipa">/ɪt ɡəʊz wɪðˈaʊt ˈseɪɪŋ ðæt/</span></td><td class="pos">Intro/nhấn mạnh</td><td class="vi">Không cần phải nói cũng biết rằng…</td><td>It goes without saying that technology has transformed the way we work.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">There's no denying that…</span></td><td><span class="say">(đe-z nâu đi-nai-ing đát)</span><br><span class="ipa">/ðeəz nəʊ dɪˈnaɪɪŋ ðæt/</span></td><td class="pos">Nhấn mạnh</td><td class="vi">Không thể phủ nhận rằng…</td><td>There's no denying that climate change poses a serious threat.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">A case in point would be…</span></td><td><span class="say">(ơ kêis in point quợt bi)</span><br><span class="ipa">/ə keɪs ɪn pɔɪnt wʊd bi/</span></td><td class="pos">Ví dụ</td><td class="vi">Một ví dụ điển hình là…</td><td>A case in point would be the rise of remote working after the pandemic.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">By and large, / On the whole,…</span></td><td><span class="say">(bai ợn lac-giơ / on đơ hâu-l)</span><br><span class="ipa">/baɪ ənd lɑːdʒ, ɒn ðə həʊl/</span></td><td class="pos">Tổng quát</td><td class="vi">Nhìn chung thì,…</td><td>By and large, the benefits of urbanization outweigh its drawbacks.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">This is by no means a straightforward issue</span></td><td><span class="say">(đis iz bai nâu min-z ơ streit-fo-quợt í-shu)</span><br><span class="ipa">/ðɪs ɪz baɪ nəʊ miːnz ə ˌstreɪtˈfɔːwəd ˈɪʃuː/</span></td><td class="pos">Nêu độ phức tạp</td><td class="vi">Đây hoàn toàn không phải là một vấn đề đơn giản</td><td>This is by no means a straightforward issue, as it involves both economic and ethical concerns.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">What's often overlooked is…</span></td><td><span class="say">(uóts óp-phừn âu-vơ-lúc-t iz)</span><br><span class="ipa">/wɒts ˈɒfn ˌəʊvəˈlʊkt ɪz/</span></td><td class="pos">Điểm sâu sắc</td><td class="vi">Điều thường bị bỏ qua là…</td><td>What's often overlooked is the psychological impact of social media.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">To play devil's advocate for a moment,…</span></td><td><span class="say">(tu plê đé-vừl-x át-vơ-kịt fo ơ mâu-mừn-t)</span><br><span class="ipa">/tə pleɪ ˈdevlz ˈædvəkət fɔːr ə ˈməʊmənt/</span></td><td class="pos">Phản biện</td><td class="vi">Đóng vai người phản biện một chút thì,…</td><td>To play devil's advocate for a moment, one could argue that regulation stifles innovation.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">That being said, / Be that as it may,…</span></td><td><span class="say">(đát bi-ing xét / bi đát ez ít mê)</span><br><span class="ipa">/ðæt ˈbiːɪŋ sed, bi ðæt əz ɪt meɪ/</span></td><td class="pos">Chuyển ý đối lập</td><td class="vi">Dù vậy,…</td><td>That being said, not everyone has equal access to these opportunities.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">Herein lies the real challenge:…</span></td><td><span class="say">(hia-rin lai-z đơ ri-ừl chá-lừn-giơ)</span><br><span class="ipa">/ˌhɪərˈɪn laɪz ðə rɪəl ˈtʃælɪndʒ/</span></td><td class="pos">Phân tích sâu</td><td class="vi">Đây chính là thách thức thực sự:…</td><td>Herein lies the real challenge: balancing economic growth with environmental protection.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">It could be argued that…, though I'd contend that…</span></td><td><span class="say">(ít cợt bi a-giu-đờ đát đâu ai-đờ cợn-ten-đờ đát)</span><br><span class="ipa">/ɪt kʊd bi ˈɑːɡjuːd ðæt ðəʊ aɪd kənˈtend ðæt/</span></td><td class="pos">Lập luận + phản biện</td><td class="vi">Có thể lập luận rằng…, song tôi cho rằng…</td><td>It could be argued that social media connects people, though I'd contend that it often does the opposite.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. FOLLOW-UP -->
+  <div class="tip">
+    <h3>🔗 5. Chiến lược trả lời câu hỏi phụ (Follow-up) — khác biệt lớn nhất với Part 2</h3>
+    <div class="struct">
+      <span><b>Why…?</b>Nêu lý do ngắn gọn (1 câu) + giải thích/ví dụ (1 câu)</span>
+      <span><b>Do you think…?</b>Trả lời quan điểm rõ ràng (Yes/No/To some extent) + lý do</span>
+      <span><b>How…?</b>Mô tả cách thức/quá trình ngắn gọn, có thể liệt kê 1–2 bước</span>
+    </div>
+    <p class="vi">👉 Câu trả lời follow-up chỉ cần <b>20–30 giây</b>, không cần đủ 3 điểm như phần nói chính — quan trọng là trả lời <b>đúng trọng tâm câu hỏi</b> và có ít nhất 1 lý do/ví dụ.</p>
+    <div class="chips">
+      <span>Well, personally, I think…<i>À, cá nhân tôi nghĩ…</i></span>
+      <span>To some extent, yes.<i>Ở một mức độ nào đó thì đúng vậy.</i></span>
+      <span>Not necessarily.<i>Không hẳn vậy.</i></span>
+      <span>The way I see it,…<i>Theo cách tôi nhìn nhận thì…</i></span>
+      <span>It really depends on…<i>Điều đó thực sự phụ thuộc vào…</i></span>
+      <span>Simply put,…<i>Nói đơn giản thì,…</i></span>
+    </div>
+  </div>
+
+  <!-- 5. CÁC NHÓM DẠNG ĐỀ -->
+  <div class="card">
+    <h2>6. Toàn bộ dạng đề Part 3 — chia theo 6 nhóm chủ đề</h2>
+    <div class="body">
+
+      <div class="grp">
+        <h3>🎓 Nhóm 1 — Giáo dục &amp; học tập suốt đời</h3>
+        <ul class="toplist">
+          <li><a href="ngay-31-benefits-learning-english.html">Benefits of learning English</a><i>Lợi ích học tiếng Anh</i></li>
+          <li><a href="ngay-34-benefits-reading.html">Benefits of reading books</a><i>Lợi ích của đọc sách</i></li>
+          <li><a href="ngay-38-internet-education.html">The internet in education</a><i>Internet trong giáo dục</i></li>
+          <li><a href="ngay-76-lifelong-learning.html">The importance of lifelong learning</a><i>Tầm quan trọng học suốt đời</i></li>
+        </ul>
+        <div class="q">
+          <p class="ques"><span class="newtag">MỚI</span>Talk about the importance of critical thinking skills in education.<i>Hãy nói về tầm quan trọng của tư duy phản biện trong giáo dục.</i></p>
+        </div>
+        <div class="struct">
+          <span><b>Nhánh 1</b>sharpens problem-solving &amp; analytical reasoning</span>
+          <span><b>Nhánh 2</b>builds resilience against misinformation &amp; bias</span>
+          <span><b>Nhánh 3</b>leads to more informed, independent decision-making</span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h3>💪 Nhóm 2 — Sức khỏe &amp; lối sống</h3>
+        <ul class="toplist">
+          <li><a href="ngay-32-physical-exercise.html">Importance of physical exercise</a><i>Tầm quan trọng của tập thể dục</i></li>
+          <li><a href="ngay-40-healthy-eating.html">Healthy eating habits</a><i>Thói quen ăn uống lành mạnh</i></li>
+          <li><a href="ngay-57-balancing-work-life.html">Balancing work and life</a><i>Cân bằng công việc và cuộc sống</i></li>
+        </ul>
+        <div class="q">
+          <p class="ques"><span class="newtag">MỚI</span>Talk about the effects of stress on health.<i>Hãy nói về tác động của căng thẳng đối với sức khỏe.</i></p>
+        </div>
+        <div class="struct">
+          <span><b>Nhánh 1</b>physical toll — disrupted sleep, weakened immunity</span>
+          <span><b>Nhánh 2</b>psychological toll — chronic anxiety, burnout</span>
+          <span><b>Nhánh 3</b>coping strategies — exercise, mindfulness, social support</span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h3>💻 Nhóm 3 — Công nghệ &amp; truyền thông</h3>
+        <ul class="toplist">
+          <li><a href="ngay-33-impact-technology.html">Impact of technology on life</a><i>Tác động của công nghệ</i></li>
+          <li><a href="ngay-41-social-media.html">The impact of social media</a><i>Tác động của mạng xã hội</i></li>
+          <li><a href="ngay-58-influence-advertising.html">The influence of advertising</a><i>Ảnh hưởng của quảng cáo</i></li>
+          <li><a href="ngay-79-influence-role-models.html">The influence of celebrities and role models</a><i>Ảnh hưởng của người nổi tiếng</i></li>
+          <li><a href="ngay-96-mass-media.html">The role of mass media in society</a><i>Vai trò của truyền thông đại chúng</i></li>
+        </ul>
+        <div class="q">
+          <p class="ques"><span class="newtag">MỚI</span>Talk about the impact of artificial intelligence on daily life.<i>Hãy nói về tác động của trí tuệ nhân tạo đến cuộc sống hằng ngày.</i></p>
+        </div>
+        <div class="struct">
+          <span><b>Nhánh 1</b>convenience through automation &amp; efficiency</span>
+          <span><b>Nhánh 2</b>disruption to traditional job markets</span>
+          <span><b>Nhánh 3</b>growing concerns over data privacy &amp; surveillance</span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h3>🌍 Nhóm 4 — Môi trường &amp; đô thị hóa</h3>
+        <ul class="toplist">
+          <li><a href="ngay-35-protecting-environment.html">Protecting the environment</a><i>Bảo vệ môi trường</i></li>
+          <li><a href="ngay-36-public-transport.html">Advantages of public transport</a><i>Lợi ích giao thông công cộng</i></li>
+          <li><a href="ngay-37-city-vs-countryside.html">Living in the city vs countryside</a><i>Sống ở thành phố / nông thôn</i></li>
+          <li><a href="ngay-77-urbanization.html">Urbanization and its effects</a><i>Đô thị hóa và tác động</i></li>
+          <li><a href="ngay-78-government-environment.html">The role of government in protecting the environment</a><i>Vai trò chính phủ bảo vệ môi trường</i></li>
+          <li><a href="ngay-95-climate-change.html">The effects of climate change</a><i>Tác động của biến đổi khí hậu</i></li>
+        </ul>
+        <div class="q">
+          <p class="ques"><span class="newtag">MỚI</span>Talk about the causes and effects of air pollution in cities.<i>Hãy nói về nguyên nhân và hậu quả của ô nhiễm không khí ở thành phố.</i></p>
+        </div>
+        <div class="struct">
+          <span><b>Nhánh 1</b>root causes — vehicle emissions, industrial output</span>
+          <span><b>Nhánh 2</b>far-reaching effects — respiratory illness, climate disruption</span>
+          <span><b>Nhánh 3</b>mitigation — green transport, stricter regulation</span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h3>🤝 Nhóm 5 — Xã hội, gia đình &amp; văn hóa</h3>
+        <ul class="toplist">
+          <li><a href="ngay-39-importance-friendship.html">The importance of friendship</a><i>Tầm quan trọng của tình bạn</i></li>
+          <li><a href="ngay-59-preserving-traditional-culture.html">Preserving traditional culture</a><i>Gìn giữ văn hóa truyền thống</i></li>
+          <li><a href="ngay-74-role-of-family.html">The role of family in society</a><i>Vai trò của gia đình</i></li>
+          <li><a href="ngay-94-cultural-exchange.html">The importance of cultural exchange</a><i>Tầm quan trọng của giao lưu văn hóa</i></li>
+          <li><a href="ngay-97-gender-equality-workplace.html">Gender equality in the workplace</a><i>Bình đẳng giới trong công việc</i></li>
+          <li><a href="ngay-98-value-of-failure.html">The value of failure and learning from mistakes</a><i>Giá trị của thất bại</i></li>
+        </ul>
+        <div class="q">
+          <p class="ques"><span class="newtag">MỚI</span>Talk about the role of traditions in modern society.<i>Hãy nói về vai trò của truyền thống trong xã hội hiện đại.</i></p>
+        </div>
+        <div class="struct">
+          <span><b>Nhánh 1</b>anchors cultural identity &amp; sense of belonging</span>
+          <span><b>Nhánh 2</b>bridges connection across generations</span>
+          <span><b>Nhánh 3</b>requires striking a balance with modern demands</span>
+        </div>
+      </div>
+
+      <div class="grp">
+        <h3>💼 Nhóm 6 — Công việc &amp; nghệ thuật</h3>
+        <ul class="toplist">
+          <li><a href="ngay-54-importance-teamwork.html">The importance of teamwork</a><i>Tầm quan trọng của làm việc nhóm</i></li>
+          <li><a href="ngay-55-working-from-home.html">Working from home</a><i>Làm việc tại nhà</i></li>
+          <li><a href="ngay-56-role-art-music.html">The role of art and music in society</a><i>Vai trò của nghệ thuật và âm nhạc</i></li>
+          <li><a href="ngay-75-impact-globalization.html">The impact of globalization</a><i>Tác động của toàn cầu hóa</i></li>
+        </ul>
+        <div class="q">
+          <p class="ques"><span class="newtag">MỚI</span>Talk about the importance of creativity in the workplace.<i>Hãy nói về tầm quan trọng của sự sáng tạo trong công việc.</i></p>
+        </div>
+        <div class="struct">
+          <span><b>Nhánh 1</b>drives innovation &amp; fresh perspectives</span>
+          <span><b>Nhánh 2</b>enables more effective problem-solving</span>
+          <span><b>Nhánh 3</b>creates a lasting competitive edge</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. ĐỒNG HỒ LUYỆN TẬP -->
+  <div class="card">
+    <h2>7. Đồng hồ luyện tập — 1 phút chuẩn bị + 2 phút nói</h2>
+    <div class="body">
+      <p class="vi">Bấm <b>Bắt đầu</b> để luyện đúng áp lực thời gian thi thật: 1 phút ghi từ khóa mind map, hết giờ sẽ có tiếng báo và tự chuyển sang 2 phút nói; hết 2 phút sẽ báo lại để bạn dừng ghi âm.</p>
+      <div class="timer" id="examTimer">
+        <div>
+          <b id="timerPhase">📝 Chuẩn bị</b>
+          <div id="timerDisplay" style="font-size:32px;font-weight:700;color:#fff;margin-top:4px">01:00</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button id="timerStart" class="replabel">▶ Bắt đầu</button>
+        <button id="timerReset" class="replabel" style="background:#64748b">↺ Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự luyện với mọi dạng đề</h3>
+    <ul>
+      <li>Đọc đề, lập mind map 2–3 nhánh từ khóa trong 1 phút (không viết câu hoàn chỉnh).</li>
+      <li>Nói ~2 phút theo khung <b>Intro → Point–Explain–Example (x2–3) → Kết</b>, dùng ít nhất 3 cụm ở mục 3 + 1 cụm nâng cao C1 ở mục 4.</li>
+      <li>Tự đặt 2 câu follow-up (1 câu Why…?, 1 câu Do you think…?) và trả lời trong 20–30 giây mỗi câu.</li>
+      <li>Nghe lại, kiểm tra: mind map có đủ nhánh không trùng lặp? Mỗi nhánh có ví dụ cụ thể không? Follow-up có đúng trọng tâm không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Quay lại <a href="lo-trinh-vstep-speaking.html">lộ trình tổng 100 ngày</a> để theo đúng lịch học mỗi ngày. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function inject(){
+  document.querySelectorAll('td .en').forEach(el=>{
+    const btn = makeBtn(el.textContent.trim());
+    el.after(btn);
+    const tr = el.closest('tr');
+    const viCell = tr ? tr.querySelector('td.vi') : null;
+    if(viCell){
+      const enText = el.textContent.trim();
+      const viText = viCell.textContent.trim();
+      const rep = document.createElement('button');
+      rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+      rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+      rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enText, viText, rep); });
+      btn.after(rep);
+    }
+  });
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+  });
+}
+inject();
+
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+
+/* ===== ĐỒNG HỒ LUYỆN TẬP (1' chuẩn bị + 2' nói) ===== */
+(function(){
+  const PREP_TIME = 60, SPEAK_TIME = 120;
+  let remaining = PREP_TIME, phase = 'prep', ticking = null;
+  const displayEl = document.getElementById('timerDisplay');
+  const phaseEl = document.getElementById('timerPhase');
+  const startBtn = document.getElementById('timerStart');
+  const resetBtn = document.getElementById('timerReset');
+  if(!displayEl || !startBtn) return;
+
+  function fmt(s){
+    const m = Math.floor(s/60), sec = s%60;
+    return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  }
+  function render(){
+    displayEl.textContent = fmt(remaining);
+    phaseEl.textContent = phase==='prep' ? '📝 Chuẩn bị' : '🗣️ Đang nói';
+  }
+  function beep(freq, dur){
+    try{
+      const ctx = new (window.AudioContext||window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.frequency.value = freq; osc.type = 'sine';
+      osc.connect(gain); gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      osc.start(); osc.stop(ctx.currentTime + dur);
+      setTimeout(()=>ctx.close(), (dur+0.1)*1000);
+    }catch(e){}
+  }
+  function tick(){
+    remaining--;
+    if(remaining <= 0){
+      if(phase === 'prep'){
+        phase = 'speak'; remaining = SPEAK_TIME;
+        beep(880, 0.25);
+        setStatus('🗣️ Hết giờ chuẩn bị — bắt đầu nói 2 phút!');
+      } else {
+        beep(660, 0.4);
+        setTimeout(()=>beep(660, 0.4), 450);
+        stopTimer();
+        setStatus('✓ Hết 2 phút nói — nghe lại bài ghi âm của bạn.');
+        render();
+        return;
+      }
+    }
+    render();
+  }
+  function startTimer(){
+    if(ticking) return;
+    startBtn.textContent = '⏸ Đang chạy…';
+    ticking = setInterval(tick, 1000);
+  }
+  function stopTimer(){
+    clearInterval(ticking); ticking = null;
+    startBtn.textContent = '▶ Bắt đầu';
+  }
+  startBtn.addEventListener('click', ()=>{
+    if(ticking){ stopTimer(); return; }
+    startTimer();
+  });
+  resetBtn.addEventListener('click', ()=>{
+    stopTimer(); phase = 'prep'; remaining = PREP_TIME; render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

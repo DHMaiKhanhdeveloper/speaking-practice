@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày 58 — The Influence of Advertising</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22c55e; --warn:#fbbf24; --line:#334155; --p1:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#111c34);color:var(--ink);line-height:1.65;padding:0 0 60px}
+  header{padding:30px 20px 22px;text-align:center;background:radial-gradient(circle at top,#6b214f55,transparent)}
+  header .tag{display:inline-block;background:var(--p1);color:#0b1324;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+  header h1{margin:4px 0 4px;font-size:27px;color:#fff}
+  header p{margin:2px 0;color:var(--muted)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .card>h2{margin:0;padding:14px 18px;background:var(--card2);font-size:18px;border-left:4px solid var(--accent)}
+  .card .body{padding:14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card2);position:sticky}
+  .en{color:#fff;font-weight:600}
+  .ipa{color:var(--accent);font-size:13px}
+  .say{color:var(--accent2);font-size:13px}
+  .pos{color:var(--warn);font-size:13px;font-style:italic;white-space:nowrap}
+  .num{color:var(--muted);text-align:center;font-size:13px}
+  .vi{color:var(--muted)}
+  .q{margin:14px 0;padding:12px 14px;background:#0b1324;border-radius:10px;border-left:3px solid var(--accent)}
+  .q .ques{color:var(--accent2);font-weight:600;margin-bottom:6px}
+  .q .ques i{display:block;color:var(--muted);font-weight:400;font-size:13px;font-style:italic;margin-top:2px}
+  .q .ans{margin:0}
+  .q .hl{color:var(--warn);font-weight:600}
+  .q .note{color:var(--muted);font-size:13px;margin-top:6px;font-style:italic}
+  .q .trans{margin:8px 0 0;color:#cbd5e1;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
+  .q .trans b{color:var(--accent2)}
+  .q .vocab{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .q .vocab b{color:var(--accent)}
+  .q .vocab em{color:var(--muted);font-style:normal}
+  table.vtab{margin-top:8px;font-size:13px}
+  table.vtab th{font-size:12px;padding:6px 8px}
+  table.vtab td{padding:6px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .chips span{background:#0b1324;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:14px;color:#fff}
+  .chips span i{display:block;color:var(--muted);font-size:12px;font-style:normal;margin-top:2px}
+  .tip{background:#0b1324;border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .tip h3{margin:0 0 6px;color:var(--warn)}
+  .timer{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .timer div{flex:1;min-width:150px;background:#0b1324;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .timer b{color:var(--accent);font-size:20px}
+  ul{margin:6px 0;padding-left:20px}
+  .struct{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .struct span{flex:1;min-width:120px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+  .struct span b{display:block;color:var(--accent);font-size:15px}
+  a{color:var(--accent)}
+  audio{width:100%}
+  .spk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    margin-left:6px;border:none;border-radius:6px;background:var(--accent);color:#0b1324;
+    font-size:12px;cursor:pointer;vertical-align:middle;padding:0 5px;line-height:1}
+  .spk:hover{background:#7dd3fc}
+  .spk:active{transform:scale(.9)}
+  .spk.speaking{background:var(--accent2);animation:pulse .8s infinite}
+  .spk.rep{background:#a78bfa}
+  .spk.rep:hover{background:#c4b5fd}
+  .spk.rep.looping{background:#f472b6;color:#0b1324;animation:pulse .8s infinite}
+  .replabel{display:inline-flex;align-items:center;gap:5px;margin:10px 8px 2px 0;
+    border:none;border-radius:8px;background:#a78bfa;color:#0b1324;font-weight:600;
+    font-size:12.5px;padding:6px 12px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .replabel:hover{background:#c4b5fd}
+  .replabel.looping{background:#f472b6;animation:pulse .8s infinite}
+  @keyframes pulse{50%{opacity:.5}}
+  .ratebar{position:fixed;top:10px;right:10px;z-index:50;background:#0b1324ee;backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);box-shadow:0 4px 14px #0008}
+  .ratebar button[data-loop].on{background:#a78bfa;color:#0b1324;font-weight:700}
+  .ratebar b{color:var(--muted)}
+  .ratebar button{background:#243449;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+  .ratebar button.on{background:var(--accent);color:#0b1324;font-weight:700}
+</style>
+</head>
+<body>
+<div class="ratebar">
+  <b>🔊 Tốc độ:</b>
+  <button data-rate="0.7">Chậm</button>
+  <button data-rate="0.85" class="on">Vừa</button>
+  <button data-rate="1">Thường</button>
+  <button id="testBtn" style="background:#22c55e;color:#0b1324;font-weight:700"
+    onclick="try{speechSynthesis.cancel();var vs=speechSynthesis.getVoices();var lv=vs.find(function(v){return v.localService&&/^en/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)});var u=new SpeechSynthesisUtterance('Testing one two three. Hello!');u.rate=0.9;if(lv)u.voice=lv;speechSynthesis.speak(u);document.getElementById('spkStatus').textContent='Đọc bằng: '+(lv?lv.name:'mặc định')+' ('+vs.length+' giọng)';}catch(e){document.getElementById('spkStatus').textContent='LỖI: '+e.message;}">Test 🔊</button>
+  <span style="border-left:1px solid var(--line);align-self:stretch;margin:0 2px"></span>
+  <b>🔁 Lặp:</b>
+  <button data-loop="3">×3</button>
+  <button data-loop="5">×5</button>
+  <button data-loop="0" class="on">∞</button>
+  <span id="spkStatus" style="color:#fbbf24;max-width:240px">nhấn Test 🔊</span>
+</div>
+<header>
+  <span class="tag">NGÀY 58 · PART 3</span>
+  <h1>📢 The Influence of Advertising — Ảnh hưởng của quảng cáo</h1>
+  <p>Tuần 9 · Topic Development · Mục tiêu: nói mạch lạc ~2 phút với 3 điểm chính + xử lý tốt follow-up</p>
+</header>
+
+<div class="wrap">
+
+  <!-- KHUNG GIỜ -->
+  <div class="card">
+    <h2>⏱️ Khung 60 phút hôm nay</h2>
+    <div class="body">
+      <div class="timer">
+        <div><b>15'</b><br>Học từ vựng chủ đề (mục 2)</div>
+        <div><b>10'</b><br>Lập mind map 1 phút (mục 1)</div>
+        <div><b>20'</b><br>Đọc bài mẫu + 2 follow-up (mục 3)</div>
+        <div><b>15'</b><br>Tự nói 2 phút + follow-up, <u>ghi âm</u></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MIND MAP -->
+  <div class="card">
+    <h2>1. Mind map keyword — 1 phút chuẩn bị</h2>
+    <div class="body">
+      <p class="vi">Đề: <i>"Talk about the influence of advertising on consumers' behavior."</i> Trong 1 phút, chỉ ghi từ khóa cho 3 nhánh chính — không viết câu hoàn chỉnh.</p>
+      <div class="struct">
+        <span><b>Nhánh 1</b>informing consumers about new products</span>
+        <span><b>Nhánh 2</b>encouraging unnecessary spending / impulse buying</span>
+        <span><b>Nhánh 3</b>targeted ads on social media raising privacy concerns</span>
+      </div>
+      <p class="vi">👉 Khi nói, mỗi nhánh sẽ được triển khai theo cấu trúc <b>Point → Explain → Example</b>, giúp bạn nói đủ ~2 phút một cách có tổ chức, không lan man.</p>
+    </div>
+  </div>
+
+  <!-- 2. TỪ VỰNG -->
+  <div class="card">
+    <h2>2. Từ vựng &amp; cụm từ chủ đề</h2>
+    <div class="body">
+      <table class="main">
+        <tr><th>#</th><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td class="num">1</td><td><span class="en">to persuade</span></td><td><span class="say">(tu pơ-x-uê-đ)</span><br><span class="ipa">/tə pəˈsweɪd/</span></td><td class="pos">v</td><td class="vi">thuyết phục</td><td>Advertisers use emotional stories to persuade people to buy their products.</td></tr>
+        <tr><td class="num">2</td><td><span class="en">consumer behavior</span></td><td><span class="say">(cơn-x-ju-mơ bi-hê-vi-ơ)</span><br><span class="ipa">/kənˈsjuːmə bɪˈheɪvjə/</span></td><td class="pos">n phr.</td><td class="vi">hành vi tiêu dùng</td><td>Advertising has a strong influence on consumer behavior in modern society.</td></tr>
+        <tr><td class="num">3</td><td><span class="en">impulse buying</span></td><td><span class="say">(im-pân-x bai-ing)</span><br><span class="ipa">/ˈɪmpʌls ˈbaɪɪŋ/</span></td><td class="pos">n phr.</td><td class="vi">mua sắm bốc đồng</td><td>Flashy commercials often lead to impulse buying, especially during sales.</td></tr>
+        <tr><td class="num">4</td><td><span class="en">brand awareness</span></td><td><span class="say">(brend ơ-uê-nợ-x)</span><br><span class="ipa">/brænd əˈweənəs/</span></td><td class="pos">n phr.</td><td class="vi">nhận diện thương hiệu</td><td>Companies spend millions to build brand awareness among young consumers.</td></tr>
+        <tr><td class="num">5</td><td><span class="en">a target audience</span></td><td><span class="say">(ơ ta-git o-đi-ần-x)</span><br><span class="ipa">/ə ˈtɑːɡɪt ˈɔːdiəns/</span></td><td class="pos">n phr.</td><td class="vi">đối tượng khách hàng mục tiêu</td><td>This ad campaign was designed for a target audience of teenagers.</td></tr>
+        <tr><td class="num">6</td><td><span class="en">misleading advertisement</span></td><td><span class="say">(mít-x-li-đing ợt-vơ-tít-mần-t)</span><br><span class="ipa">/mɪsˈliːdɪŋ ədˈvɜːtɪsmənt/</span></td><td class="pos">n phr.</td><td class="vi">quảng cáo gây hiểu lầm</td><td>Some misleading advertisements exaggerate a product's benefits.</td></tr>
+        <tr><td class="num">7</td><td><span class="en">to influence a decision</span></td><td><span class="say">(tu in-phờ-lu-ần-x ơ đi-x-i-sờn)</span><br><span class="ipa">/tə ˈɪnfluəns ə dɪˈsɪʒn/</span></td><td class="pos">v phr.</td><td class="vi">tác động đến quyết định</td><td>Celebrity endorsements can strongly influence a decision to purchase.</td></tr>
+        <tr><td class="num">8</td><td><span class="en">celebrity endorsement</span></td><td><span class="say">(xơ-le-bri-ti in-đo-x-mần-t)</span><br><span class="ipa">/səˈlebrəti ɪnˈdɔːsmənt/</span></td><td class="pos">n phr.</td><td class="vi">việc người nổi tiếng quảng cáo sản phẩm</td><td>Celebrity endorsement is a common strategy used to attract customers.</td></tr>
+        <tr><td class="num">9</td><td><span class="en">to promote a product</span></td><td><span class="say">(tu pro-mâu-t ơ prot-ợt)</span><br><span class="ipa">/tə prəˈməʊt ə ˈprɒdʌkt/</span></td><td class="pos">v phr.</td><td class="vi">quảng bá sản phẩm</td><td>Brands often use social media influencers to promote a product.</td></tr>
+        <tr><td class="num">10</td><td><span class="en">catchy slogan</span></td><td><span class="say">(ket-chi x-lâu-gần)</span><br><span class="ipa">/ˈkætʃi ˈsləʊɡən/</span></td><td class="pos">n phr.</td><td class="vi">khẩu hiệu dễ nhớ</td><td>A catchy slogan can stay in people's minds for years.</td></tr>
+        <tr><td class="num">11</td><td><span class="en">targeted ads</span></td><td><span class="say">(ta-git-tịt ét-x)</span><br><span class="ipa">/ˈtɑːɡɪtɪd ædz/</span></td><td class="pos">n phr.</td><td class="vi">quảng cáo nhắm mục tiêu</td><td>Targeted ads on social media are based on users' browsing history.</td></tr>
+        <tr><td class="num">12</td><td><span class="en">disposable income</span></td><td><span class="say">(đi-x-pâu-zơ-bồ in-cấm)</span><br><span class="ipa">/dɪˈspəʊzəbl ˈɪnkʌm/</span></td><td class="pos">n phr.</td><td class="vi">thu nhập khả dụng</td><td>People with more disposable income tend to respond more to advertising.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. BÀI MẪU -->
+  <div class="card">
+    <h2>3. Bài nói mẫu (~2 phút) + 2 câu follow-up</h2>
+    <div class="body">
+
+      <div class="q">
+        <p class="ques">Model answer — Talk about the influence of advertising on consumers' behavior.<i>Bài mẫu — Hãy nói về ảnh hưởng của quảng cáo đến hành vi tiêu dùng.</i></p>
+        <p class="ans"><span class="hl">When it comes to</span> advertising, I believe it has a significant <span class="hl">influence</span> on <span class="hl">consumer behavior</span>, shaping the way people think about and purchase products. <span class="hl">One of the main reasons</span> advertising is so influential is that it helps <span class="hl">inform consumers about new products</span> and services they might not otherwise know about. <span class="hl">This is because</span> companies use TV commercials, billboards, and online ads to introduce features and benefits directly to potential buyers. <span class="hl">For instance,</span> when a new smartphone is launched, advertisements quickly spread information about its camera or battery life to millions of viewers. <span class="hl">Moreover,</span> a <span class="hl">catchy slogan</span> combined with <span class="hl">celebrity endorsement</span> can make a brand instantly recognizable, which boosts <span class="hl">brand awareness</span>. <span class="hl">On the other hand,</span> advertising can also <span class="hl">encourage unnecessary spending</span> and <span class="hl">impulse buying</span>, since flashy commercials and limited-time offers are designed to trigger emotional reactions rather than rational decisions. <span class="hl">As a result,</span> many consumers end up purchasing things they don't really need, especially when they have more <span class="hl">disposable income</span>. <span class="hl">Another point worth mentioning is</span> that <span class="hl">targeted ads</span> on social media, which track users' browsing habits to reach a specific <span class="hl">target audience</span>, have raised serious concerns about privacy. <span class="hl">This can be explained by the fact that</span> platforms collect personal data to predict what people are likely to buy, which many users find intrusive. <span class="hl">To sum up,</span> while advertising plays a useful role in informing consumers and building brand recognition, it can also promote overspending and threaten personal privacy, so I think stricter regulations are needed to protect consumers.</p>
+        <p class="trans"><b>Dịch:</b> Khi nói đến quảng cáo, tôi tin rằng nó có ảnh hưởng đáng kể đến hành vi tiêu dùng, định hình cách mọi người suy nghĩ và mua sắm sản phẩm. Một trong những lý do chính khiến quảng cáo có sức ảnh hưởng lớn là nó giúp thông báo cho người tiêu dùng về các sản phẩm và dịch vụ mới mà họ có thể chưa biết đến. Điều này là vì các công ty sử dụng quảng cáo truyền hình, biển quảng cáo và quảng cáo trực tuyến để giới thiệu trực tiếp tính năng và lợi ích đến người mua tiềm năng. Chẳng hạn, khi một chiếc điện thoại thông minh mới ra mắt, quảng cáo nhanh chóng lan truyền thông tin về camera hoặc thời lượng pin của nó đến hàng triệu người xem. Hơn nữa, một khẩu hiệu dễ nhớ kết hợp với việc người nổi tiếng quảng cáo có thể khiến một thương hiệu được nhận diện ngay lập tức, giúp nâng cao độ nhận diện thương hiệu. Mặt khác, quảng cáo cũng có thể khuyến khích chi tiêu không cần thiết và mua sắm bốc đồng, vì các quảng cáo bắt mắt và ưu đãi có thời hạn được thiết kế để kích hoạt phản ứng cảm xúc hơn là quyết định lý trí. Kết quả là, nhiều người tiêu dùng cuối cùng mua những thứ họ không thực sự cần, đặc biệt khi họ có nhiều thu nhập khả dụng hơn. Một điểm khác đáng nhắc đến là quảng cáo nhắm mục tiêu trên mạng xã hội, vốn theo dõi thói quen lướt web của người dùng để tiếp cận một nhóm khách hàng mục tiêu cụ thể, đã gây ra những lo ngại nghiêm trọng về quyền riêng tư. Điều này có thể giải thích bởi việc các nền tảng thu thập dữ liệu cá nhân để dự đoán những gì mọi người có khả năng mua, điều mà nhiều người dùng cảm thấy xâm phạm. Tóm lại, mặc dù quảng cáo đóng vai trò hữu ích trong việc thông tin cho người tiêu dùng và xây dựng nhận diện thương hiệu, nó cũng có thể thúc đẩy chi tiêu quá mức và đe dọa quyền riêng tư cá nhân, vì vậy tôi nghĩ cần có các quy định chặt chẽ hơn để bảo vệ người tiêu dùng.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">billboard</span></td><td><span class="say">(bin-bo-đ)</span><br><span class="ipa">/ˈbɪlbɔːd/</span></td><td class="pos">n</td><td class="vi">biển quảng cáo lớn</td></tr>
+            <tr><td><span class="en">emotional reaction</span></td><td><span class="say">(i-mâu-sồ-nồ ri-ec-sờn)</span><br><span class="ipa">/ɪˈməʊʃənl riˈækʃn/</span></td><td class="pos">n phr.</td><td class="vi">phản ứng cảm xúc</td></tr>
+            <tr><td><span class="en">intrusive</span></td><td><span class="say">(in-tru-x-iv)</span><br><span class="ipa">/ɪnˈtruːsɪv/</span></td><td class="pos">adj</td><td class="vi">xâm phạm, xâm nhập</td></tr>
+            <tr><td><span class="en">regulation</span></td><td><span class="say">(re-ghiu-lê-sờn)</span><br><span class="ipa">/ˌreɡjuˈleɪʃn/</span></td><td class="pos">n</td><td class="vi">quy định</td></tr>
+          </table>
+        </div>
+        <p class="note">Đếm nhanh: câu 1 = Intro, câu 2-4 = Point 1 (informing consumers), câu 5-7 = Point 2 (impulse buying), câu 8-9 = Point 3 (privacy concerns), câu 10 = Kết.</p>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 1: Do advertisements influence what you buy?<i>Quảng cáo có ảnh hưởng đến những gì bạn mua không?</i></p>
+        <p class="ans">Yes, I have to admit that advertisements <span class="hl">do influence some of my purchases</span>, especially when it comes to new gadgets or clothing brands. Seeing a well-made commercial or reading positive reviews online often makes me curious enough to try a product. However, I try to compare prices and check reviews before buying, so I don't end up wasting money on something I don't really need.</p>
+        <p class="trans"><b>Dịch:</b> Vâng, tôi phải thừa nhận rằng quảng cáo thực sự ảnh hưởng đến một số việc mua sắm của tôi, đặc biệt là khi nói đến các thiết bị công nghệ mới hoặc thương hiệu quần áo. Việc xem một quảng cáo được làm tốt hoặc đọc các đánh giá tích cực trên mạng thường khiến tôi đủ tò mò để thử một sản phẩm. Tuy nhiên, tôi cố gắng so sánh giá và kiểm tra đánh giá trước khi mua, để không lãng phí tiền vào thứ mình thực sự không cần.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">gadget</span></td><td><span class="say">(ghét-dịt)</span><br><span class="ipa">/ˈɡædʒɪt/</span></td><td class="pos">n</td><td class="vi">thiết bị công nghệ nhỏ</td></tr>
+            <tr><td><span class="en">to be curious</span></td><td><span class="say">(tu bi kiu-ri-ợt-x)</span><br><span class="ipa">/tə bi ˈkjʊəriəs/</span></td><td class="pos">v phr.</td><td class="vi">tò mò</td></tr>
+            <tr><td><span class="en">to compare prices</span></td><td><span class="say">(tu cơm-pe-ơ prai-x-ịt-x)</span><br><span class="ipa">/tə kəmˈpeə ˈpraɪsɪz/</span></td><td class="pos">v phr.</td><td class="vi">so sánh giá</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="ques">Follow-up 2: Should there be stricter rules on advertising to children?<i>Có nên có quy định nghiêm ngặt hơn về quảng cáo hướng đến trẻ em không?</i></p>
+        <p class="ans">Definitely — <span class="hl">I strongly believe there should be stricter rules</span> on advertising aimed at children. This is because children are often unable to tell the difference between entertainment and advertising, making them especially vulnerable to persuasive marketing techniques. For example, ads for sugary snacks during cartoon programs can encourage unhealthy eating habits from a young age.</p>
+        <p class="trans"><b>Dịch:</b> Chắc chắn rồi — tôi tin mạnh mẽ rằng nên có các quy định nghiêm ngặt hơn về quảng cáo hướng đến trẻ em. Điều này là vì trẻ em thường không thể phân biệt được giữa giải trí và quảng cáo, khiến chúng đặc biệt dễ bị tác động bởi các kỹ thuật tiếp thị có tính thuyết phục. Ví dụ, quảng cáo đồ ăn vặt nhiều đường trong các chương trình hoạt hình có thể khuyến khích thói quen ăn uống không lành mạnh từ khi còn nhỏ.</p>
+        <div class="vocab"><b>📒 Từ vựng trong đoạn:</b>
+          <table class="vtab">
+            <tr><th>Từ / cụm</th><th>Phiên âm</th><th>Loại</th><th>Nghĩa</th></tr>
+            <tr><td><span class="en">vulnerable</span></td><td><span class="say">(van-nờ-rơ-bồ)</span><br><span class="ipa">/ˈvʌlnərəbl/</span></td><td class="pos">adj</td><td class="vi">dễ bị tổn thương/tác động</td></tr>
+            <tr><td><span class="en">marketing technique</span></td><td><span class="say">(ma-kịt-tinh tec-nic)</span><br><span class="ipa">/ˈmɑːkɪtɪŋ tekˈniːk/</span></td><td class="pos">n phr.</td><td class="vi">kỹ thuật tiếp thị</td></tr>
+            <tr><td><span class="en">unhealthy eating habits</span></td><td><span class="say">(an-hen-thi i-ting he-bịt-x)</span><br><span class="ipa">/ʌnˈhelθi ˈiːtɪŋ ˈhæbɪts/</span></td><td class="pos">n phr.</td><td class="vi">thói quen ăn uống không lành mạnh</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. LUYỆN -->
+  <div class="card">
+    <h2>4. Luyện nói (15 phút) — ghi âm lại</h2>
+    <div class="body">
+      <ul>
+        <li>Đọc to bài mẫu 1 lần, để ý cách chuyển giữa 3 nhánh mind map.</li>
+        <li><b>Tắt bài mẫu</b>, tự nói lại 2 phút dựa trên mind map ở mục 1 — ghi âm.</li>
+        <li>Tự đặt thêm 1 câu follow-up "How…?" (ví dụ: "How has advertising changed with the rise of social media?") và trả lời 20–30 giây.</li>
+        <li>Ép mình dùng ít nhất 5 từ/cụm ở mục 2 và 3 cụm nối ý (For instance, Moreover, As a result…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CHECKLIST -->
+  <div class="tip">
+    <h3>✅ Checklist tự chấm (10 phút cuối)</h3>
+    <ul>
+      <li>Có <b>mind map rõ 3 nhánh</b> trước khi nói không?</li>
+      <li>Mỗi nhánh có đủ <b>Point → Explain → Example</b> chưa?</li>
+      <li>Có câu <b>mở bài</b> và câu <b>kết</b> tóm tắt rõ ràng không?</li>
+      <li>Trả lời follow-up có <b>đúng trọng tâm</b> và có ví dụ/lý do không?</li>
+      <li>Nói được <b>khoảng 2 phút</b>, liền mạch, dùng đa dạng từ nối không?</li>
+    </ul>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">
+    Hoàn thành xong nhớ quay lại tích Ngày 58 trong lộ trình →
+    <a href="lo-trinh-vstep-speaking.html">lộ trình tổng</a><br>
+    Chủ đề tiếp theo: Preserving traditional culture. Cố lên! 💪
+  </footer>
+
+</div>
+
+<script>
+/* ===== PHÁT ÂM (Web Speech API) ===== */
+let RATE = 0.85;
+let enVoice = null;
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  const en = vs.filter(v=>/^en/i.test(v.lang));
+  // QUAN TRỌNG: ưu tiên giọng OFFLINE (localService) để tránh lỗi "synthesis-failed"
+  enVoice = en.find(v=>v.localService && /en[-_]US/i.test(v.lang))
+         || en.find(v=>v.localService && /en-GB/i.test(v.lang))
+         || en.find(v=>v.localService)
+         || en.find(v=>/en[-_]US/i.test(v.lang))
+         || en.find(v=>/en-GB/i.test(v.lang))
+         || en[0] || null;
+}
+let viVoice = null;
+function pickVoiceVi(){
+  const vs = speechSynthesis.getVoices();
+  const vi = vs.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vi.find(v=>v.localService) || vi[0] || null;
+}
+pickVoice(); pickVoiceVi();
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); pickVoiceVi(); };
+
+const statusEl = ()=>document.getElementById('spkStatus');
+function setStatus(msg){ const s=statusEl(); if(s) s.textContent = msg; }
+
+let currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){
+    setStatus('⚠ Trình duyệt không hỗ trợ đọc — dùng Chrome/Edge');
+    alert('Trình duyệt này không hỗ trợ đọc. Hãy mở file bằng Chrome hoặc Microsoft Edge.');
+    return;
+  }
+  // Hủy phần đọc cũ rồi đợi 1 nhịp (tránh lỗi nuốt tiếng của Chrome/Edge)
+  if(loopActive) stopLoop();
+  speechSynthesis.cancel();
+  if(currentBtn) currentBtn.classList.remove('speaking');
+  if(!enVoice) pickVoice();
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US';
+    u.rate = RATE;
+    u.pitch = 1;
+    if(enVoice) u.voice = enVoice;
+    u.onstart = ()=>setStatus('🔊 đang đọc…');
+    u.onend   = ()=>{ setStatus('✓'); if(btn) btn.classList.remove('speaking'); };
+    u.onerror = (e)=>{ setStatus('⚠ lỗi đọc: '+(e.error||'')); if(btn) btn.classList.remove('speaking'); };
+    if(btn){ currentBtn = btn; btn.classList.add('speaking'); }
+    speechSynthesis.speak(u);
+    // Workaround: một số bản Chrome cần resume sau khi speak
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  }, 90);
+}
+
+/* ===== NGHE LẶP ANH – VIỆT ===== */
+let LOOP_COUNT = 0;          // 0 = vô hạn (∞)
+let loopActive = false, loopBtn = null;
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+
+function speakOnce(text, voice){
+  return new Promise(resolve=>{
+    if(!text){ resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(voice){ u.voice = voice; u.lang = voice.lang; }
+    else u.lang = 'en-US';
+    u.rate = RATE; u.pitch = 1;
+    u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ try{ speechSynthesis.resume(); }catch(e){} }, 80);
+  });
+}
+
+function stopLoop(){
+  loopActive = false;
+  speechSynthesis.cancel();
+  if(loopBtn){ loopBtn.classList.remove('looping'); loopBtn=null; }
+}
+
+// Lặp một danh sách cặp {en, vi}: đọc Anh → Việt cho từng cặp, rồi lặp lại cả danh sách
+async function loopPairs(pairs, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  if(!viVoice) pickVoiceVi();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<pairs.length; i++){
+      if(!loopActive) break;
+      const pos  = pairs.length>1 ? (' ['+(i+1)+'/'+pairs.length+']') : '';
+      const head = '🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos;
+      setStatus(head+' — 🇬🇧 English');
+      await speakOnce(pairs[i].en, enVoice);
+      if(!loopActive) break;
+      await wait(400);
+      if(!loopActive) break;
+      setStatus(head+' — 🇻🇳 Tiếng Việt'+(viVoice?'':' (⚠ chưa có giọng Việt)'));
+      await speakOnce(pairs[i].vi, viVoice);
+      if(!loopActive) break;
+      await wait(pairs.length>1 ? 350 : 600);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+// Nút lặp câu hỏi (1 cặp) — giữ tương thích
+function loopQA(en, vi, btn){ return loopPairs([{en, vi}], btn); }
+
+// Lặp MỘT đoạn tiếng Anh (chỉ Anh) — lặp lại theo số lần đã chọn (×3 / ×5 / ∞)
+async function loopEnglish(text, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  if(!text){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+' — 🇬🇧 English');
+    await speakOnce(text, enVoice);
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(600);
+  }
+}
+
+// Lặp một DANH SÁCH đoạn tiếng Anh: đọc lần lượt (câu hỏi → câu trả lời) rồi lặp lại cả danh sách
+async function loopEnglishSeq(texts, btn){
+  if(loopActive && loopBtn===btn){ stopLoop(); setStatus('⏹ đã dừng lặp'); return; }
+  stopLoop();
+  texts = texts.filter(Boolean);
+  if(!texts.length){ return; }
+  loopActive = true; loopBtn = btn;
+  btn.classList.add('looping');
+  if(!enVoice) pickVoice();
+  let round = 0;
+  await wait(120);
+  while(loopActive){
+    round++;
+    for(let i=0; i<texts.length; i++){
+      if(!loopActive) break;
+      const pos = texts.length>1 ? (' ['+(i+1)+'/'+texts.length+']') : '';
+      setStatus('🔁 Lần '+round+(LOOP_COUNT?('/'+LOOP_COUNT):'')+pos+' — 🇬🇧 English');
+      await speakOnce(texts[i], enVoice);
+      if(!loopActive) break;
+      await wait(500);
+    }
+    if(!loopActive) break;
+    if(LOOP_COUNT && round>=LOOP_COUNT){ stopLoop(); setStatus('✓ Xong '+round+' lần'); break; }
+    await wait(700);
+  }
+}
+
+function makeBtn(text){
+  const b = document.createElement('button');
+  b.className = 'spk';
+  b.type = 'button';
+  b.textContent = '🔊';
+  b.title = 'Nghe phát âm';
+  b.addEventListener('click', e=>{ e.preventDefault(); speak(text, b); });
+  return b;
+}
+
+function makeRepBtn(label, title, onClick){
+  const b = document.createElement('button');
+  b.className = 'replabel'; b.type = 'button';
+  b.textContent = label; b.title = title;
+  b.addEventListener('click', e=>{ e.preventDefault(); onClick(); });
+  return b;
+}
+
+/* Gắn nút vào các phần tử tiếng Anh */
+function inject(){
+  // 0) Nút lặp ĐOẠN VĂN + DỊCH và nút lặp TỪ VỰNG cho mỗi câu
+  document.querySelectorAll('.q').forEach(q=>{
+    const ans = q.querySelector('.ans');
+    const trans = q.querySelector('.trans');
+    const vocabWrap = q.querySelector('.vocab');
+    const ques = q.querySelector('.ques');
+
+    // Lấy câu hỏi tiếng Anh (bỏ tiền tố "Q1." và phần dịch trong <i>)
+    let quesText = '';
+    if(ques){
+      const raw = (ques.firstChild && ques.firstChild.nodeType===3)
+        ? ques.firstChild.nodeValue.trim() : ques.textContent.trim();
+      quesText = raw.replace(/^Q\d+\.\s*/,'').trim();
+    }
+
+    // (A) Lặp đoạn văn (Anh) + phần dịch (Việt)
+    if(ans){
+      const enText = ans.textContent.trim();
+      const viText = trans ? trans.textContent.replace(/^\s*Dịch:\s*/i,'').trim() : '';
+      const rep = makeRepBtn('🔁 Lặp đoạn + dịch',
+        'Lặp: đọc đoạn văn tiếng Anh rồi phần dịch tiếng Việt',
+        ()=>loopPairs([{en:enText, vi:viText}], rep));
+      const repEn = makeRepBtn('🔁 Lặp câu trả lời',
+        'Lặp đọc câu trả lời tiếng Anh nhiều lần (luyện nói theo)',
+        ()=>loopEnglish(enText, repEn));
+      const repQA = makeRepBtn('🔁 Lặp câu hỏi + trả lời',
+        'Lặp: đọc câu hỏi tiếng Anh rồi câu trả lời (luyện cả cặp hỏi–đáp)',
+        ()=>loopEnglishSeq([quesText, enText], repQA));
+      (trans || ans).after(rep);
+      rep.after(repEn);
+      repEn.after(repQA);
+    }
+
+    // (B) Lặp từ vựng: từng từ (Anh) + nghĩa (Việt)
+    if(vocabWrap){
+      const pairs = [];
+      vocabWrap.querySelectorAll('table.vtab tr').forEach(tr=>{
+        if(tr.querySelector('th')) return;
+        const en = tr.querySelector('.en'), vi = tr.querySelector('.vi');
+        if(en && vi) pairs.push({en:en.textContent.trim(), vi:vi.textContent.trim()});
+      });
+      if(pairs.length){
+        const label = vocabWrap.querySelector('b');
+        const rep = makeRepBtn('🔁 Lặp từ vựng',
+          'Lặp: đọc từng từ tiếng Anh rồi nghĩa tiếng Việt',
+          ()=>loopPairs(pairs, rep));
+        const repEnOnly = makeRepBtn('🔁 Lặp từ vựng (không nghĩa)',
+          'Lặp: chỉ đọc các từ tiếng Anh, không đọc nghĩa tiếng Việt',
+          ()=>loopEnglishSeq(pairs.map(p=>p.en), repEnOnly));
+        if(label){ label.after(rep); rep.after(repEnOnly); }
+        else { vocabWrap.appendChild(rep); vocabWrap.appendChild(repEnOnly); }
+      }
+    }
+  });
+
+  // 1) Từ vựng (cột "Từ / cụm")
+  document.querySelectorAll('td .en').forEach(el=>{
+    el.after(makeBtn(el.textContent.trim()));
+  });
+  // 2) Câu ví dụ — CHỈ trong bảng chính (ô cuối mỗi dòng), bỏ dòng tiêu đề
+  document.querySelectorAll('table.main tr').forEach(tr=>{
+    if(tr.querySelector('th')) return;
+    const td = tr.lastElementChild;
+    if(td) td.appendChild(makeBtn(td.textContent.trim()));
+  });
+  // 3) Cụm "câu giờ" (đọc phần tiếng Anh trước phần dịch)
+  document.querySelectorAll('.chips span').forEach(sp=>{
+    const en = (sp.firstChild && sp.firstChild.nodeType===3) ? sp.firstChild.nodeValue.trim() : sp.textContent.trim();
+    const i = sp.querySelector('i');
+    const btn = makeBtn(en.replace(/[…,]+$/,''));
+    i ? sp.insertBefore(btn, i) : sp.appendChild(btn);
+  });
+  // 4) Câu hỏi: nút 🔊 (đọc tiếng Anh) + nút 🔁 (nghe lặp Anh–Việt)
+  document.querySelectorAll('.ques').forEach(p=>{
+    const i = p.querySelector('i');
+    const en = (p.firstChild && p.firstChild.nodeType===3) ? p.firstChild.nodeValue.trim() : p.textContent.trim();
+    const enClean = en.replace(/^Q\d+\.\s*/,'');
+    const vi = i ? i.textContent.trim() : '';
+    const btn = makeBtn(enClean);
+    const rep = document.createElement('button');
+    rep.className = 'spk rep'; rep.type = 'button'; rep.textContent = '🔁';
+    rep.title = 'Nghe lặp Anh – Việt (nhấn lại để dừng)';
+    rep.addEventListener('click', e=>{ e.preventDefault(); loopQA(enClean, vi, rep); });
+    if(i){ p.insertBefore(btn, i); p.insertBefore(rep, i); }
+    else { p.appendChild(btn); p.appendChild(rep); }
+    // Nút lặp câu hỏi (chỉ tiếng Anh, lặp nhiều lần) đặt ngay dưới câu hỏi
+    const repQ = makeRepBtn('🔁 Lặp câu hỏi',
+      'Lặp đọc câu hỏi tiếng Anh nhiều lần (nghe cho quen)',
+      ()=>loopEnglish(enClean, repQ));
+    p.after(repQ);
+  });
+  // 5) Câu trả lời mẫu (cả đoạn)
+  document.querySelectorAll('.ans').forEach(p=>{
+    p.appendChild(makeBtn(p.textContent.trim()));
+  });
+}
+inject();
+
+/* Điều khiển tốc độ */
+document.querySelectorAll('.ratebar button[data-rate]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    RATE = parseFloat(btn.dataset.rate);
+    document.querySelectorAll('.ratebar button[data-rate]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+/* Chọn số lần lặp */
+document.querySelectorAll('.ratebar button[data-loop]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    LOOP_COUNT = parseInt(btn.dataset.loop,10);
+    document.querySelectorAll('.ratebar button[data-loop]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Kích hoạt sớm bộ đọc để lần nhấn đầu không bị nuốt
+window.addEventListener('load', ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} });
+</script>
+</body>
+</html>
